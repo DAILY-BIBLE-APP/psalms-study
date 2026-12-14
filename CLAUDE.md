@@ -268,7 +268,8 @@ session's text**, using **simple drawn/painted-style images and textures in neut
   "Pick up where you left off" (`psalms.last`), and lists up to six recent sessions with publish dates (with the
   "All studies" button under them). On phones, the bar's centered title on the home page and prayer board appears only
   after the page's own big heading scrolls away. The home banner (open Bible, oil lamp, three mugs) keeps the Bible,
-  lamp and mugs apart and its labels off the objects, inside x≈270–940 so phones show all of it. The ≡ menu
+  lamp and mugs apart, inside x≈270–940 so phones show all of it. The home and prayer board banners have **no text
+  labels** (the leader asked; the prayer board's verse is printed in full under its heading). The ≡ menu
   has Home, Group members, Prayer requests and the list of series; each series reopens where the device left off.
 - **Who joined each study:** when a signed-in member opens a session, the app records it (`mark_visit`); the home
   page shows "Jordan, Sam and 3 others joined this study" under each study (`get_visitors`; names from the members

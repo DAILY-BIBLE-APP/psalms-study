@@ -64,7 +64,6 @@ button,textarea{font:inherit;color:inherit}
 .f-win{fill:var(--win)}.f-winf{fill:var(--winf)}.f-glow{fill:var(--glow)}.f-tbl{fill:var(--tbl)}.f-tbld{fill:var(--tbld)}.f-cov{fill:var(--cov)}.f-pg{fill:var(--pg)}.f-pgs{fill:var(--pgs)}.f-rib{fill:var(--rib)}.f-clay{fill:var(--clay)}.f-clayd{fill:var(--clayd)}.f-mug1{fill:var(--mug1)}.f-mug2{fill:var(--mug2)}.f-mug3{fill:var(--mug3)}.f-shd{fill:var(--shd);opacity:.6}
 .s-ln,.s-steam,.s-handle{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .s-ln{stroke:var(--ln);stroke-width:2.5}.s-steam{stroke:var(--steam);stroke-width:3;opacity:.7}.s-handle{stroke-width:9}
-.hlab{font:italic 400 25px "Source Serif 4",Georgia,serif;fill:var(--ink);opacity:.72}
 .hw{max-width:720px;margin:0 auto;padding:22px max(5vw,18px) 56px}
 .hw h1{font:600 clamp(38px,7vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0}
 .htag{font-style:italic;color:var(--soft);font-size:18px;margin:8px 0 16px}
@@ -145,8 +144,6 @@ button,textarea{font:inherit;color:inherit}
 <path class="s-handle" style="stroke:var(--mug1)" d="M790 322C770 322 770 352 792 352"/>
 <path class="s-handle" style="stroke:var(--mug3)" d="M924 326C941 327 941 352 923 352"/>
 <path class="s-steam" d="M852 286c-10-16 10-26 0-44M868 284c-10-16 10-26 0-44M908 302c-8-14 8-22 0-38"/>
-<text class="hlab" x="284" y="448">a lamp to my feet</text>
-<text class="hlab" x="858" y="448" text-anchor="middle">together</text>
 </svg>
 </div>
 <div class="hw">
@@ -167,15 +164,14 @@ button,textarea{font:inherit;color:inherit}
 /* Prayer board: pastel paper notes taped to a soft board. Banner: notes pinned on a line with olive sprigs (Gal 6:2). */
 #prayer{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
 .phero{height:clamp(190px,calc(22vh + 9vw),360px);background:var(--pk2);
---pk1:light-dark(#eceee9,#1b2027);--pk2:light-dark(#f4ece3,#29262c);--pglow:light-dark(#f3dcb6,#cdb68c);--line2:light-dark(#9c8f80,#8d8478);--peg:light-dark(#c9ab83,#8a7458);--olive:light-dark(#9fb08f,#5f7255);--olive2:light-dark(#b9c7a7,#7b8d6d);
+--pk1:light-dark(#eceee9,#1b2027);--pk2:light-dark(#f4ece3,#29262c);--pglow:light-dark(#f3dcb6,#9fb0c2);--line2:light-dark(#9c8f80,#8d8478);--peg:light-dark(#c9ab83,#8a7458);--olive:light-dark(#9fb08f,#5f7255);--olive2:light-dark(#b9c7a7,#7b8d6d);
 --n1:light-dark(#dfe9d3,#3a4635);--n2:light-dark(#f4e6bf,#4a4230);--n3:light-dark(#d8e5ee,#32404b);--n4:light-dark(#f1dbd6,#4a3634);--n5:light-dark(#e5ddee,#3e3747)}
 .phero svg{display:block;width:100%;height:100%}
 .pk1{stop-color:var(--pk1)}.pk2{stop-color:var(--pk2)}
-.p-glow{fill:var(--pglow)}.p-peg{fill:var(--peg)}.p-ol{fill:var(--olive)}.p-ol2{fill:var(--olive2)}
+.p-glow{fill:var(--pglow)}.pg0{stop-color:var(--pglow);stop-opacity:.6}.pg1{stop-color:var(--pglow);stop-opacity:.3}.pg2{stop-color:var(--pglow);stop-opacity:0}.p-peg{fill:var(--peg)}.p-ol{fill:var(--olive)}.p-ol2{fill:var(--olive2)}
 .p-n1{fill:var(--n1)}.p-n2{fill:var(--n2)}.p-n3{fill:var(--n3)}.p-n4{fill:var(--n4)}.p-n5{fill:var(--n5)}
 .p-line,.p-txt,.p-stem{fill:none;stroke-linecap:round}
 .p-line{stroke:var(--line2);stroke-width:2.5}.p-txt{stroke:var(--line2);stroke-width:2;opacity:.45}.p-stem{stroke:var(--olive);stroke-width:3}
-.plab{font:italic 400 24px "Source Serif 4",Georgia,serif;fill:var(--ink);opacity:.72}
 .pw{max-width:860px;margin:0 auto;padding:22px max(5vw,18px) 56px}
 .pw h1{font:600 clamp(36px,7vw,50px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0}
 .pverse{font-style:italic;color:var(--soft);font-size:17px;margin:8px 0 6px}
@@ -218,11 +214,12 @@ button,textarea{font:inherit;color:inherit}
 <svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Watercolor painting: pastel paper notes pinned along a string with wooden pegs, framed by olive sprigs, in soft morning light.">
 <defs>
 <linearGradient id="psky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pk1"/><stop offset="1" class="pk2"/></linearGradient>
+<radialGradient id="pglw"><stop offset="0" class="pg0"/><stop offset=".32" class="pg1"/><stop offset="1" class="pg2"/></radialGradient>
 <filter id="pwc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="31" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="6" result="g"/><feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 .05" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
 <filter id="pwc2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 0 0 0 .1" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
 </defs>
 <rect x="-40" y="-40" width="1280" height="520" fill="url(#psky)"/>
-<g filter="url(#pwc)"><circle class="p-glow" cx="820" cy="70" r="200" opacity=".25"/><circle class="p-glow" cx="820" cy="70" r="90" opacity=".35"/></g>
+<g filter="url(#pwc)"><circle cx="820" cy="70" r="280" fill="url(#pglw)"/></g>
 <path class="p-line" d="M150 96Q600 196 1050 96"/>
 <g filter="url(#pwc2)">
 <g transform="rotate(-6 318 214)"><rect class="p-n1" x="262" y="140" width="112" height="140" rx="4"/></g>
@@ -236,7 +233,6 @@ button,textarea{font:inherit;color:inherit}
 <path class="p-stem" d="M110 380C150 340 200 312 270 300M1090 380C1050 340 1000 312 930 300"/>
 <path class="p-txt" d="M284 188l70 -7M284 206l64 -7M286 224l58 -6M420 202l62 5M420 220l56 4M420 238l60 4M560 214h80M560 232h70M560 250h76M716 200l62 5M716 218l54 5M716 236l58 5M846 186l68 -5M846 204l60 -5M848 222l54 -4"/>
 <g class="p-peg"><rect x="312" y="124" width="12" height="30" rx="3"/><rect x="446" y="140" width="12" height="30" rx="3"/><rect x="594" y="144" width="12" height="32" rx="3"/><rect x="742" y="140" width="12" height="30" rx="3"/><rect x="876" y="124" width="12" height="30" rx="3"/></g>
-<text class="plab" x="600" y="372" text-anchor="middle">bear one another’s burdens · Gal 6:2</text>
 </svg>
 </div>
 <div class="pw">
