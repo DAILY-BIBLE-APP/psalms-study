@@ -268,7 +268,7 @@ session's text**, using **simple drawn/painted-style images and textures in neut
 
   | Update | Script | Run on the live database? |
   |---|---|---|
-  | 1. Group members list and removal | `supabase-update-members.sql` | Sent to the leader 2026-12-14; not yet confirmed. Ask, and update this cell. |
+  | 1. Group members list and removal | `supabase-update-members.sql` | Yes, run by the leader on 2026-12-14. |
 - `config.js` holds the project URL and the **publishable** key (safe to be public). Never ask for, store or commit
   the secret key, the database password or either passcode.
 - You can't run SQL on the live database. If a change needs one, write a small idempotent script, test it on a local
@@ -290,7 +290,7 @@ session's text**, using **simple drawn/painted-style images and textures in neut
 6. Tell the leader it's live and name the next session.
 
 To test group features offline, run `supabase-setup.sql` on a local Postgres 16 after creating roles `anon` and
-`authenticated` and a schema `extensions`, then call the four functions as `anon`.
+`authenticated` and a schema `extensions`, then call the app's functions as `anon`.
 
 ---
 
