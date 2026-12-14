@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bible studies</title>
+<title>Daily Bible</title>
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -43,10 +43,10 @@ button,textarea{font:inherit;color:inherit}
 </style>
 <header class="bar">
 <button class="nb" id="menu" type="button" aria-haspopup="dialog" aria-label="All studies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<span class="brand" id="brand">Bible studies</span>
+<span class="brand" id="brand">Daily Bible</span>
 <span class="htitle" id="htitle" hidden></span>
 <button class="nb" id="prev" type="button" aria-label="Previous study" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-<button class="pk" id="pick" type="button" aria-haspopup="dialog" aria-label="Choose a session"><span><span class="pt" id="pt">Bible studies</span><span class="ps" id="ps">Loading…</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<button class="pk" id="pick" type="button" aria-haspopup="dialog" aria-label="Choose a session"><span><span class="pt" id="pt">Daily Bible</span><span class="ps" id="ps">Loading…</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
 <a class="nb esv" id="esv" href="https://www.esv.org/" aria-label="Read this passage in the ESV">ESV<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
 <button class="nb" id="talkb" type="button" aria-label="Group discussion" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H10l-4.5 3.5V15.5H4Z"/></svg><span class="cnt" id="talkn" hidden></span></button>
 <button class="nb" id="next" type="button" aria-label="Next study" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -57,13 +57,14 @@ button,textarea{font:inherit;color:inherit}
 /* Home page: lives in the app frame, shown instead of a study. Painted banner: an open Bible, a lamp (Ps 119:105), mugs for the group. */
 #home{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
 .hhero{height:clamp(210px,calc(26vh + 9vw),400px);background:var(--hk2);
---hk1:light-dark(#e9eee6,#1a221f);--hk2:light-dark(#f2eee4,#262d29);--win:light-dark(#dfeaec,#2d3e47);--winf:light-dark(#c9d2c4,#4a5548);--glow:light-dark(#f6dcaa,#e9c98c);--tbl:light-dark(#d9c3a3,#5a4a3a);--tbld:light-dark(#c2a885,#463a2e);--cov:light-dark(#8fa38b,#3d5040);--pg:light-dark(#fbf8f0,#d9d3c4);--pgs:light-dark(#ebe4d4,#b9b2a3);--ln:light-dark(#c9c2b3,#8f897c);--rib:light-dark(#d9a5a0,#b07c78);--clay:light-dark(#d6aa8c,#9c7660);--clayd:light-dark(#bb8c70,#76584a);--mug1:light-dark(#b9cbd8,#526a7c);--mug2:light-dark(#e6cf98,#8a7646);--mug3:light-dark(#cfdcc4,#55684d);--steam:light-dark(#c9c4b8,#8b9089);--shd:light-dark(#c4ad8c,#2a231c)}
+--hk1:light-dark(#e9eee6,#1a221f);--hk2:light-dark(#f2eee4,#262d29);--win:light-dark(#dfeaec,#2d3e47);--winf:light-dark(#c9d2c4,#4a5548);--glow:light-dark(#f6dcaa,#f0cf8e);--wglow:light-dark(#f7e4bc,#7d93a6);--tbl:light-dark(#d9c3a3,#5a4a3a);--tbld:light-dark(#c2a885,#463a2e);--cov:light-dark(#8fa38b,#3d5040);--pg:light-dark(#fbf8f0,#d9d3c4);--pgs:light-dark(#ebe4d4,#b9b2a3);--ln:light-dark(#c9c2b3,#8f897c);--rib:light-dark(#d9a5a0,#b07c78);--clay:light-dark(#d6aa8c,#9c7660);--clayd:light-dark(#bb8c70,#76584a);--mug1:light-dark(#b9cbd8,#526a7c);--mug2:light-dark(#e6cf98,#8a7646);--mug3:light-dark(#cfdcc4,#55684d);--steam:light-dark(#c9c4b8,#8b9089);--shd:light-dark(#c4ad8c,#2a231c)}
 .hhero svg{display:block;width:100%;height:100%}
 .hk1{stop-color:var(--hk1)}.hk2{stop-color:var(--hk2)}
+.hg0{stop-color:var(--glow);stop-opacity:.6}.hg1{stop-color:var(--glow);stop-opacity:0}.hw0{stop-color:var(--wglow);stop-opacity:.55}.hw1{stop-color:var(--wglow);stop-opacity:0}
 .f-win{fill:var(--win)}.f-winf{fill:var(--winf)}.f-glow{fill:var(--glow)}.f-tbl{fill:var(--tbl)}.f-tbld{fill:var(--tbld)}.f-cov{fill:var(--cov)}.f-pg{fill:var(--pg)}.f-pgs{fill:var(--pgs)}.f-rib{fill:var(--rib)}.f-clay{fill:var(--clay)}.f-clayd{fill:var(--clayd)}.f-mug1{fill:var(--mug1)}.f-mug2{fill:var(--mug2)}.f-mug3{fill:var(--mug3)}.f-shd{fill:var(--shd);opacity:.6}
 .s-ln,.s-steam,.s-handle{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .s-ln{stroke:var(--ln);stroke-width:2.5}.s-steam{stroke:var(--steam);stroke-width:3;opacity:.7}.s-handle{stroke-width:9}
-.hlab{font:italic 400 24px "Source Serif 4",Georgia,serif;fill:var(--ink);opacity:.72}
+.hlab{font:italic 400 25px "Source Serif 4",Georgia,serif;fill:var(--ink);opacity:.72}
 .hw{max-width:720px;margin:0 auto;padding:22px max(5vw,18px) 56px}
 .hw h1{font:600 clamp(38px,7vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0}
 .htag{font-style:italic;color:var(--soft);font-size:18px;margin:8px 0 16px}
@@ -92,67 +93,73 @@ button,textarea{font:inherit;color:inherit}
 .hb{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .sb{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-size:15px}
 .sb.pri{background:var(--acc);color:var(--card);border-color:var(--acc);font-weight:600}
-.htitle{flex:1;text-align:center;font:600 22px/1.1 "Cormorant Garamond",Georgia,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.htitle{flex:1;text-align:center;font:600 22px/1.1 "Cormorant Garamond",Georgia,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:opacity .2s}
+.htitle.fade{opacity:0}
 @media(min-width:680px){.htitle{display:none!important}}
 #brand{cursor:pointer}
 </style>
 <main id="home" hidden>
 <div class="hhero">
-<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Watercolor painting: an open Bible on a table beside a small oil lamp, with mugs of coffee nearby and soft morning light from a window.">
+<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Watercolor painting: an open Bible on a table in morning light from a window, with a small oil lamp on one side and three mugs of coffee on the other.">
 <defs>
 <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hk1"/><stop offset="1" class="hk2"/></linearGradient>
+<radialGradient id="hlamp"><stop offset="0" class="hg0"/><stop offset="1" class="hg1"/></radialGradient>
+<radialGradient id="hwin"><stop offset="0" class="hw0"/><stop offset="1" class="hw1"/></radialGradient>
+<linearGradient id="hbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hw0"/><stop offset="1" class="hw1"/></linearGradient>
 <filter id="hwc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="21" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4" result="g"/><feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 .05" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
 <filter id="hwc2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="2" result="g"/><feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 0 0 0 .1" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
 </defs>
 <rect x="-40" y="-40" width="1280" height="560" fill="url(#hsky)"/>
 <g filter="url(#hwc)">
-<rect class="f-winf" x="478" y="26" width="244" height="236" rx="6"/>
-<rect class="f-win" x="492" y="40" width="102" height="100"/><rect class="f-win" x="606" y="40" width="102" height="100"/>
-<rect class="f-win" x="492" y="150" width="102" height="98"/><rect class="f-win" x="606" y="150" width="102" height="98"/>
-<circle class="f-glow" cx="600" cy="140" r="210" opacity=".18"/>
-<circle class="f-glow" cx="282" cy="286" r="84" opacity=".3"/>
+<circle cx="600" cy="156" r="250" fill="url(#hwin)"/>
+<rect class="f-winf" x="488" y="44" width="224" height="222" rx="6"/>
+<rect class="f-win" x="502" y="58" width="92" height="94"/><rect class="f-win" x="606" y="58" width="92" height="94"/>
+<rect class="f-win" x="502" y="164" width="92" height="88"/><rect class="f-win" x="606" y="164" width="92" height="88"/>
 <path class="f-tbl" d="M-40 318C200 306 420 312 600 314S1000 304 1240 316V560H-40Z"/>
 <path class="f-tbld" d="M-40 318C200 306 420 312 600 314S1000 304 1240 316V334C1000 324 800 332 600 332S200 326 -40 336Z"/>
+<path d="M500 330H700L820 470H380Z" fill="url(#hbeam)" opacity=".7"/>
+<circle cx="300" cy="302" r="86" fill="url(#hlamp)"/>
 </g>
 <g filter="url(#hwc2)">
-<ellipse class="f-shd" cx="604" cy="402" rx="210" ry="18"/>
+<g transform="translate(600 360) scale(.76) translate(-600 -360)">
+<ellipse class="f-shd" cx="604" cy="404" rx="214" ry="18"/>
 <path class="f-cov" d="M404 330C480 304 560 312 600 322C640 312 720 304 796 330L800 404C720 386 650 392 600 404C550 392 480 386 400 404Z"/>
 <path class="f-pg" d="M414 326C488 302 560 306 598 320L598 392C556 380 490 380 414 398Z"/>
 <path class="f-pg" d="M602 320C640 306 712 302 786 326L786 398C710 380 644 380 602 392Z"/>
 <path class="f-pgs" d="M560 312C578 314 590 316 598 320L598 392C590 388 580 386 566 384Z" opacity=".8"/>
 <path class="f-rib" d="M598 388L606 388L612 438L602 430L594 440Z"/>
-<g transform="translate(594 70) scale(-.8 .8)">
-<ellipse class="f-shd" cx="302" cy="356" rx="64" ry="9"/>
+</g>
+<g transform="translate(612 66) scale(-.8 .8)">
+<ellipse class="f-shd" cx="304" cy="358" rx="62" ry="8"/>
 <path class="f-clay" d="M248 334C250 314 280 304 306 306C334 308 352 318 362 330L392 326L366 342C346 356 278 358 256 350Z"/>
 <path class="f-clayd" d="M248 334C250 314 266 306 284 305C270 318 266 334 270 352C258 350 250 344 248 334Z" opacity=".7"/>
 <ellipse class="f-clayd" cx="300" cy="314" rx="22" ry="6"/>
 <path class="f-glow" d="M386 326C380 306 384 290 392 276C400 292 402 308 396 326Z"/>
 </g>
-<ellipse transform="translate(-40 0)" class="f-shd" cx="902" cy="372" rx="96" ry="10"/>
-<path transform="translate(-40 0)" class="f-mug1" d="M842 300H902L898 368C898 374 892 378 886 378H858C852 378 846 374 846 368Z"/>
-<path transform="translate(-40 0)" class="f-mug2" d="M918 312H972L968 372C968 377 963 380 958 380H932C927 380 922 377 922 372Z"/>
-<path transform="translate(-40 0)" class="f-mug3" d="M790 330H834L831 376C831 380 827 383 823 383H801C797 383 793 380 793 376Z"/>
+<ellipse class="f-shd" cx="862" cy="369" rx="80" ry="8"/>
+<path class="f-mug1" d="M788 306H826L823 358C823 363 818 366 813 366H801C796 366 791 363 791 358Z"/>
+<path class="f-mug2" d="M838 296H880L877 354C877 359 872 362 867 362H851C846 362 841 359 841 354Z"/>
+<path class="f-mug3" d="M892 312H926L923 360C923 365 918 368 913 368H905C900 368 895 365 895 360Z"/>
 </g>
-<path transform="translate(-40 0)" class="s-handle" style="stroke:var(--mug1)" d="M902 318C924 318 924 352 900 352"/>
-<path transform="translate(-40 0)" class="s-handle" style="stroke:var(--mug2)" d="M970 328C990 330 990 360 968 360"/>
-<path class="s-ln" d="M436 334C480 322 530 320 580 326M436 348C480 336 530 334 580 340M436 362C480 350 530 348 580 354M620 326C670 320 720 322 766 334M620 340C670 334 720 336 766 348M620 354C670 348 720 350 766 362"/>
-<path transform="translate(-40 0)" class="s-steam" d="M864 290c-10-16 10-26 0-44M884 288c-10-16 10-26 0-44M944 302c-8-14 8-22 0-38"/>
-<text class="hlab" x="338" y="404" text-anchor="middle">a lamp to my feet</text>
-<text class="hlab" x="858" y="420" text-anchor="middle">together</text>
+<path class="s-ln" transform="translate(600 360) scale(.76) translate(-600 -360)" d="M436 334C480 322 530 320 580 326M436 348C480 336 530 334 580 340M436 362C480 350 530 348 580 354M620 326C670 320 720 322 766 334M620 340C670 334 720 336 766 348M620 354C670 348 720 350 766 362"/>
+<path class="s-handle" style="stroke:var(--mug1)" d="M790 322C770 322 770 352 792 352"/>
+<path class="s-handle" style="stroke:var(--mug3)" d="M924 326C941 327 941 352 923 352"/>
+<path class="s-steam" d="M852 286c-10-16 10-26 0-44M868 284c-10-16 10-26 0-44M908 302c-8-14 8-22 0-38"/>
+<text class="hlab" x="284" y="448">a lamp to my feet</text>
+<text class="hlab" x="858" y="448" text-anchor="middle">together</text>
 </svg>
 </div>
 <div class="hw">
-<h1 id="hname">Bible studies</h1>
+<h1 id="hname">Daily Bible</h1>
 <p class="htag" id="htag" hidden></p>
 <p class="sched" id="hsched" hidden></p>
 <h2 class="hs" id="hfh">This week’s study</h2>
 <div id="hfeat"></div>
 <p class="cont" id="hcont" hidden></p>
 <section id="habox" hidden><h2 class="hs">Why we’re here</h2><div class="about" id="habout"></div></section>
-<section id="hrbox" hidden><h2 class="hs">Recent studies</h2><ul class="rl" id="hrecent"></ul></section>
+<section id="hrbox" hidden><h2 class="hs" id="hrh">Recent studies</h2><ul class="rl" id="hrecent"></ul><div class="hb"><button class="sb" type="button" id="hall">All studies</button></div></section>
 <section id="hpbox" hidden><h2 class="hs">Prayer requests</h2><p id="hptext"></p><div class="hpp" id="hplist"></div><div class="hb"><button class="sb pri" type="button" id="hpgo">Open the prayer board</button></div></section>
 <section id="hgbox" hidden><h2 class="hs">Our group</h2><p id="hgtext"></p><div class="hb" id="hgbtn"></div></section>
-<div class="hb" style="margin-top:30px"><button class="sb" type="button" id="hall">All studies</button></div>
 </div>
 </main>
 
@@ -233,7 +240,7 @@ button,textarea{font:inherit;color:inherit}
 </svg>
 </div>
 <div class="pw">
-<h1>Prayer requests</h1>
+<h1 id="phead">Prayer requests</h1>
 <p class="pverse">“Bear one another’s burdens, and so fulfill the law of Christ.” Galatians 6:2 (ESV)</p>
 <p class="pintro">Share what’s on your heart, and pray for one another. Requests stay up for 7 days, then quietly come down.</p>
 <div id="pjoin" hidden><p>Join the group with the passcode from your group leader to see and share prayer requests.</p><button class="pbtn" type="button" id="pjoinb">Join the group</button></div>
@@ -301,7 +308,7 @@ dialog::backdrop{background:rgb(24 34 28/.42)}
 .ls b{font-weight:600}.ls span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ls small{color:var(--soft);font-size:13px}
 </style>
 <dialog id="lib" aria-labelledby="lt"><div class="in">
-<div class="sh"><h2 id="lt">Bible studies</h2><button class="nb" id="lclose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sh"><h2 id="lt">Daily Bible</h2><button class="nb" id="lclose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <p class="count">Choose a study. Each one keeps its own place and its own group discussion.</p>
 <button class="sr" id="homeb" type="button"><span class="sw" style="background:#e6dcc4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5M6.5 9.5V19h11V9.5M10 19v-5h4v5"/></svg></span><span><b>Home</b><small>This week’s study and what we’re about</small></span></button>
 <button class="sr" id="pplb" type="button" hidden><span class="sw" style="background:#cfdcc4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 13.7c3 .2 5.5 2.2 5.5 5.3"/></svg></span><span><b>Group members</b><small>See who’s in the study</small></span></button>
@@ -399,7 +406,7 @@ dialog::backdrop{background:rgb(24 34 28/.42)}
 const $=id=>document.getElementById(id);
 const view=$('view'),prev=$('prev'),next=$('next'),pick=$('pick'),esv=$('esv'),sheet=$('sheet'),books=$('books'),lib=$('lib');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let LIB={name:'Bible studies',series:[]},all=[],curIt=null;
+let LIB={name:'Daily Bible',series:[]},all=[],curIt=null;
 const getVer=()=>{try{return localStorage.getItem('psalms.version')||''}catch(e){return ''}};
 const post=m=>{try{view.contentWindow.postMessage(m,'*')}catch(e){}};
 const sendTheme=()=>post({psalmTheme:document.documentElement.dataset.theme||'',psalmVersion:getVer()});
@@ -417,7 +424,7 @@ const byId=id=>all.find(x=>x.id===id)||null;
 
 /* ---------- library: series of studies, each with its own sessions ---------- */
 function setLibrary(d){
-  LIB={name:typeof d.name==='string'&&d.name.trim()?d.name.trim():'Bible studies',home:d.home&&typeof d.home==='object'?d.home:{},series:[]};
+  LIB={name:typeof d.name==='string'&&d.name.trim()?d.name.trim():'Daily Bible',home:d.home&&typeof d.home==='object'?d.home:{},series:[]};
   all=[];
   for(const s of Array.isArray(d.series)?d.series:[]){
     if(!s||typeof s.id!=='string')continue;
@@ -842,7 +849,18 @@ function setBarMode(isHome){
   prev.hidden=next.hidden=pick.hidden=isHome;
   if(isHome){esv.hidden=true;$('talkb').hidden=true}
   $('htitle').hidden=!isHome;$('htitle').textContent=LIB.name;
+  syncBarTitle();
 }
+/* On the home page and the prayer board, the bar's title shows only once the page's own big heading has scrolled
+   out of view, so the name isn't printed twice at the top. */
+function syncBarTitle(){
+  const c=!$('home').hidden?$('home'):!$('prayer').hidden?$('prayer'):null;
+  let seen=false;
+  if(c){const r=$(c.id==='home'?'hname':'phead').getBoundingClientRect();seen=r.height>0&&r.bottom>c.getBoundingClientRect().top}
+  $('htitle').classList.toggle('fade',seen);
+}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(syncBarTitle);io.observe($('hname'));io.observe($('phead'))}
+else for(const id of ['home','prayer'])$(id).addEventListener('scroll',syncBarTitle,{passive:true});
 function showHome(){
   curIt=null;view.hidden=true;prayer.hidden=true;home.hidden=false;setBarMode(true);
   if(talk.open)talk.close();
@@ -893,7 +911,7 @@ function renderHome(){
     const t=el('span');t.append(el('b','',label(x)+(x.title?' · '+x.title:'')),el('small','',x.s.title+(x.date?' · published '+fmtLong(x.date):'')),pplRow(x.id));
     b.append(mi,t);b.addEventListener('click',()=>go2(x));li.append(b);rl.append(li);
   }
-  $('hrbox').hidden=!recent.length;
+  $('hrbox').hidden=!LIB.series.length;$('hrh').hidden=rl.hidden=!recent.length;
   renderHomeGroup();renderHomePrayer();
   fillVisitors([nw,...recent].filter(Boolean).map(x=>x.id));
 }

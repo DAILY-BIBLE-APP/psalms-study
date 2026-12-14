@@ -1,7 +1,7 @@
-# Small-group Bible study hub: instructions for Claude
+# Daily Bible (small-group Bible study hub): instructions for Claude
 
-This repository is a web app that holds **all of a church college small group's Bible studies**. Each study is a
-**series** (a book of the Bible, a section of a book, or a topic) made of **sessions** released one at a time.
+This repository is **Daily Bible**, a web app that holds **all of a church small group's Bible studies** (the members
+are college-age). Each study is a **series** (a book of the Bible, a section of a book, or a topic) made of **sessions** released one at a time.
 The first series is **Psalms** (Psalm 1 to 150). **The group meets in a weekly rhythm: a new lesson is posted every
 Sunday morning**, and members are encouraged to be in Scripture daily through the week. Group members read each
 session, leave notes on verses, answer reflection questions and reply to each other. The site opens on a **home
@@ -204,9 +204,9 @@ session's text**, using **simple drawn/painted-style images and textures in neut
 **`library.json`**
 ```json
 {
-  "name": "Bible studies",
+  "name": "Daily Bible",
   "home": {
-    "tagline": "A college small group growing in God’s Word together",
+    "tagline": "A small group growing in God’s Word together",
     "schedule": "A new lesson every Sunday morning",
     "releaseDay": 0,
     "about": ["paragraph", "paragraph"],
@@ -227,10 +227,12 @@ session's text**, using **simple drawn/painted-style images and textures in neut
   ]
 }
 ```
-- `name`: the group's / hub's name (home page title, top bar, menu title, browser tab). The leader can choose it.
+- `name`: the app's name (home page title, top bar, menu title, browser tab). The leader named it **Daily Bible**
+  (2026-12-14).
 - `home`: the home page's text. `releaseDay` is the weekday lessons appear (0 = Sunday … 6 = Saturday); the home
   page shows the next one ("Next lesson: Sunday, December 20"), skipping today if today's lesson is already out.
-  The purpose paragraphs came from the leader's own description; change them only when the leader asks.
+  The purpose paragraphs came from the leader's own description; change them only when the leader asks. On pages
+  the group sees, describe it as a **small group**: the leader asked not to say "college" there.
 - Series fields: `id` and `title` are required. `unit` is the session noun (`Psalm`, `Chapter`, `Week`, `Session`;
   default `Session`). `total` (optional) gives the series a fixed length: its picker becomes a numbered grid with a
   progress bar, split by optional `groups`; without `total` the picker is a dated list. `color` is a `#hex` pastel
@@ -263,7 +265,10 @@ session's text**, using **simple drawn/painted-style images and textures in neut
 - Opening behavior: the **home page** (`#home` or no link), unless the link names a session (`#psalm-2`), which opens
   directly. The home page features "This week's study" = the most recently released session in any series (latest
   `date`; ties go to the one listed last), marked **New** until this device opens it (`psalms.seenLatest`), offers
-  "Pick up where you left off" (`psalms.last`), and lists up to six recent sessions with publish dates. The ≡ menu
+  "Pick up where you left off" (`psalms.last`), and lists up to six recent sessions with publish dates (with the
+  "All studies" button under them). On phones, the bar's centered title on the home page and prayer board appears only
+  after the page's own big heading scrolls away. The home banner (open Bible, oil lamp, three mugs) keeps the Bible,
+  lamp and mugs apart and its labels off the objects, inside x≈270–940 so phones show all of it. The ≡ menu
   has Home, Group members, Prayer requests and the list of series; each series reopens where the device left off.
 - **Who joined each study:** when a signed-in member opens a session, the app records it (`mark_visit`); the home
   page shows "Jordan, Sam and 3 others joined this study" under each study (`get_visitors`; names from the members

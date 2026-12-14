@@ -1,4 +1,4 @@
-# Small-group Bible studies: self-hosted group app
+# Daily Bible: self-hosted small-group Bible study app
 
 This folder is the whole app: a hub for the group's Bible studies (starting with Psalms, a new lesson every Sunday morning), plus group notes, reflection answers and replies. The **≡** menu switches between studies.
 Group members need **no account**. They join with their first name and a **group passcode** you choose.
