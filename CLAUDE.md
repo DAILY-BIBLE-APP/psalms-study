@@ -5,7 +5,8 @@ This repository is a web app that holds **all of a church college small group's 
 The first series is **Psalms** (Psalm 1 to 150). **The group meets in a weekly rhythm: a new lesson is posted every
 Sunday morning**, and members are encouraged to be in Scripture daily through the week. Group members read each
 session, leave notes on verses, answer reflection questions and reply to each other. The site opens on a **home
-page** (group name, purpose, schedule, this week's study, recent studies and who joined each).
+page** (group name, purpose, schedule, this week's study, recent studies and who joined each), and has a **prayer
+request board**.
 
 The group leader (the repository owner) asks for things like:
 - **"Next"** or **"Next Psalm"**: write the next session of the current series (or the named series) and publish it.
@@ -263,11 +264,16 @@ session's text**, using **simple drawn/painted-style images and textures in neut
   directly. The home page features "This week's study" = the most recently released session in any series (latest
   `date`; ties go to the one listed last), marked **New** until this device opens it (`psalms.seenLatest`), offers
   "Pick up where you left off" (`psalms.last`), and lists up to six recent sessions with publish dates. The ≡ menu
-  has Home, Group members and the list of series; each series reopens where the device left off.
+  has Home, Group members, Prayer requests and the list of series; each series reopens where the device left off.
 - **Who joined each study:** when a signed-in member opens a session, the app records it (`mark_visit`); the home
   page shows "Jordan, Sam and 3 others joined this study" under each study (`get_visitors`; names from the members
   list, removed people left out). Hidden until the database has update 2. The join form tells people their name
   appears on the studies they open.
+- **Prayer requests** (`#prayer`, ≡ menu, and a preview on the home page): pastel paper notes taped to a board.
+  Members post requests and reply to them (one level, in a small reply dialog). The poster can delete their own
+  request or reply (same device); the leader can delete any. Requests and their replies expire **7 days** after the
+  request was posted (hidden by `list_prayers`, purged by `add_prayer`); each note shows "Expires in N days". The
+  board refreshes every 30 seconds while open. Hidden until the database has update 3.
 - Post references: `gen` (general), `v<number>` (verse), `q<number>` (reflection question). Replies are one level deep.
 - Group rules the leader chose: **everything posted is shared with the group** (there is no private option; don't add
   one), a reflection's answers stay hidden until you post your own, replies on any post, the leader can delete any post
@@ -281,9 +287,10 @@ session's text**, using **simple drawn/painted-style images and textures in neut
 
 **Database (Supabase)**
 - Schema and functions live in `supabase-setup.sql` (the full, current setup for a new database). Tables
-  (`posts`, `members`, `visits`, `settings`) are locked; the app only calls `check_code`, `hello`, `get_posts`,
-  `add_post`, `delete_post`, `list_members`, `set_removed`, `mark_visit` and `get_visitors`, each of which checks the
-  group passcode (and `set_removed` the leader passcode). Devices marked removed in `members` are refused with `removed`. The column `posts.psalm` holds
+  (`posts`, `members`, `visits`, `prayers`, `settings`) are locked; the app only calls `check_code`, `hello`,
+  `get_posts`, `add_post`, `delete_post`, `list_members`, `set_removed`, `mark_visit`, `get_visitors`,
+  `list_prayers`, `add_prayer` and `delete_prayer`, each of which checks the group passcode (and `set_removed` the
+  leader passcode). Devices marked removed in `members` are refused with `removed`. The column `posts.psalm` holds
   the **session id** for every series (the name is historical).
 - **Database updates** for the live database are separate scripts the leader runs once, in order. Keep
   `supabase-setup.sql` equal to "original setup + every update" so new installs need only that file.
@@ -292,6 +299,7 @@ session's text**, using **simple drawn/painted-style images and textures in neut
   |---|---|---|
   | 1. Group members list and removal | `supabase-update-members.sql` | Yes, run by the leader on 2026-12-14. |
   | 2. Who joined each study (home page) | `supabase-update-visits.sql` | Sent to the leader 2026-12-14; not yet confirmed. Ask, and update this cell. |
+  | 3. Prayer request board | `supabase-update-prayer.sql` | Sent to the leader 2026-12-14; not yet confirmed. Ask, and update this cell. |
 - `config.js` holds the project URL and the **publishable** key (safe to be public). Never ask for, store or commit
   the secret key, the database password or either passcode.
 - You can't run SQL on the live database. If a change needs one, write a small idempotent script, test it on a local

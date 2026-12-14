@@ -150,10 +150,104 @@ button,textarea{font:inherit;color:inherit}
 <p class="cont" id="hcont" hidden></p>
 <section id="habox" hidden><h2 class="hs">Why we’re here</h2><div class="about" id="habout"></div></section>
 <section id="hrbox" hidden><h2 class="hs">Recent studies</h2><ul class="rl" id="hrecent"></ul></section>
+<section id="hpbox" hidden><h2 class="hs">Prayer requests</h2><p id="hptext"></p><div class="hpp" id="hplist"></div><div class="hb"><button class="sb pri" type="button" id="hpgo">Open the prayer board</button></div></section>
 <section id="hgbox" hidden><h2 class="hs">Our group</h2><p id="hgtext"></p><div class="hb" id="hgbtn"></div></section>
 <div class="hb" style="margin-top:30px"><button class="sb" type="button" id="hall">All studies</button></div>
 </div>
 </main>
+
+<style>
+/* Prayer board: pastel paper notes taped to a soft board. Banner: notes pinned on a line with olive sprigs (Gal 6:2). */
+#prayer{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.phero{height:clamp(190px,calc(22vh + 9vw),360px);background:var(--pk2);
+--pk1:light-dark(#eceee9,#1b2027);--pk2:light-dark(#f4ece3,#29262c);--pglow:light-dark(#f3dcb6,#cdb68c);--line2:light-dark(#9c8f80,#8d8478);--peg:light-dark(#c9ab83,#8a7458);--olive:light-dark(#9fb08f,#5f7255);--olive2:light-dark(#b9c7a7,#7b8d6d);
+--n1:light-dark(#dfe9d3,#3a4635);--n2:light-dark(#f4e6bf,#4a4230);--n3:light-dark(#d8e5ee,#32404b);--n4:light-dark(#f1dbd6,#4a3634);--n5:light-dark(#e5ddee,#3e3747)}
+.phero svg{display:block;width:100%;height:100%}
+.pk1{stop-color:var(--pk1)}.pk2{stop-color:var(--pk2)}
+.p-glow{fill:var(--pglow)}.p-peg{fill:var(--peg)}.p-ol{fill:var(--olive)}.p-ol2{fill:var(--olive2)}
+.p-n1{fill:var(--n1)}.p-n2{fill:var(--n2)}.p-n3{fill:var(--n3)}.p-n4{fill:var(--n4)}.p-n5{fill:var(--n5)}
+.p-line,.p-txt,.p-stem{fill:none;stroke-linecap:round}
+.p-line{stroke:var(--line2);stroke-width:2.5}.p-txt{stroke:var(--line2);stroke-width:2;opacity:.45}.p-stem{stroke:var(--olive);stroke-width:3}
+.plab{font:italic 400 24px "Source Serif 4",Georgia,serif;fill:var(--ink);opacity:.72}
+.pw{max-width:860px;margin:0 auto;padding:22px max(5vw,18px) 56px}
+.pw h1{font:600 clamp(36px,7vw,50px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0}
+.pverse{font-style:italic;color:var(--soft);font-size:17px;margin:8px 0 6px}
+.pintro{color:var(--soft);font-size:15px;margin:0 0 22px}
+.slip{position:relative;display:inline-block;width:100%;break-inside:avoid;margin:0 0 26px;padding:24px 18px 14px;background:var(--pc,var(--card));color:var(--ink);border-radius:5px 9px 7px 11px;box-shadow:0 1px 0 rgb(0 0 0/.05),0 10px 20px -14px rgb(0 0 0/.35);transform:rotate(var(--r,0deg))}
+.slip::before{content:"";position:absolute;top:-11px;left:50%;width:86px;height:22px;margin-left:-43px;background:var(--tape,light-dark(rgb(255 255 255/.6),rgb(255 255 255/.16)));border-radius:2px;transform:rotate(calc(var(--r,0deg) * -2.5));opacity:.8}
+.slip h3{font:600 23px/1.15 "Cormorant Garamond",Georgia,serif;margin:0}
+.slip .pm{font-size:13px;color:var(--soft);margin:2px 0 8px}
+.slip .pb{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.55}
+.slip .pf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;margin-top:10px}
+.slip .exp{font-size:13px;color:var(--soft)}
+.slip .acts{margin:0}
+.preps{margin:12px 0 0;padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--ink) 25%,transparent);display:grid;gap:8px}
+.prep{font-size:15px}.prep b{font-weight:600}.prep .pm{display:inline;margin-left:6px}.prep p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.prep .acts{justify-content:flex-start;margin-top:0}
+.board{columns:1;column-gap:24px}
+@media(min-width:640px){.board{columns:2}}
+.compose{--r:0deg;background:var(--card);border:1.5px dashed var(--line);box-shadow:none;margin-bottom:30px}
+.compose::before{display:none}
+.compose label{display:block;font:600 24px/1.15 "Cormorant Garamond",Georgia,serif;margin-bottom:8px}
+#pin,#prin{display:block;width:100%;min-height:96px;resize:vertical;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;line-height:1.5}
+.prow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.prow small{color:var(--soft);font-size:13px;flex:1 1 180px}
+.pbtn{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--acc);color:var(--card);font-weight:600;cursor:pointer}
+.pbtn:disabled{opacity:.5}
+.pempty{color:var(--soft);font-style:italic}
+.hpp{display:grid;gap:10px;margin-top:4px}
+.hpp .slip{margin:0 0 6px;padding:18px 16px 12px}
+.hpp .slip .pb{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+</style>
+<main id="prayer" hidden>
+<div class="phero">
+<svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Watercolor painting: pastel paper notes pinned along a string with wooden pegs, framed by olive sprigs, in soft morning light.">
+<defs>
+<linearGradient id="psky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pk1"/><stop offset="1" class="pk2"/></linearGradient>
+<filter id="pwc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="31" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="6" result="g"/><feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 .05" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
+<filter id="pwc2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 0 0 0 .1" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
+</defs>
+<rect x="-40" y="-40" width="1280" height="520" fill="url(#psky)"/>
+<g filter="url(#pwc)"><circle class="p-glow" cx="820" cy="70" r="200" opacity=".25"/><circle class="p-glow" cx="820" cy="70" r="90" opacity=".35"/></g>
+<path class="p-line" d="M150 96Q600 196 1050 96"/>
+<g filter="url(#pwc2)">
+<g transform="rotate(-6 318 214)"><rect class="p-n1" x="262" y="140" width="112" height="140" rx="4"/></g>
+<g transform="rotate(4 452 236)"><rect class="p-n2" x="398" y="160" width="108" height="136" rx="4"/></g>
+<g transform="rotate(-2 600 246)"><rect class="p-n3" x="540" y="170" width="120" height="150" rx="4"/></g>
+<g transform="rotate(5 748 236)"><rect class="p-n4" x="694" y="160" width="108" height="136" rx="4"/></g>
+<g transform="rotate(-4 882 214)"><rect class="p-n5" x="828" y="140" width="110" height="138" rx="4"/></g>
+<path class="p-ol" d="M120 330c30-30 70-36 96-30-24 6-56 22-78 46ZM150 300c18-34 52-50 80-48-22 12-48 34-62 60ZM186 352c34-14 70-8 92 6-26-2-60 2-86 12Z"/>
+<path class="p-ol2" d="M1080 330c-30-30-70-36-96-30 24 6 56 22 78 46ZM1050 300c-18-34-52-50-80-48 22 12 48 34 62 60ZM1014 352c-34-14-70-8-92 6 26-2 60 2 86 12Z"/>
+</g>
+<path class="p-stem" d="M110 380C150 340 200 312 270 300M1090 380C1050 340 1000 312 930 300"/>
+<path class="p-txt" d="M284 188l70 -7M284 206l64 -7M286 224l58 -6M420 202l62 5M420 220l56 4M420 238l60 4M560 214h80M560 232h70M560 250h76M716 200l62 5M716 218l54 5M716 236l58 5M846 186l68 -5M846 204l60 -5M848 222l54 -4"/>
+<g class="p-peg"><rect x="312" y="124" width="12" height="30" rx="3"/><rect x="446" y="140" width="12" height="30" rx="3"/><rect x="594" y="144" width="12" height="32" rx="3"/><rect x="742" y="140" width="12" height="30" rx="3"/><rect x="876" y="124" width="12" height="30" rx="3"/></g>
+<text class="plab" x="600" y="372" text-anchor="middle">bear one another’s burdens · Gal 6:2</text>
+</svg>
+</div>
+<div class="pw">
+<h1>Prayer requests</h1>
+<p class="pverse">“Bear one another’s burdens, and so fulfill the law of Christ.” Galatians 6:2 (ESV)</p>
+<p class="pintro">Share what’s on your heart, and pray for one another. Requests stay up for 7 days, then quietly come down.</p>
+<div id="pjoin" hidden><p>Join the group with the passcode from your group leader to see and share prayer requests.</p><button class="pbtn" type="button" id="pjoinb">Join the group</button></div>
+<form class="slip compose" id="pform" hidden>
+<label for="pin">What can we pray for?</label>
+<textarea id="pin" maxlength="1000" placeholder="A test, a friend, a decision, something to thank God for…"></textarea>
+<div class="prow"><small>Everyone in the group will see this with your name.</small><button class="pbtn" type="submit" id="ppost">Post request</button></div>
+<p class="fine" id="perr" hidden></p>
+</form>
+<p class="note" id="pstate" hidden></p>
+<div class="board" id="pboard"></div>
+</div>
+</main>
+<dialog id="prd" aria-labelledby="prt"><form class="in" id="prform">
+<div class="sh"><h2 id="prt">Reply</h2><button class="nb" id="prclose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p class="ctx" id="prx"></p>
+<label class="sec" for="prin">Your reply</label>
+<textarea id="prin" maxlength="1000" placeholder="Let them know you’re praying, or share an encouragement…"></textarea>
+<p class="fine" id="prerr" hidden></p>
+<div class="prow"><small>Your reply shows with your name.</small><button class="pbtn" type="submit" id="prgo">Post reply</button></div>
+</form></dialog>
 <div class="msg" id="msg"><p>The list of studies didn’t load. Check your connection, then reopen this page.</p></div>
 
 <style>
@@ -204,6 +298,7 @@ dialog::backdrop{background:rgb(24 34 28/.42)}
 <p class="count">Choose a study. Each one keeps its own place and its own group discussion.</p>
 <button class="sr" id="homeb" type="button"><span class="sw" style="background:#e6dcc4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5M6.5 9.5V19h11V9.5M10 19v-5h4v5"/></svg></span><span><b>Home</b><small>This week’s study and what we’re about</small></span></button>
 <button class="sr" id="pplb" type="button" hidden><span class="sw" style="background:#cfdcc4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 13.7c3 .2 5.5 2.2 5.5 5.3"/></svg></span><span><b>Group members</b><small>See who’s in the study</small></span></button>
+<button class="sr" id="prayb" type="button" hidden><span class="sw" style="background:#f1dbd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h10l4 4V19.5H5Z"/><path d="M15 4.5v4h4M8.5 12h7M8.5 15.5h5"/></svg></span><span><b>Prayer requests</b><small>Share requests and pray for one another</small></span></button>
 <h3 class="sec">Studies</h3>
 <div id="series"></div>
 </div></dialog>
@@ -335,7 +430,7 @@ function newest(){let b=null;for(const x of all)if(!b||String(x.date||'')>=Strin
 /* ---------- navigation ---------- */
 function show(it){
   curIt=it;const s=it.s,xs=s.items,i=xs.indexOf(it);
-  home.hidden=true;view.hidden=false;setBarMode(false);
+  home.hidden=true;prayer.hidden=true;view.hidden=false;setBarMode(false);
   if(view.getAttribute('src')!==it.file)view.setAttribute('src',it.file);
   $('pt').textContent=label(it);
   $('ps').textContent=s.title+(it.title?' · '+it.title:'');
@@ -350,6 +445,7 @@ function show(it){
 function route(){
   if(!all.length)return;
   const h=location.hash.slice(1),it=h&&h!=='home'?byId(h):null;
+  if(h==='prayer'){showPrayer();return}
   if(it)show(it);else showHome();
 }
 function go(it){
@@ -417,7 +513,7 @@ $('menu').addEventListener('click',()=>{if(!LIB.series.length)return;renderLib()
 $('lclose').addEventListener('click',()=>lib.close());
 lib.addEventListener('click',e=>{if(e.target===lib)lib.close()});
 document.addEventListener('keydown',e=>{
-  if(sheet.open||lib.open||talk.open||join.open||people.open)return;
+  if(sheet.open||lib.open||talk.open||join.open||people.open||prd.open)return;
   if(e.key==='ArrowLeft')step(-1);
   if(e.key==='ArrowRight')step(1);
 });
@@ -606,6 +702,7 @@ function openJoin(msg){
 function signOut(msg){
   S.code='';S.leader='';store.set('code','');store.set('leader','');
   posts=[];loaded=false;refresh();
+  prayers=[];pLoaded=false;if(!prayer.hidden)paintPrayer();if(!home.hidden)renderHome();
   if(msg)openJoin(msg);
 }
 $('jclose').addEventListener('click',()=>{pending=null;join.close()});
@@ -631,6 +728,7 @@ $('jform').addEventListener('submit',async e=>{
     if(pending){const o=pending;pending=null;if(o.people){if(membersOn)openPeople()}else if(!o.home)openTalk(o)}
     if(!home.hidden)renderHome();
     if(curIt)markVisit(curIt);
+    if(prayerOn!==false)loadPrayers();
   }catch(err){
     $('jerr').hidden=false;
     $('jerr').textContent=err.message==='bad_code'?'That passcode didn’t work. Check with your group leader.'
@@ -739,7 +837,7 @@ function setBarMode(isHome){
   $('htitle').hidden=!isHome;$('htitle').textContent=LIB.name;
 }
 function showHome(){
-  curIt=null;view.hidden=true;home.hidden=false;setBarMode(true);
+  curIt=null;view.hidden=true;prayer.hidden=true;home.hidden=false;setBarMode(true);
   if(talk.open)talk.close();
   renderHome();
 }
@@ -789,7 +887,7 @@ function renderHome(){
     b.append(mi,t);b.addEventListener('click',()=>go2(x));li.append(b);rl.append(li);
   }
   $('hrbox').hidden=!recent.length;
-  renderHomeGroup();
+  renderHomeGroup();renderHomePrayer();
   fillVisitors([nw,...recent].filter(Boolean).map(x=>x.id));
 }
 function go2(it){go(it)}
@@ -832,6 +930,139 @@ $('hall').addEventListener('click',()=>{if(!LIB.series.length)return;renderLib()
 $('homeb').addEventListener('click',()=>{lib.close();goHome()});
 $('brand').addEventListener('click',goHome);
 
+/* ---------- prayer board ---------- */
+const prayer=$('prayer'),prd=$('prd');
+let prayerOn,prayers=[],pLoaded=false,pFailed=false,pBusy=false,pReply=null;
+const PCOL=[['#dfe9d3','#3a4635'],['#f4e6bf','#4a4230'],['#d8e5ee','#32404b'],['#f1dbd6','#4a3634'],['#e5ddee','#3e3747'],['#f3e1cc','#4a3a2c']];
+const hashOf=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const expText=t=>{const ms=t-Date.now();if(ms<=0)return 'Expiring now';const h=Math.ceil(ms/36e5);if(h<24)return `Expires in ${plural(h,'hour')}`;return `Expires in ${plural(Math.ceil(ms/864e5),'day')}`};
+function goPrayer(){if(location.hash.slice(1)==='prayer')showPrayer();else location.hash='prayer'}
+function showPrayer(){
+  curIt=null;view.hidden=true;home.hidden=true;prayer.hidden=false;setBarMode(true);$('htitle').textContent='Prayer requests';
+  if(talk.open)talk.close();
+  paintPrayer();loadPrayers();
+}
+function setPrayerUi(){
+  $('prayb').hidden=!(configured&&prayerOn!==false);
+  if(!home.hidden)renderHomePrayer();
+}
+/* Before the leader runs database update 3, list_prayers doesn't exist: the board stays hidden. A wrong or empty
+   passcode still proves the function exists, so this works before someone joins too. */
+async function probePrayer(){
+  if(!configured){prayerOn=false;setPrayerUi();return}
+  try{
+    const d=await rpc('list_prayers',{p_code:S.code||'',p_token:S.token});
+    prayerOn=true;if(joined()){prayers=normPrayers(d);pLoaded=true}
+  }catch(e){
+    if(isMissingFn(e.message))prayerOn=false;
+    else if(e.message==='bad_code'||e.message==='removed')prayerOn=true;
+  }
+  setPrayerUi();
+}
+function normPrayers(d){return (Array.isArray(d)?d:[]).map(x=>({id:String(x.id),parent:x.parent?String(x.parent):'',name:String(x.name||'Someone'),text:String(x.body||''),at:Date.parse(x.created_at)||0,exp:Date.parse(x.expires_at)||0,mine:x.mine===true}))}
+async function loadPrayers(){
+  if(!configured||!joined()||prayerOn===false)return;
+  try{
+    const d=await rpc('list_prayers',{p_code:S.code,p_token:S.token});
+    prayerOn=true;prayers=normPrayers(d);pLoaded=true;pFailed=false;
+  }catch(e){
+    if(e.message==='removed'){removedOut();return}
+    if(e.message==='bad_code'){signOut(PASS_CHANGED);return}
+    if(isMissingFn(e.message)){prayerOn=false;setPrayerUi();return}
+    pFailed=true;
+  }
+  if(!prayer.hidden)paintPrayer();
+  if(!home.hidden)renderHomePrayer();
+}
+setInterval(()=>{if(document.visibilityState==='visible'&&!prayer.hidden)loadPrayers()},30000);
+function slipEl(p,reps,full){
+  const c=PCOL[hashOf(p.id)%PCOL.length],r=((hashOf(p.id+'r')%5)-2)*0.6;
+  const a=el('article','slip');a.style.setProperty('--pc',`light-dark(${c[0]},${c[1]})`);a.style.setProperty('--r',r+'deg');
+  a.append(el('h3','',p.mine?'You':p.name),el('p','pm',when(p.at)),el('p','pb',p.text));
+  if(!full)return a;
+  const f=el('div','pf');f.append(el('span','exp',expText(p.exp)));
+  const acts=el('div','acts');
+  acts.append(btn('Reply','act rp',()=>openPReply(p)));
+  if(p.mine||S.leader){const d=btn('Delete','act del',()=>{if(!d.dataset.armed){d.dataset.armed='1';d.textContent='Tap again to delete';return}delPrayer(p,d)});acts.append(d)}
+  f.append(acts);a.append(f);
+  if(reps.length){
+    const w=el('div','preps');
+    for(const x of reps){
+      const rp=el('div','prep');const hd=el('div');hd.append(el('b','',x.mine?'You':x.name),el('span','pm',when(x.at)));
+      rp.append(hd,el('p','',x.text));
+      if(x.mine||S.leader){const ra=el('div','acts');const d=btn('Delete','act del',()=>{if(!d.dataset.armed){d.dataset.armed='1';d.textContent='Tap again to delete';return}delPrayer(x,d)});ra.append(d);rp.append(ra)}
+      w.append(rp);
+    }
+    a.append(w);
+  }
+  return a;
+}
+function paintPrayer(){
+  const ok=configured&&joined();
+  $('pjoin').hidden=ok||!configured;$('pform').hidden=!ok;
+  const st=$('pstate'),bd=$('pboard');
+  st.hidden=!(ok&&pFailed&&!pLoaded);st.textContent='Prayer requests can’t be reached right now. They’ll appear here when the connection comes back.';
+  bd.replaceChildren();
+  if(!ok)return;
+  const tops=prayers.filter(p=>!p.parent).sort((a,b)=>b.at-a.at);
+  const reps={};for(const p of prayers)if(p.parent)(reps[p.parent]=reps[p.parent]||[]).push(p);
+  if(!tops.length){bd.append(el('p','pempty',pLoaded?'No requests this week yet. Yours can be the first.':'Loading…'));return}
+  for(const p of tops)bd.append(slipEl(p,(reps[p.id]||[]).sort((a,b)=>a.at-b.at),true));
+}
+function renderHomePrayer(){
+  const box=$('hpbox');if(!box)return;
+  if(!configured||prayerOn===false){box.hidden=true;return}
+  box.hidden=false;
+  const list=$('hplist'),tx=$('hptext');list.replaceChildren();
+  if(!joined()){tx.textContent='Join the group to see and share prayer requests.';return}
+  const tops=prayers.filter(p=>!p.parent).sort((a,b)=>b.at-a.at);
+  tx.textContent=tops.length?`${plural(tops.length,'request')} this week.`:'No requests this week yet.';
+  tops.slice(0,2).forEach(p=>list.append(slipEl(p,[],false)));
+}
+$('pform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const text=$('pin').value.trim();
+  if(!text||pBusy||!joined())return;
+  pBusy=true;$('ppost').disabled=true;$('perr').hidden=true;
+  try{await rpc('add_prayer',{p_code:S.code,p_token:S.token,p_parent:null,p_name:S.name,p_body:text});$('pin').value='';await loadPrayers()}
+  catch(err){pErr($('perr'),err)}
+  pBusy=false;$('ppost').disabled=false;
+});
+function pErr(box,e){
+  const m=e&&e.message;
+  if(m==='removed'){removedOut();return}
+  if(m==='bad_code'){signOut(PASS_CHANGED);return}
+  box.hidden=false;
+  box.textContent=m==='slow_down'?'You’re posting quickly. Wait a few minutes, then try again.'
+    :m==='bad_parent'?'That request has come down or was removed, so your reply couldn’t be added.'
+    :'That didn’t save. Check your connection and try again.';
+}
+function openPReply(p){
+  pReply=p;$('prt').textContent='Reply to '+(p.mine?'your request':p.name);
+  $('prx').textContent=p.text.length>160?p.text.slice(0,160)+'…':p.text;
+  $('prin').value='';$('prerr').hidden=true;prd.showModal();$('prin').focus();
+}
+$('prclose').addEventListener('click',()=>prd.close());
+prd.addEventListener('click',e=>{if(e.target===prd)prd.close()});
+$('prform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const text=$('prin').value.trim();
+  if(!text||pBusy||!pReply)return;
+  pBusy=true;$('prgo').disabled=true;$('prerr').hidden=true;
+  try{await rpc('add_prayer',{p_code:S.code,p_token:S.token,p_parent:pReply.id,p_name:S.name,p_body:text});prd.close();await loadPrayers()}
+  catch(err){pErr($('prerr'),err)}
+  pBusy=false;$('prgo').disabled=false;
+});
+async function delPrayer(p,b){
+  if(pBusy)return;pBusy=true;b.disabled=true;
+  try{await rpc('delete_prayer',{p_code:S.code,p_token:S.token,p_id:p.id,p_leader:S.leader||null});await loadPrayers()}
+  catch(e){if(e.message==='removed'){removedOut()}else{b.disabled=false;b.textContent='Couldn’t delete. Try again';delete b.dataset.armed}}
+  pBusy=false;
+}
+$('pjoinb').addEventListener('click',()=>{pending={home:true};openJoin()});
+$('prayb').addEventListener('click',()=>{lib.close();goPrayer()});
+$('hpgo').addEventListener('click',goPrayer);
+
 window.addEventListener('message',e=>{
   if(e.source!==view.contentWindow||!e.data)return;
   const v=e.data.psalmVersionSet;
@@ -853,6 +1084,7 @@ fetch('library.json',{cache:'no-cache'})
   .catch(()=>{view.hidden=true;$('msg').style.display='grid';$('ps').textContent='Couldn’t load'});
 setMembersUi();
 hello();
+probePrayer();
 }
 </script>
 </body>
