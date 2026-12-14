@@ -4,6 +4,8 @@ This folder is the whole app: the daily studies plus group notes, reflection ans
 Group members need **no account**. They join with their first name and a **group passcode** you choose.
 Setup takes about 20 minutes, once.
 
+*Working with Claude on this app? `CLAUDE.md` holds the study format, theological foundation and publishing steps.*
+
 ## What's in this folder
 
 | File | What it is |

@@ -173,10 +173,20 @@ function show(i){
   try{localStorage.setItem('psalms.last',it.id)}catch(e){}
   watch();
 }
-function route(){
+/* Opening: a study released since this device last checked opens first, even over an old #link.
+   Otherwise the #link, then the study this device last viewed, then the newest. */
+function route(first){
   if(!items.length)return;
-  let i=items.findIndex(x=>x.id===location.hash.slice(1));
-  if(i<0){let l=null;try{l=localStorage.getItem('psalms.last')}catch(e){}i=items.findIndex(x=>x.id===l);if(i<0)i=items.length-1}
+  const latest=items[items.length-1].id;
+  let seen='',last='';
+  try{seen=localStorage.getItem('psalms.seenLatest')||'';last=localStorage.getItem('psalms.last')||''}catch(e){}
+  let i=-1;
+  if(first===true&&seen!==latest)i=items.length-1;
+  if(i<0)i=items.findIndex(x=>x.id===location.hash.slice(1));
+  if(i<0)i=items.findIndex(x=>x.id===last);
+  if(i<0)i=items.length-1;
+  try{localStorage.setItem('psalms.seenLatest',latest)}catch(e){}
+  if(first===true&&location.hash&&location.hash.slice(1)!==items[i].id){try{history.replaceState(null,'','#'+items[i].id)}catch(e){}}
   show(i);
 }
 function go(i){
@@ -218,7 +228,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft')go(cur-1);
   if(e.key==='ArrowRight')go(cur+1);
 });
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>route(false));
 
 /* ---------- group posts (Supabase) ---------- */
 const talk=$('talk'),tlist=$('tlist'),tform=$('tform'),tin=$('tin'),tpost=$('tpost'),terr=$('terr'),tstate=$('tstate'),join=$('join');
@@ -445,7 +455,7 @@ themeWatch.observe(document.documentElement,{attributes:true,attributeFilter:['d
 
 fetch('studies.json',{cache:'no-cache'})
   .then(r=>{if(!r.ok)throw new Error('status');return r.json()})
-  .then(d=>{items=Array.isArray(d.items)?d.items:[];if(!items.length)throw new Error('empty');route()})
+  .then(d=>{items=Array.isArray(d.items)?d.items:[];if(!items.length)throw new Error('empty');route(true)})
   .catch(()=>{view.hidden=true;$('msg').style.display='grid';$('ps').textContent='Couldn’t load'});
 }
 </script>
