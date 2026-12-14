@@ -2,8 +2,10 @@
 
 This repository is a web app that holds **all of a church college small group's Bible studies**. Each study is a
 **series** (a book of the Bible, a section of a book, or a topic) made of **sessions** released one at a time.
-The first series is **Psalms** (one psalm a day, Psalm 1 to 150). Group members read each session, leave notes on
-verses, answer reflection questions and reply to each other.
+The first series is **Psalms** (Psalm 1 to 150). **The group meets in a weekly rhythm: a new lesson is posted every
+Sunday morning**, and members are encouraged to be in Scripture daily through the week. Group members read each
+session, leave notes on verses, answer reflection questions and reply to each other. The site opens on a **home
+page** (group name, purpose, schedule, this week's study, recent studies and who joined each).
 
 The group leader (the repository owner) asks for things like:
 - **"Next"** or **"Next Psalm"**: write the next session of the current series (or the named series) and publish it.
@@ -23,14 +25,17 @@ The group leader (the repository owner) asks for things like:
 `library.json` and fix the log. If the leader forgets where they left off, remind them from these logs.
 When "Next" is ambiguous because more than one series is active, ask which one.
 
-### Psalms (`series/psalms/`, status: active, one psalm per day)
+### Psalms (`series/psalms/`, status: active, one lesson per week, posted Sunday morning)
+
+Lessons 1–2 were posted together on Monday, December 14, 2026, before the weekly rhythm began. From Psalm 3 on,
+each lesson's `date` is the Sunday it is posted.
 
 | Day | Psalm | Title in the app | Date | File |
 |---|---|---|---|---|
 | 1 | 1 | The two ways | 2026-12-14 | `series/psalms/psalm-001.html` |
 | 2 | 2 | The King on Zion | 2026-12-14 | `series/psalms/psalm-002.html` |
 
-**Next up:** Day 3, Psalm 3 ("a shield about me"; David fleeing from Absalom).
+**Next up:** Lesson 3, Psalm 3 ("a shield about me"; David fleeing from Absalom), for **Sunday, December 20, 2026**.
 **Next recap due:** after Psalm 10.
 
 <!-- Add a "### <Series title>" log here for each new series, with the same columns adapted to it. -->
@@ -92,8 +97,8 @@ session should take **about 15–20 minutes** to read unless the series says oth
 This is the format the leader defined for Psalms. **Every series uses it unless the leader asks for changes**;
 adapt the wording of section names to the passage ("Christ in the passage", "Key words (Greek)").
 
-**Header:** a painted hero image, then `Day N · Weekday, Month D · <Unit> N of <Total>` (or `Week N` / `Session N`
-for series without a fixed length), a progress bar when the series has a fixed length, the title (`Psalm N`,
+**Header:** a painted hero image, then `Lesson N · Sunday, Month D · <Unit> N of <Total>` (Psalm 1 and 2 say `Day N`
+from before the weekly rhythm; `Week N` / `Session N` for series without a fixed length), a progress bar when the series has a fixed length, the title (`Psalm N`,
 `John 3`, `Week 2`…), a one-sentence lede, and `Full passage below · V verses · about M minutes`. Then the row of
 section links.
 
@@ -122,7 +127,8 @@ Then the eleven sections:
 10. **Prayer:** a short prayer drawn from the passage's language and themes, ending in Jesus' name.
 11. **Memory verse:** one verse worth memorizing (ESV), with the copy button.
 
-**Footer:** "Next · <next session>" with a one-line teaser, then the attribution line.
+**Footer:** "Next Sunday · <next session>" with a one-line teaser, then the attribution line. Everything on a session
+page is read by the whole group: never put instructions meant for the leader (like "say Next") in it.
 
 **Topical series:** each session centers on one main passage (that passage gets the full KJV/BSB text, verse
 bubbles and verse-by-verse notes). Other passages for the topic go in Cross-references or as short quoted phrases
@@ -198,6 +204,13 @@ session's text**, using **simple drawn/painted-style images and textures in neut
 ```json
 {
   "name": "Bible studies",
+  "home": {
+    "tagline": "A college small group growing in God’s Word together",
+    "schedule": "A new lesson every Sunday morning",
+    "releaseDay": 0,
+    "about": ["paragraph", "paragraph"],
+    "verse": {"text": "“Let the word of Christ dwell in you richly…”", "ref": "Colossians 3:16 (ESV)"}
+  },
   "series": [
     {
       "id": "psalms", "title": "Psalms", "subtitle": "One psalm a day, Psalm 1 to Psalm 150",
@@ -213,7 +226,10 @@ session's text**, using **simple drawn/painted-style images and textures in neut
   ]
 }
 ```
-- `name`: the hub's name (top bar on wide screens, menu title, browser tab). The leader can choose it.
+- `name`: the group's / hub's name (home page title, top bar, menu title, browser tab). The leader can choose it.
+- `home`: the home page's text. `releaseDay` is the weekday lessons appear (0 = Sunday … 6 = Saturday); the home
+  page shows the next one ("Next lesson: Sunday, December 20"), skipping today if today's lesson is already out.
+  The purpose paragraphs came from the leader's own description; change them only when the leader asks.
 - Series fields: `id` and `title` are required. `unit` is the session noun (`Psalm`, `Chapter`, `Week`, `Session`;
   default `Session`). `total` (optional) gives the series a fixed length: its picker becomes a numbered grid with a
   progress bar, split by optional `groups`; without `total` the picker is a dated list. `color` is a `#hex` pastel
@@ -243,9 +259,15 @@ session's text**, using **simple drawn/painted-style images and textures in neut
 - Do not rename these `localStorage` keys, or everyone gets signed out or loses their place: `psalms.name`,
   `psalms.code`, `psalms.leader`, `psalms.token`, `psalms.version`, `psalms.last`, `psalms.lastBy`,
   `psalms.seenLatest`. (The `psalms.` prefix and `window.PSALMS_CONFIG` are historical; keep them.)
-- Opening behavior: the most recently released session in any series (latest `date`; ties go to the one listed
-  last) opens first if this device hasn't seen it; otherwise the `#link`, then the last session viewed, then the
-  newest. The menu reopens each series where the device left off.
+- Opening behavior: the **home page** (`#home` or no link), unless the link names a session (`#psalm-2`), which opens
+  directly. The home page features "This week's study" = the most recently released session in any series (latest
+  `date`; ties go to the one listed last), marked **New** until this device opens it (`psalms.seenLatest`), offers
+  "Pick up where you left off" (`psalms.last`), and lists up to six recent sessions with publish dates. The ≡ menu
+  has Home, Group members and the list of series; each series reopens where the device left off.
+- **Who joined each study:** when a signed-in member opens a session, the app records it (`mark_visit`); the home
+  page shows "Jordan, Sam and 3 others joined this study" under each study (`get_visitors`; names from the members
+  list, removed people left out). Hidden until the database has update 2. The join form tells people their name
+  appears on the studies they open.
 - Post references: `gen` (general), `v<number>` (verse), `q<number>` (reflection question). Replies are one level deep.
 - Group rules the leader chose: **everything posted is shared with the group** (there is no private option; don't add
   one), a reflection's answers stay hidden until you post your own, replies on any post, the leader can delete any post
@@ -259,9 +281,9 @@ session's text**, using **simple drawn/painted-style images and textures in neut
 
 **Database (Supabase)**
 - Schema and functions live in `supabase-setup.sql` (the full, current setup for a new database). Tables
-  (`posts`, `members`, `settings`) are locked; the app only calls `check_code`, `hello`, `get_posts`, `add_post`,
-  `delete_post`, `list_members` and `set_removed`, each of which checks the group passcode (and `set_removed` the
-  leader passcode). Devices marked removed in `members` are refused with `removed`. The column `posts.psalm` holds
+  (`posts`, `members`, `visits`, `settings`) are locked; the app only calls `check_code`, `hello`, `get_posts`,
+  `add_post`, `delete_post`, `list_members`, `set_removed`, `mark_visit` and `get_visitors`, each of which checks the
+  group passcode (and `set_removed` the leader passcode). Devices marked removed in `members` are refused with `removed`. The column `posts.psalm` holds
   the **session id** for every series (the name is historical).
 - **Database updates** for the live database are separate scripts the leader runs once, in order. Keep
   `supabase-setup.sql` equal to "original setup + every update" so new installs need only that file.
@@ -269,6 +291,7 @@ session's text**, using **simple drawn/painted-style images and textures in neut
   | Update | Script | Run on the live database? |
   |---|---|---|
   | 1. Group members list and removal | `supabase-update-members.sql` | Yes, run by the leader on 2026-12-14. |
+  | 2. Who joined each study (home page) | `supabase-update-visits.sql` | Sent to the leader 2026-12-14; not yet confirmed. Ask, and update this cell. |
 - `config.js` holds the project URL and the **publishable** key (safe to be public). Never ask for, store or commit
   the secret key, the database password or either passcode.
 - You can't run SQL on the live database. If a change needs one, write a small idempotent script, test it on a local
@@ -285,8 +308,9 @@ session's text**, using **simple drawn/painted-style images and textures in neut
 3. Look at it once: serve the folder (`python3 -m http.server`), open `index.html` at 390px wide in light and dark
    (for example with Playwright), check the hero, the menu and picker, no sideways scrolling, no console errors.
 4. Append the session to its series in `library.json` and update that series' progress log (section 1).
-5. Commit (`<Series> day N: <session>`, for example `Psalms day 3: Psalm 3`) and push to `main`. GitHub Pages is
-   usually live within 1–2 minutes.
+5. Commit (`<Series> lesson N: <session>`, for example `Psalms lesson 3: Psalm 3`) and push to `main`. GitHub Pages
+   is usually live within 1–2 minutes, and a session is visible as soon as it's pushed (there's no timed release), so
+   publish weekly lessons Saturday night or Sunday morning unless the leader says otherwise.
 6. Tell the leader it's live and name the next session.
 
 To test group features offline, run `supabase-setup.sql` on a local Postgres 16 after creating roles `anon` and

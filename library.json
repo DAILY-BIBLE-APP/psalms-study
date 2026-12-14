@@ -1,23 +1,70 @@
 {
   "name": "Bible studies",
+  "home": {
+    "tagline": "A college small group growing in God’s Word together",
+    "schedule": "A new lesson every Sunday morning",
+    "releaseDay": 0,
+    "about": [
+      "We’re a small group of college students studying the Bible together. A new lesson goes up here every Sunday morning.",
+      "The goal is to get into Scripture every day, not just once a week. Read the lesson and its passage through the week, come back to it often, and share what you’re learning. Leave a note on a verse, answer the reflection questions and reply to one another, so we can encourage each other and grow in the Word together."
+    ],
+    "verse": {
+      "text": "“Let the word of Christ dwell in you richly, teaching and admonishing one another in all wisdom…”",
+      "ref": "Colossians 3:16 (ESV)"
+    }
+  },
   "series": [
     {
       "id": "psalms",
       "title": "Psalms",
-      "subtitle": "One psalm a day, Psalm 1 to Psalm 150",
+      "subtitle": "A walk through the Psalms, one lesson a week",
       "unit": "Psalm",
       "total": 150,
       "color": "#b8cdaa",
       "groups": [
-        {"label": "Book 1", "from": 1, "to": 41},
-        {"label": "Book 2", "from": 42, "to": 72},
-        {"label": "Book 3", "from": 73, "to": 89},
-        {"label": "Book 4", "from": 90, "to": 106},
-        {"label": "Book 5", "from": 107, "to": 150}
+        {
+          "label": "Book 1",
+          "from": 1,
+          "to": 41
+        },
+        {
+          "label": "Book 2",
+          "from": 42,
+          "to": 72
+        },
+        {
+          "label": "Book 3",
+          "from": 73,
+          "to": 89
+        },
+        {
+          "label": "Book 4",
+          "from": 90,
+          "to": 106
+        },
+        {
+          "label": "Book 5",
+          "from": 107,
+          "to": 150
+        }
       ],
       "items": [
-        {"id": "psalm-1", "n": 1, "title": "The two ways", "file": "series/psalms/psalm-001.html", "date": "2026-12-14", "esv": "Psalm 1"},
-        {"id": "psalm-2", "n": 2, "title": "The King on Zion", "file": "series/psalms/psalm-002.html", "date": "2026-12-14", "esv": "Psalm 2"}
+        {
+          "id": "psalm-1",
+          "n": 1,
+          "title": "The two ways",
+          "file": "series/psalms/psalm-001.html",
+          "date": "2026-12-14",
+          "esv": "Psalm 1"
+        },
+        {
+          "id": "psalm-2",
+          "n": 2,
+          "title": "The King on Zion",
+          "file": "series/psalms/psalm-002.html",
+          "date": "2026-12-14",
+          "esv": "Psalm 2"
+        }
       ]
     }
   ]

@@ -1,6 +1,6 @@
 # Small-group Bible studies: self-hosted group app
 
-This folder is the whole app: a hub for the group's Bible studies (starting with Psalms, one psalm a day), plus group notes, reflection answers and replies. The **≡** menu switches between studies.
+This folder is the whole app: a hub for the group's Bible studies (starting with Psalms, a new lesson every Sunday morning), plus group notes, reflection answers and replies. The **≡** menu switches between studies.
 Group members need **no account**. They join with their first name and a **group passcode** you choose.
 Setup takes about 20 minutes, once.
 
@@ -70,6 +70,7 @@ on every post, and **Show anyway** on reflections you haven't answered yet.
   ```
   Everyone gets asked for the new group passcode the next time they open the app.
 - **Reading the passage:** each session shows the full passage in the King James Version with a switch to the Berean Standard Bible; the top bar links to the ESV.
+- **Home page:** the site opens on a home page with the group's name, purpose and weekly schedule, this week's study, recent studies and who has joined each. Its text lives in `library.json` under `home`; ask Claude to change it.
 - **Group members:** the ≡ menu has a **Group members** list showing who has joined. As leader you also see each person's devices and last activity, and can **Remove** someone (or **Restore** them). Removal blocks the devices they've used under that name; to lock someone out completely, also change the group passcode.
-- **Database updates:** when a new feature needs the database changed, there's a script to run once in Supabase's SQL Editor (like the first setup). Update 1 is `supabase-update-members.sql` (group members). `supabase-setup.sql` already includes every update, for brand-new installs.
+- **Database updates:** when a new feature needs the database changed, there's a script to run once in Supabase's SQL Editor (like the first setup). Update 1 is `supabase-update-members.sql` (group members); update 2 is `supabase-update-visits.sql` (who joined each study, on the home page). `supabase-setup.sql` already includes every update, for brand-new installs.
 - **Adding a new study series:** ask Claude to "start a new study on …". It adds the series to `library.json`, and it appears in the ≡ menu for everyone.

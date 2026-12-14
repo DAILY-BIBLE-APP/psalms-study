@@ -44,6 +44,7 @@ button,textarea{font:inherit;color:inherit}
 <header class="bar">
 <button class="nb" id="menu" type="button" aria-haspopup="dialog" aria-label="All studies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <span class="brand" id="brand">Bible studies</span>
+<span class="htitle" id="htitle" hidden></span>
 <button class="nb" id="prev" type="button" aria-label="Previous study" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button class="pk" id="pick" type="button" aria-haspopup="dialog" aria-label="Choose a session"><span><span class="pt" id="pt">Bible studies</span><span class="ps" id="ps">Loading…</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
 <a class="nb esv" id="esv" href="https://www.esv.org/" aria-label="Read this passage in the ESV">ESV<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
@@ -51,6 +52,108 @@ button,textarea{font:inherit;color:inherit}
 <button class="nb" id="next" type="button" aria-label="Next study" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 </header>
 <iframe id="view" title="Daily study"></iframe>
+
+<style>
+/* Home page: lives in the app frame, shown instead of a study. Painted banner: an open Bible, a lamp (Ps 119:105), mugs for the group. */
+#home{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.hhero{height:clamp(210px,calc(26vh + 9vw),400px);background:var(--hk2);
+--hk1:light-dark(#e9eee6,#1a221f);--hk2:light-dark(#f2eee4,#262d29);--win:light-dark(#dfeaec,#2d3e47);--winf:light-dark(#c9d2c4,#4a5548);--glow:light-dark(#f6dcaa,#e9c98c);--tbl:light-dark(#d9c3a3,#5a4a3a);--tbld:light-dark(#c2a885,#463a2e);--cov:light-dark(#8fa38b,#3d5040);--pg:light-dark(#fbf8f0,#d9d3c4);--pgs:light-dark(#ebe4d4,#b9b2a3);--ln:light-dark(#c9c2b3,#8f897c);--rib:light-dark(#d9a5a0,#b07c78);--clay:light-dark(#d6aa8c,#9c7660);--clayd:light-dark(#bb8c70,#76584a);--mug1:light-dark(#b9cbd8,#526a7c);--mug2:light-dark(#e6cf98,#8a7646);--mug3:light-dark(#cfdcc4,#55684d);--steam:light-dark(#c9c4b8,#8b9089);--shd:light-dark(#c4ad8c,#2a231c)}
+.hhero svg{display:block;width:100%;height:100%}
+.hk1{stop-color:var(--hk1)}.hk2{stop-color:var(--hk2)}
+.f-win{fill:var(--win)}.f-winf{fill:var(--winf)}.f-glow{fill:var(--glow)}.f-tbl{fill:var(--tbl)}.f-tbld{fill:var(--tbld)}.f-cov{fill:var(--cov)}.f-pg{fill:var(--pg)}.f-pgs{fill:var(--pgs)}.f-rib{fill:var(--rib)}.f-clay{fill:var(--clay)}.f-clayd{fill:var(--clayd)}.f-mug1{fill:var(--mug1)}.f-mug2{fill:var(--mug2)}.f-mug3{fill:var(--mug3)}.f-shd{fill:var(--shd);opacity:.6}
+.s-ln,.s-steam,.s-handle{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.s-ln{stroke:var(--ln);stroke-width:2.5}.s-steam{stroke:var(--steam);stroke-width:3;opacity:.7}.s-handle{stroke-width:9}
+.hlab{font:italic 400 24px "Source Serif 4",Georgia,serif;fill:var(--ink);opacity:.72}
+.hw{max-width:720px;margin:0 auto;padding:22px max(5vw,18px) 56px}
+.hw h1{font:600 clamp(38px,7vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0}
+.htag{font-style:italic;color:var(--soft);font-size:18px;margin:8px 0 16px}
+.sched{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:9px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-size:15px;margin:0}
+.sched b{color:var(--acc)}
+.hs{font:600 28px/1.1 "Cormorant Garamond",Georgia,serif;margin:34px 0 12px}
+.feat{background:var(--card);border-radius:22px 16px 24px 14px;padding:18px 20px 20px;box-shadow:0 1px 0 var(--line)}
+.feat .lbl{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+.feat h3{font:600 32px/1.1 "Cormorant Garamond",Georgia,serif;margin:10px 0 4px}
+.feat .ft{font-style:italic;font-size:18px;margin:0}
+.newb{display:inline-block;background:var(--acc);color:var(--card);font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px}
+.mini{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;font:600 15px/1 "Cormorant Garamond",Georgia,serif;color:#2b2f2a}
+.go{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:var(--acc);color:var(--card);font-weight:600;cursor:pointer;margin-top:14px}
+.cont{margin:12px 0 0;font-size:15px;color:var(--soft)}
+.lk{border:0;background:none;padding:6px 2px;min-height:36px;color:var(--acc);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ppl{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:var(--soft)}
+.avs{display:flex;flex:none}.avs span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 14px/1 "Cormorant Garamond",Georgia,serif;color:#2b2f2a;border:2px solid var(--card);margin-left:-8px}.avs span:first-child{margin-left:0}
+.about p{margin:0 0 12px}
+.vq{margin:16px 0 0;padding:4px 0 4px 16px;border-left:3px solid var(--acc);font-style:italic}
+.vq cite{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:4px}
+.rl{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rl button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;width:100%;text-align:start;padding:14px;border:1px solid var(--line);border-radius:16px 11px 18px 10px;background:var(--card);cursor:pointer;font-size:15px}
+.rl b{font:600 21px/1.15 "Cormorant Garamond",Georgia,serif;display:block}
+.rl small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.rl .avs span{border-color:var(--card)}
+.hb{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.sb{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-size:15px}
+.sb.pri{background:var(--acc);color:var(--card);border-color:var(--acc);font-weight:600}
+.htitle{flex:1;text-align:center;font:600 22px/1.1 "Cormorant Garamond",Georgia,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:680px){.htitle{display:none!important}}
+#brand{cursor:pointer}
+</style>
+<main id="home" hidden>
+<div class="hhero">
+<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Watercolor painting: an open Bible on a table beside a small oil lamp, with mugs of coffee nearby and soft morning light from a window.">
+<defs>
+<linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hk1"/><stop offset="1" class="hk2"/></linearGradient>
+<filter id="hwc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="21" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4" result="g"/><feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 .05" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
+<filter id="hwc2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="2" result="g"/><feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 0 0 0 .1" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
+</defs>
+<rect x="-40" y="-40" width="1280" height="560" fill="url(#hsky)"/>
+<g filter="url(#hwc)">
+<rect class="f-winf" x="478" y="26" width="244" height="236" rx="6"/>
+<rect class="f-win" x="492" y="40" width="102" height="100"/><rect class="f-win" x="606" y="40" width="102" height="100"/>
+<rect class="f-win" x="492" y="150" width="102" height="98"/><rect class="f-win" x="606" y="150" width="102" height="98"/>
+<circle class="f-glow" cx="600" cy="140" r="210" opacity=".18"/>
+<circle class="f-glow" cx="282" cy="286" r="84" opacity=".3"/>
+<path class="f-tbl" d="M-40 318C200 306 420 312 600 314S1000 304 1240 316V560H-40Z"/>
+<path class="f-tbld" d="M-40 318C200 306 420 312 600 314S1000 304 1240 316V334C1000 324 800 332 600 332S200 326 -40 336Z"/>
+</g>
+<g filter="url(#hwc2)">
+<ellipse class="f-shd" cx="604" cy="402" rx="210" ry="18"/>
+<path class="f-cov" d="M404 330C480 304 560 312 600 322C640 312 720 304 796 330L800 404C720 386 650 392 600 404C550 392 480 386 400 404Z"/>
+<path class="f-pg" d="M414 326C488 302 560 306 598 320L598 392C556 380 490 380 414 398Z"/>
+<path class="f-pg" d="M602 320C640 306 712 302 786 326L786 398C710 380 644 380 602 392Z"/>
+<path class="f-pgs" d="M560 312C578 314 590 316 598 320L598 392C590 388 580 386 566 384Z" opacity=".8"/>
+<path class="f-rib" d="M598 388L606 388L612 438L602 430L594 440Z"/>
+<g transform="translate(594 70) scale(-.8 .8)">
+<ellipse class="f-shd" cx="302" cy="356" rx="64" ry="9"/>
+<path class="f-clay" d="M248 334C250 314 280 304 306 306C334 308 352 318 362 330L392 326L366 342C346 356 278 358 256 350Z"/>
+<path class="f-clayd" d="M248 334C250 314 266 306 284 305C270 318 266 334 270 352C258 350 250 344 248 334Z" opacity=".7"/>
+<ellipse class="f-clayd" cx="300" cy="314" rx="22" ry="6"/>
+<path class="f-glow" d="M386 326C380 306 384 290 392 276C400 292 402 308 396 326Z"/>
+</g>
+<ellipse transform="translate(-40 0)" class="f-shd" cx="902" cy="372" rx="96" ry="10"/>
+<path transform="translate(-40 0)" class="f-mug1" d="M842 300H902L898 368C898 374 892 378 886 378H858C852 378 846 374 846 368Z"/>
+<path transform="translate(-40 0)" class="f-mug2" d="M918 312H972L968 372C968 377 963 380 958 380H932C927 380 922 377 922 372Z"/>
+<path transform="translate(-40 0)" class="f-mug3" d="M790 330H834L831 376C831 380 827 383 823 383H801C797 383 793 380 793 376Z"/>
+</g>
+<path transform="translate(-40 0)" class="s-handle" style="stroke:var(--mug1)" d="M902 318C924 318 924 352 900 352"/>
+<path transform="translate(-40 0)" class="s-handle" style="stroke:var(--mug2)" d="M970 328C990 330 990 360 968 360"/>
+<path class="s-ln" d="M436 334C480 322 530 320 580 326M436 348C480 336 530 334 580 340M436 362C480 350 530 348 580 354M620 326C670 320 720 322 766 334M620 340C670 334 720 336 766 348M620 354C670 348 720 350 766 362"/>
+<path transform="translate(-40 0)" class="s-steam" d="M864 290c-10-16 10-26 0-44M884 288c-10-16 10-26 0-44M944 302c-8-14 8-22 0-38"/>
+<text class="hlab" x="338" y="404" text-anchor="middle">a lamp to my feet</text>
+<text class="hlab" x="858" y="420" text-anchor="middle">together</text>
+</svg>
+</div>
+<div class="hw">
+<h1 id="hname">Bible studies</h1>
+<p class="htag" id="htag" hidden></p>
+<p class="sched" id="hsched" hidden></p>
+<h2 class="hs" id="hfh">This week’s study</h2>
+<div id="hfeat"></div>
+<p class="cont" id="hcont" hidden></p>
+<section id="habox" hidden><h2 class="hs">Why we’re here</h2><div class="about" id="habout"></div></section>
+<section id="hrbox" hidden><h2 class="hs">Recent studies</h2><ul class="rl" id="hrecent"></ul></section>
+<section id="hgbox" hidden><h2 class="hs">Our group</h2><p id="hgtext"></p><div class="hb" id="hgbtn"></div></section>
+<div class="hb" style="margin-top:30px"><button class="sb" type="button" id="hall">All studies</button></div>
+</div>
+</main>
 <div class="msg" id="msg"><p>The list of studies didn’t load. Check your connection, then reopen this page.</p></div>
 
 <style>
@@ -99,6 +202,7 @@ dialog::backdrop{background:rgb(24 34 28/.42)}
 <dialog id="lib" aria-labelledby="lt"><div class="in">
 <div class="sh"><h2 id="lt">Bible studies</h2><button class="nb" id="lclose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <p class="count">Choose a study. Each one keeps its own place and its own group discussion.</p>
+<button class="sr" id="homeb" type="button"><span class="sw" style="background:#e6dcc4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5M6.5 9.5V19h11V9.5M10 19v-5h4v5"/></svg></span><span><b>Home</b><small>This week’s study and what we’re about</small></span></button>
 <button class="sr" id="pplb" type="button" hidden><span class="sw" style="background:#cfdcc4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 13.7c3 .2 5.5 2.2 5.5 5.3"/></svg></span><span><b>Group members</b><small>See who’s in the study</small></span></button>
 <h3 class="sec">Studies</h3>
 <div id="series"></div>
@@ -185,7 +289,7 @@ dialog::backdrop{background:rgb(24 34 28/.42)}
 <details id="jlead"><summary>I’m the group leader</summary><label>Leader passcode<input id="jleader" type="password" autocomplete="off"></label></details>
 <p class="fine" id="jerr" hidden></p>
 <button type="submit" id="jgo">Join</button>
-<p class="fine" style="margin:0">Your name and passcode are saved on this device only.</p>
+<p class="fine" style="margin:0">Your name appears with your posts and on the studies you open. Your name and passcode are saved on this device only.</p>
 </form></dialog>
 
 <script>
@@ -211,7 +315,7 @@ const byId=id=>all.find(x=>x.id===id)||null;
 
 /* ---------- library: series of studies, each with its own sessions ---------- */
 function setLibrary(d){
-  LIB={name:typeof d.name==='string'&&d.name.trim()?d.name.trim():'Bible studies',series:[]};
+  LIB={name:typeof d.name==='string'&&d.name.trim()?d.name.trim():'Bible studies',home:d.home&&typeof d.home==='object'?d.home:{},series:[]};
   all=[];
   for(const s of Array.isArray(d.series)?d.series:[]){
     if(!s||typeof s.id!=='string')continue;
@@ -231,6 +335,7 @@ function newest(){let b=null;for(const x of all)if(!b||String(x.date||'')>=Strin
 /* ---------- navigation ---------- */
 function show(it){
   curIt=it;const s=it.s,xs=s.items,i=xs.indexOf(it);
+  home.hidden=true;view.hidden=false;setBarMode(false);
   if(view.getAttribute('src')!==it.file)view.setAttribute('src',it.file);
   $('pt').textContent=label(it);
   $('ps').textContent=s.title+(it.title?' · '+it.title:'');
@@ -238,21 +343,14 @@ function show(it){
   prev.disabled=i<=0;next.disabled=i>=xs.length-1;
   next.title=next.disabled&&Number(s.total)>0?`${unitOf(s)} ${maxN(s)+1} is up next.`:'';
   lsSet('last',it.id);const lb=lastBy();lb[s.id]=it.id;lsSet('lastBy',JSON.stringify(lb));
-  watch();
+  const nw=newest();if(nw&&nw.id===it.id)lsSet('seenLatest',it.id);
+  watch();markVisit(it);
 }
-/* Opening: a session released since this device last checked opens first, even over an old #link.
-   Otherwise the #link, then the session this device last viewed, then the newest. */
-function route(first){
+/* Opening: the home page, unless the link names a session (#psalm-2). */
+function route(){
   if(!all.length)return;
-  const nw=newest(),seen=lsGet('seenLatest');
-  let it=null;
-  if(first===true&&seen!==nw.id)it=nw;
-  if(!it)it=byId(location.hash.slice(1));
-  if(!it)it=byId(lsGet('last'));
-  if(!it)it=nw;
-  lsSet('seenLatest',nw.id);
-  if(first===true&&location.hash&&location.hash.slice(1)!==it.id){try{history.replaceState(null,'','#'+it.id)}catch(e){}}
-  show(it);
+  const h=location.hash.slice(1),it=h&&h!=='home'?byId(h):null;
+  if(it)show(it);else showHome();
 }
 function go(it){
   if(!it)return;
@@ -323,7 +421,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft')step(-1);
   if(e.key==='ArrowRight')step(1);
 });
-window.addEventListener('hashchange',()=>route(false));
+window.addEventListener('hashchange',route);
 
 /* ---------- group posts (Supabase) ---------- */
 const talk=$('talk'),tlist=$('tlist'),tform=$('tform'),tin=$('tin'),tpost=$('tpost'),terr=$('terr'),tstate=$('tstate'),join=$('join');
@@ -530,7 +628,9 @@ $('jform').addEventListener('submit',async e=>{
     join.close();posts=[];loaded=false;
     await load();
     setMembersUi();
-    if(pending){const o=pending;pending=null;if(o.people){if(membersOn)openPeople()}else openTalk(o)}
+    if(pending){const o=pending;pending=null;if(o.people){if(membersOn)openPeople()}else if(!o.home)openTalk(o)}
+    if(!home.hidden)renderHome();
+    if(curIt)markVisit(curIt);
   }catch(err){
     $('jerr').hidden=false;
     $('jerr').textContent=err.message==='bad_code'?'That passcode didn’t work. Check with your group leader.'
@@ -555,7 +655,7 @@ async function hello(){
   if(!configured||!joined())return null;
   try{
     const r=await rpc('hello',{p_code:S.code,p_token:S.token,p_name:S.name,p_leader:S.leader||null});
-    membersOn=true;setMembersUi();
+    membersOn=true;setMembersUi();if(!home.hidden)renderHomeGroup();
     if(r&&r.removed)removedOut();
     return r;
   }catch(e){
@@ -615,6 +715,123 @@ $('pplb').addEventListener('click',openPeople);
 $('pclose').addEventListener('click',()=>people.close());
 people.addEventListener('click',e=>{if(e.target===people)people.close()});
 
+/* ---------- home page ---------- */
+const home=$('home');
+let visitsOn;const visited=new Set();
+const fmtLong=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));if(!m)return '';const t=new Date(+m[1],+m[2]-1,+m[3]);return t.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',...(t.getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})})};
+const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const initials=s=>{const wd=String(s.title).split(/\s+/).filter(w=>w&&!/^(a|an|and|of|the|to|in|on|for)$/i.test(w));return String(s.short||(wd.length>1?(wd[0][0]+wd[1][0]).toUpperCase():String(s.title).slice(0,2)))};
+function byRecent(){return all.map((x,i)=>[x,i]).sort((a,b)=>String(b[0].date||'').localeCompare(String(a[0].date||''))||b[1]-a[1]).map(p=>p[0])}
+/* The next release day (home.releaseDay: 0 = Sunday). If today is release day and today's lesson is already out, the following week. */
+function nextRelease(day){
+  if(!(day>=0&&day<=6))return null;
+  const t=new Date();t.setHours(12,0,0,0);
+  let add=(day-t.getDay()+7)%7;
+  const nw=newest();
+  if(add===0&&nw&&nw.date===todayStr())add=7;
+  t.setDate(t.getDate()+add);
+  return {date:t,today:add===0};
+}
+function goHome(){if(location.hash.slice(1)==='home')showHome();else location.hash='home'}
+function setBarMode(isHome){
+  prev.hidden=next.hidden=pick.hidden=isHome;
+  if(isHome){esv.hidden=true;$('talkb').hidden=true}
+  $('htitle').hidden=!isHome;$('htitle').textContent=LIB.name;
+}
+function showHome(){
+  curIt=null;view.hidden=true;home.hidden=false;setBarMode(true);
+  if(talk.open)talk.close();
+  renderHome();
+}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function pplRow(id){const r=el('div','ppl');r.dataset.sid=id;r.hidden=true;return r}
+function renderHome(){
+  const H=LIB.home&&typeof LIB.home==='object'?LIB.home:{};
+  $('hname').textContent=LIB.name;
+  $('htag').hidden=!H.tagline;$('htag').textContent=H.tagline||'';
+  const nr=nextRelease(Number(H.releaseDay));
+  const sc=$('hsched');sc.replaceChildren();
+  if(H.schedule||nr){
+    if(H.schedule)sc.append(el('span','',String(H.schedule)));
+    if(nr){const b=el('b','',nr.today?'Next lesson: today':'Next lesson: '+nr.date.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}));sc.append(b)}
+    sc.hidden=false;
+  }else sc.hidden=true;
+  /* This week's study: the newest session. */
+  const nw=newest(),hf=$('hfeat');hf.replaceChildren();
+  if(nw){
+    const card=el('div','feat');
+    const lbl=el('div','lbl');const mi=el('span','mini',initials(nw.s));mi.style.background=okColor(nw.s.color);
+    lbl.append(mi,el('span','',nw.s.title+(nw.date?' · '+fmtLong(nw.date):'')));
+    if(lsGet('seenLatest')!==nw.id)lbl.append(el('span','newb','New'));
+    card.append(lbl,el('h3','',label(nw)));
+    if(nw.title)card.append(el('p','ft',nw.title));
+    card.append(pplRow(nw.id));
+    const go=el('button','go',lsGet('seenLatest')===nw.id?'Open this study':'Start reading');go.type='button';go.addEventListener('click',()=>go2(nw));
+    card.append(go);hf.append(card);
+  }
+  const last=byId(lsGet('last')),hc=$('hcont');hc.replaceChildren();
+  if(last&&nw&&last.id!==nw.id){
+    hc.append('Pick up where you left off: ');const b=el('button','lk',label(last)+(last.title?' · '+last.title:''));b.type='button';b.addEventListener('click',()=>go2(last));hc.append(b);hc.hidden=false;
+  }else hc.hidden=true;
+  /* About. */
+  const ab=$('habout');ab.replaceChildren();
+  const paras=Array.isArray(H.about)?H.about:[];
+  paras.forEach(t=>ab.append(el('p','',String(t))));
+  if(H.verse&&H.verse.text){const q=el('blockquote','vq',String(H.verse.text));if(H.verse.ref)q.append(el('cite','',String(H.verse.ref)));ab.append(q)}
+  $('habox').hidden=!ab.childNodes.length;
+  /* Recent studies (after this week's). */
+  const rl=$('hrecent');rl.replaceChildren();
+  const recent=byRecent().filter(x=>x!==nw).slice(0,6);
+  for(const x of recent){
+    const li=el('li'),b=el('button');b.type='button';
+    const mi=el('span','mini',initials(x.s));mi.style.background=okColor(x.s.color);
+    const t=el('span');t.append(el('b','',label(x)+(x.title?' · '+x.title:'')),el('small','',x.s.title+(x.date?' · published '+fmtLong(x.date):'')),pplRow(x.id));
+    b.append(mi,t);b.addEventListener('click',()=>go2(x));li.append(b);rl.append(li);
+  }
+  $('hrbox').hidden=!recent.length;
+  renderHomeGroup();
+  fillVisitors([nw,...recent].filter(Boolean).map(x=>x.id));
+}
+function go2(it){go(it)}
+function renderHomeGroup(){
+  const box=$('hgbox'),tx=$('hgtext'),bt=$('hgbtn');
+  if(!configured){box.hidden=true;return}
+  bt.replaceChildren();box.hidden=false;
+  if(!joined()){
+    tx.textContent='Join with the passcode from your group leader to leave notes, answer the reflection questions and see who’s studying with you.';
+    const j=el('button','sb pri','Join the group');j.type='button';j.addEventListener('click',()=>{pending={home:true};openJoin()});bt.append(j);
+  }else{
+    tx.textContent='You’re signed in as '+S.name+(S.leader?' (group leader)':'')+'.';
+    if(membersOn){const m=el('button','sb','Group members');m.type='button';m.addEventListener('click',openPeople);bt.append(m)}
+  }
+}
+/* "Jordan, Sam and 3 others joined this study" under each study, for signed-in members. */
+async function fillVisitors(ids){
+  if(!configured||!joined()||visitsOn===false||!ids.length)return;
+  let d=null;
+  try{d=await rpc('get_visitors',{p_code:S.code,p_token:S.token,p_sessions:ids});visitsOn=true}
+  catch(e){if(isMissingFn(e.message))visitsOn=false;else if(e.message==='removed')removedOut();return}
+  const by={};for(const r of Array.isArray(d)?d:[])(by[r.session]=by[r.session]||[]).push(r);
+  for(const row of home.querySelectorAll('.ppl[data-sid]')){
+    const list=by[row.dataset.sid]||[];row.replaceChildren();
+    if(!list.length){row.append(el('span','','No one has opened this yet. Be the first.'));row.hidden=false;continue}
+    const av=el('span','avs');
+    list.slice(0,4).forEach(p=>{const a=el('span','',String(p.name||'?').trim().charAt(0).toUpperCase());a.style.background=avColor(p.name);av.append(a)});
+    const nm=list.map(p=>p.me?'You':String(p.name||'Someone'));
+    const txt=nm.length===1?`${nm[0]} joined this study`:nm.length===2?`${nm[0]} and ${nm[1]} joined this study`:nm.length===3?`${nm[0]}, ${nm[1]} and ${nm[2]} joined this study`:`${nm[0]}, ${nm[1]} and ${nm.length-2} others joined this study`;
+    row.append(av,el('span','',txt));row.hidden=false;
+  }
+}
+async function markVisit(it){
+  if(!configured||!joined()||visitsOn===false||!it||visited.has(it.id))return;
+  visited.add(it.id);
+  try{await rpc('mark_visit',{p_code:S.code,p_token:S.token,p_session:it.id});visitsOn=true}
+  catch(e){if(isMissingFn(e.message))visitsOn=false;else if(e.message==='removed')removedOut();else visited.delete(it.id)}
+}
+$('hall').addEventListener('click',()=>{if(!LIB.series.length)return;renderLib();lib.showModal()});
+$('homeb').addEventListener('click',()=>{lib.close();goHome()});
+$('brand').addEventListener('click',goHome);
+
 window.addEventListener('message',e=>{
   if(e.source!==view.contentWindow||!e.data)return;
   const v=e.data.psalmVersionSet;
@@ -632,7 +849,7 @@ themeWatch.observe(document.documentElement,{attributes:true,attributeFilter:['d
 
 fetch('library.json',{cache:'no-cache'})
   .then(r=>{if(!r.ok)throw new Error('status');return r.json()})
-  .then(d=>{setLibrary(d);if(!all.length)throw new Error('empty');route(true)})
+  .then(d=>{setLibrary(d);if(!all.length)throw new Error('empty');route()})
   .catch(()=>{view.hidden=true;$('msg').style.display='grid';$('ps').textContent='Couldn’t load'});
 setMembersUi();
 hello();
