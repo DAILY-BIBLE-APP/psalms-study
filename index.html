@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 /* App shell: constant pale-sage paper frame; each study inside keeps its own painted theme. Group posts live here. */
-:root{color-scheme:light dark;--bg:light-dark(#eef0e6,#1b231f);--ink:light-dark(#25302a,#e8e6dc);--soft:light-dark(#5a675d,#a9b3a8);--card:light-dark(#f8f7f0,#232c27);--line:light-dark(#d3dacb,#37443c);--acc:light-dark(#336f74,#8fc6c9);--done:light-dark(#b8cdaa,#3f5a43);--warn:light-dark(#8a3b2e,#e8a598);
+:root{color-scheme:light dark;--bg:light-dark(#eef0e6,#1b231f);--ink:light-dark(#25302a,#e8e6dc);--soft:light-dark(#5a675d,#a9b3a8);--card:light-dark(#f8f7f0,#232c27);--line:light-dark(#d3dacb,#46544b);--rim:light-dark(rgb(37 48 42/.15),rgb(232 230 220/.17));--acc:light-dark(#336f74,#8fc6c9);--done:light-dark(#b8cdaa,#3f5a43);--warn:light-dark(#8a3b2e,#e8a598);
 --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .33 0 0 0 0 .25 .3 0 0 0 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -70,7 +70,7 @@ button,textarea{font:inherit;color:inherit}
 .sched{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:9px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-size:15px;margin:0}
 .sched b{color:var(--acc)}
 .hs{font:600 28px/1.1 "Cormorant Garamond",Georgia,serif;margin:34px 0 12px}
-.feat{background:var(--card);border-radius:22px 16px 24px 14px;padding:18px 20px 20px;box-shadow:0 1px 0 var(--line)}
+.feat{background:var(--card);border:1px solid var(--rim);border-radius:22px 16px 24px 14px;padding:18px 20px 20px}
 .feat .lbl{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
 .feat h3{font:600 32px/1.1 "Cormorant Garamond",Georgia,serif;margin:10px 0 4px}
 .feat .ft{font-style:italic;font-size:18px;margin:0}
@@ -176,7 +176,7 @@ button,textarea{font:inherit;color:inherit}
 .pw h1{font:600 clamp(36px,7vw,50px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0}
 .pverse{font-style:italic;color:var(--soft);font-size:17px;margin:8px 0 6px}
 .pintro{color:var(--soft);font-size:15px;margin:0 0 22px}
-.slip{position:relative;display:inline-block;width:100%;break-inside:avoid;margin:0 0 26px;padding:24px 18px 14px;background:var(--pc,var(--card));color:var(--ink);border-radius:5px 9px 7px 11px;box-shadow:0 1px 0 rgb(0 0 0/.05),0 10px 20px -14px rgb(0 0 0/.35);transform:rotate(var(--r,0deg))}
+.slip{position:relative;display:inline-block;width:100%;break-inside:avoid;margin:0 0 26px;padding:24px 18px 14px;background:var(--pc,var(--card));color:var(--ink);border:1px solid light-dark(rgb(0 0 0/.07),rgb(255 255 255/.13));border-radius:5px 9px 7px 11px;box-shadow:0 1px 0 rgb(0 0 0/.05),0 10px 20px -14px rgb(0 0 0/.35);transform:rotate(var(--r,0deg))}
 .slip::before{content:"";position:absolute;top:-11px;left:50%;width:86px;height:22px;margin-left:-43px;background:var(--tape,light-dark(rgb(255 255 255/.6),rgb(255 255 255/.16)));border-radius:2px;transform:rotate(calc(var(--r,0deg) * -2.5));opacity:.8}
 .slip h3{font:600 23px/1.15 "Cormorant Garamond",Georgia,serif;margin:0}
 .slip .pm{font-size:13px;color:var(--soft);margin:2px 0 8px}
@@ -261,9 +261,9 @@ button,textarea{font:inherit;color:inherit}
 <div class="msg" id="msg"><p>The list of studies didn’t load. Check your connection, then reopen this page.</p></div>
 
 <style>
-dialog{width:min(600px,calc(100% - 20px));max-height:min(88vh,820px);margin:auto;padding:0;border:0;border-radius:26px 18px 28px 16px;background:var(--grain),var(--card);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.25)}
+dialog{width:min(600px,calc(100% - 20px));max-height:min(88vh,820px);margin:auto;padding:0;border:1px solid var(--rim);border-radius:26px 18px 28px 16px;background:var(--grain),var(--card);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.25)}
 dialog[open]{display:flex;flex-direction:column}
-dialog::backdrop{background:rgb(24 34 28/.42)}
+dialog::backdrop{background:light-dark(rgb(24 34 28/.42),rgb(6 10 8/.62))}
 .in{overflow:auto;padding:18px 20px 28px}
 .sh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .sh h2{font:600 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:6px 0 0}
@@ -315,7 +315,7 @@ dialog::backdrop{background:rgb(24 34 28/.42)}
 
 <style>
 .pl{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
-.pl li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px 10px 16px 9px;background:var(--bg)}
+.pl li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--rim);border-radius:14px 10px 16px 9px;background:var(--bg)}
 .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 19px/1 "Cormorant Garamond",Georgia,serif;color:#2b2f2a}
 .pl b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pl small{display:block;font-size:13px;color:var(--soft)}
@@ -336,7 +336,7 @@ dialog::backdrop{background:rgb(24 34 28/.42)}
 .ctx{font:italic 400 16px/1.45 "Source Serif 4",Georgia,serif;color:var(--soft);margin:8px 0 0;border-left:3px solid var(--line);padding-left:12px}
 .note{font-size:15px;color:var(--soft);margin:14px 0 0}
 .sec{font:600 22px/1.2 "Cormorant Garamond",Georgia,serif;margin:20px 0 8px}
-.pst{background:var(--bg);border-radius:16px 11px 18px 10px;padding:12px 14px;margin-bottom:10px}
+.pst{background:var(--bg);border:1px solid var(--rim);border-radius:16px 11px 18px 10px;padding:12px 14px;margin-bottom:10px}
 .pst header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:4px}
 .who{font-weight:600}.when{font-size:13px;color:var(--soft)}
 .tag{font-size:13px;color:var(--acc);font-weight:600;margin-left:auto}

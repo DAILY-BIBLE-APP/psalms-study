@@ -170,6 +170,10 @@ session's text**, using **simple drawn/painted-style images and textures in neut
 - **Type stays the same everywhere** for a consistent app: Cormorant Garamond (headings), Source Serif 4 (body),
   Noto Serif Hebrew (Hebrew). Body 17px, nothing under 13px.
 - **The small mark before each section heading** can change per session (a leaf sprig for Psalm 1, a crown for Psalm 2).
+- **Edges:** cards, panels and dialogs have a soft 1px rim so elements stand apart, especially in dark mode (the
+  leader uses dark mode and asked for this; keep it subtle). Session pages get it from the small `--rim` style block
+  just before `</head>` (copy it from the latest session; `--edge` there is the wavy section mask, a different thing).
+  The app shell uses `var(--rim)` for the same purpose; its dark `--line` is `#46544b`.
 - Must work at 390px wide with no sideways scrolling, in light and dark mode.
 
 ---

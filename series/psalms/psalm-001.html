@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+Hebrew:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 /* Psalm 1 palette: pale sage paper, stream blue, wheat. Painted washes with wavy edges; watercolor hero. */
-:root{color-scheme:light dark;--bg:light-dark(#eef0e6,#1b231f);--ink:light-dark(#25302a,#e8e6dc);--soft:light-dark(#5a675d,#a9b3a8);--card:light-dark(#f8f7f0,#232c27);--line:light-dark(#d3dacb,#37443c);--acc:light-dark(#336f74,#8fc6c9);--sage:light-dark(#dce6d3,#25322a);--water:light-dark(#d6e7e6,#203235);--wheat:light-dark(#efe4c6,#353022);
+:root{color-scheme:light dark;--bg:light-dark(#eef0e6,#1b231f);--ink:light-dark(#25302a,#e8e6dc);--soft:light-dark(#5a675d,#a9b3a8);--card:light-dark(#f8f7f0,#232c27);--line:light-dark(#d3dacb,#46544b);--acc:light-dark(#336f74,#8fc6c9);--sage:light-dark(#dce6d3,#25322a);--water:light-dark(#d6e7e6,#203235);--wheat:light-dark(#efe4c6,#353022);
 --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .33 0 0 0 0 .25 .3 0 0 0 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 --edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 24' preserveAspectRatio='none'%3E%3Cpath d='M0 14C60 4 120 20 190 12S320 18 390 10S530 16 600 9V24H0Z'/%3E%3C/svg%3E") top left/600px 24px repeat-x,linear-gradient(#000 0 0) center/100% calc(100% - 46px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0H600V12C540 20 470 6 400 14S260 8 190 15S60 8 0 13Z'/%3E%3C/svg%3E") bottom left/600px 24px repeat-x}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -26,6 +26,11 @@ h2::before{content:"";width:30px;height:22px;flex:none;background:url("data:imag
 .sub{font-style:italic;color:var(--soft);margin:8px 0 24px}
 .he{font-family:"Noto Serif Hebrew","Times New Roman",serif;font-weight:500}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Rims: a soft 1px border on cards and panels so they stand apart, especially in dark mode. */
+:root{--rim:light-dark(rgb(40 38 30/.13),rgb(238 234 224/.17))}
+.txt,.kw,.pill,.steps div,.chi,.par div,.dec,.brk span,.app div,.next{border:1px solid var(--rim)}
 </style>
 </head>
 <body>
