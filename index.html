@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Psalms daily study</title>
+<title>Bible studies</title>
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -42,10 +42,11 @@ button,textarea{font:inherit;color:inherit}
 .msg{flex:1;display:none;place-items:center;padding:24px;text-align:center;color:var(--soft)}
 </style>
 <header class="bar">
-<span class="brand">Psalms, day by day</span>
+<button class="nb" id="menu" type="button" aria-haspopup="dialog" aria-label="All studies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<span class="brand" id="brand">Bible studies</span>
 <button class="nb" id="prev" type="button" aria-label="Previous study" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-<button class="pk" id="pick" type="button" aria-haspopup="dialog" aria-label="Choose a psalm"><span><span class="pt" id="pt">Psalms</span><span class="ps" id="ps">Loading…</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
-<a class="nb esv" id="esv" href="https://www.esv.org/Psalm+1/" aria-label="Read this psalm in the ESV">ESV<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+<button class="pk" id="pick" type="button" aria-haspopup="dialog" aria-label="Choose a session"><span><span class="pt" id="pt">Bible studies</span><span class="ps" id="ps">Loading…</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<a class="nb esv" id="esv" href="https://www.esv.org/" aria-label="Read this passage in the ESV">ESV<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
 <button class="nb" id="talkb" type="button" aria-label="Group discussion" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H10l-4.5 3.5V15.5H4Z"/></svg><span class="cnt" id="talkn" hidden></span></button>
 <button class="nb" id="next" type="button" aria-label="Next study" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
 </header>
@@ -75,11 +76,30 @@ dialog::backdrop{background:rgb(24 34 28/.42)}
 .rc button.cur{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acc)}
 </style>
 <dialog id="sheet" aria-labelledby="sht"><div class="in">
-<div class="sh"><h2 id="sht">Choose a psalm</h2><button class="nb" id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sh"><h2 id="sht">Choose a session</h2><button class="nb" id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <p class="count" id="cnt"></p>
-<div class="pg"><i id="pgi"></i></div>
-<p class="leg"><span><i style="background:var(--done)"></i>Studied</span><span><i style="border:1.5px dashed var(--acc)"></i>Up next</span></p>
+<div class="pg" id="pg"><i id="pgi"></i></div>
+<p class="leg" id="leg"><span><i style="background:var(--done)"></i>Studied</span><span><i style="border:1.5px dashed var(--acc)"></i>Up next</span></p>
 <div id="books"></div>
+</div></dialog>
+
+<style>
+.sr{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:start;padding:14px;margin:0 0 10px;border:1px solid var(--line);border-radius:18px 12px 20px 11px;background:var(--bg);cursor:pointer}
+.sr:disabled{cursor:default;opacity:.65}
+.sr.cur{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.sw{width:52px;height:52px;display:grid;place-items:center;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;font:600 22px/1 "Cormorant Garamond",Georgia,serif;color:#2b2f2a}
+.sr b{display:block;font:600 23px/1.15 "Cormorant Garamond",Georgia,serif}
+.sr small{display:block;font-size:14px;color:var(--soft);line-height:1.35}
+.sr .meta{font-size:13px;color:var(--acc);font-weight:600;margin-top:3px}
+.ls{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.ls button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline;width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:14px 10px 16px 9px;background:var(--done);text-align:start;cursor:pointer;font-size:15px}
+.ls button.cur{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acc)}
+.ls b{font-weight:600}.ls span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ls small{color:var(--soft);font-size:13px}
+</style>
+<dialog id="lib" aria-labelledby="lt"><div class="in">
+<div class="sh"><h2 id="lt">Bible studies</h2><button class="nb" id="lclose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p class="count">Choose a study. Each one keeps its own place and its own group discussion.</p>
+<div id="series"></div>
 </div></dialog>
 
 <style>
@@ -151,69 +171,121 @@ dialog::backdrop{background:rgb(24 34 28/.42)}
 <script>
 {
 const $=id=>document.getElementById(id);
-const view=$('view'),prev=$('prev'),next=$('next'),pick=$('pick'),esv=$('esv'),sheet=$('sheet'),books=$('books');
-const BOOKS=[['Book 1',1,41],['Book 2',42,72],['Book 3',73,89],['Book 4',90,106],['Book 5',107,150]];
+const view=$('view'),prev=$('prev'),next=$('next'),pick=$('pick'),esv=$('esv'),sheet=$('sheet'),books=$('books'),lib=$('lib');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let items=[],cur=-1;
-const label=it=>it.kind==='recap'?`Recap, Psalms ${it.from}–${it.to}`:`Psalm ${it.n}`;
-const maxPsalm=()=>Math.max(0,...items.filter(x=>x.kind==='psalm').map(x=>Number(x.n)));
+let LIB={name:'Bible studies',series:[]},all=[],curIt=null;
 const getVer=()=>{try{return localStorage.getItem('psalms.version')||''}catch(e){return ''}};
 const post=m=>{try{view.contentWindow.postMessage(m,'*')}catch(e){}};
 const sendTheme=()=>post({psalmTheme:document.documentElement.dataset.theme||'',psalmVersion:getVer()});
+const lsGet=k=>{try{return localStorage.getItem('psalms.'+k)||''}catch(e){return ''}};
+const lsSet=(k,v)=>{try{localStorage.setItem('psalms.'+k,v)}catch(e){}};
+const lastBy=()=>{try{return JSON.parse(lsGet('lastBy')||'{}')||{}}catch(e){return {}}};
+const okColor=c=>typeof c==='string'&&/^#[0-9a-fA-F]{3,8}$/.test(c)?c:'#cdd8c4';
+const unitOf=s=>s.unit||'Session';
+const label=it=>it.kind==='recap'?(it.label||`Recap, ${unitOf(it.s)}s ${it.from}–${it.to}`):(it.label||`${unitOf(it.s)} ${it.n}`);
+const sessions=s=>s.items.filter(x=>x.kind!=='recap');
+const maxN=s=>Math.max(0,...sessions(s).map(x=>Number(x.n)||0));
+const countOf=n=>n+' '+(n===1?'session':'sessions');
+const fmtDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));return m?new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString(undefined,{month:'short',day:'numeric'}):''};
+const byId=id=>all.find(x=>x.id===id)||null;
+
+/* ---------- library: series of studies, each with its own sessions ---------- */
+function setLibrary(d){
+  LIB={name:typeof d.name==='string'&&d.name.trim()?d.name.trim():'Bible studies',series:[]};
+  all=[];
+  for(const s of Array.isArray(d.series)?d.series:[]){
+    if(!s||typeof s.id!=='string')continue;
+    const se={...s,title:String(s.title||s.id),items:[]};
+    for(const it of Array.isArray(s.items)?s.items:[]){
+      if(!it||typeof it.id!=='string'||typeof it.file!=='string')continue;
+      const x={...it,kind:it.kind==='recap'?'recap':'session',s:se};
+      se.items.push(x);all.push(x);
+    }
+    LIB.series.push(se);
+  }
+  $('brand').textContent=LIB.name;$('lt').textContent=LIB.name;document.title=LIB.name;
+}
+/* The most recently released session across every series (latest date; ties go to the one listed last). */
+function newest(){let b=null;for(const x of all)if(!b||String(x.date||'')>=String(b.date||''))b=x;return b}
 
 /* ---------- navigation ---------- */
-function show(i){
-  cur=i;const it=items[i];
+function show(it){
+  curIt=it;const s=it.s,xs=s.items,i=xs.indexOf(it);
   if(view.getAttribute('src')!==it.file)view.setAttribute('src',it.file);
   $('pt').textContent=label(it);
-  $('ps').textContent=it.title||'';
-  if(it.kind==='psalm'){esv.href='https://www.esv.org/Psalm+'+Number(it.n)+'/';esv.hidden=false}else esv.hidden=true;
-  prev.disabled=i<=0;next.disabled=i>=items.length-1;
-  next.title=next.disabled?`Psalm ${maxPsalm()+1} is up next.`:'';
-  try{localStorage.setItem('psalms.last',it.id)}catch(e){}
+  $('ps').textContent=s.title+(it.title?' · '+it.title:'');
+  if(typeof it.esv==='string'&&it.esv.trim()){esv.href='https://www.esv.org/'+encodeURIComponent(it.esv.trim()).replace(/%20/g,'+').replace(/%3A/gi,':')+'/';esv.hidden=false}else esv.hidden=true;
+  prev.disabled=i<=0;next.disabled=i>=xs.length-1;
+  next.title=next.disabled&&Number(s.total)>0?`${unitOf(s)} ${maxN(s)+1} is up next.`:'';
+  lsSet('last',it.id);const lb=lastBy();lb[s.id]=it.id;lsSet('lastBy',JSON.stringify(lb));
   watch();
 }
-/* Opening: a study released since this device last checked opens first, even over an old #link.
-   Otherwise the #link, then the study this device last viewed, then the newest. */
+/* Opening: a session released since this device last checked opens first, even over an old #link.
+   Otherwise the #link, then the session this device last viewed, then the newest. */
 function route(first){
-  if(!items.length)return;
-  const latest=items[items.length-1].id;
-  let seen='',last='';
-  try{seen=localStorage.getItem('psalms.seenLatest')||'';last=localStorage.getItem('psalms.last')||''}catch(e){}
-  let i=-1;
-  if(first===true&&seen!==latest)i=items.length-1;
-  if(i<0)i=items.findIndex(x=>x.id===location.hash.slice(1));
-  if(i<0)i=items.findIndex(x=>x.id===last);
-  if(i<0)i=items.length-1;
-  try{localStorage.setItem('psalms.seenLatest',latest)}catch(e){}
-  if(first===true&&location.hash&&location.hash.slice(1)!==items[i].id){try{history.replaceState(null,'','#'+items[i].id)}catch(e){}}
-  show(i);
+  if(!all.length)return;
+  const nw=newest(),seen=lsGet('seenLatest');
+  let it=null;
+  if(first===true&&seen!==nw.id)it=nw;
+  if(!it)it=byId(location.hash.slice(1));
+  if(!it)it=byId(lsGet('last'));
+  if(!it)it=nw;
+  lsSet('seenLatest',nw.id);
+  if(first===true&&location.hash&&location.hash.slice(1)!==it.id){try{history.replaceState(null,'','#'+it.id)}catch(e){}}
+  show(it);
 }
-function go(i){
-  if(i<0||i>=items.length)return;
-  const id=items[i].id;
-  if(location.hash.slice(1)===id)show(i);else location.hash=id;
+function go(it){
+  if(!it)return;
+  if(location.hash.slice(1)===it.id)show(it);else location.hash=it.id;
 }
+function step(d){if(!curIt)return;const xs=curIt.s.items;go(xs[xs.indexOf(curIt)+d])}
+
+/* Session picker for the current series: a numbered grid when the series has a fixed length (Psalms), otherwise a list. */
 function render(){
-  const done=new Map(items.filter(x=>x.kind==='psalm').map(x=>[Number(x.n),x]));
-  const nx=maxPsalm()+1,curId=items[cur]?.id;
-  $('cnt').textContent=`${done.size} of 150 psalms studied`;
-  $('pgi').style.width=Math.max(done.size/150*100,1.2)+'%';
-  books.innerHTML=BOOKS.map(([name,a,b])=>{
-    let g='';
-    for(let n=a;n<=b;n++){
-      const it=done.get(n);
-      g+=it?`<button class="n done${it.id===curId?' cur':''}" type="button" data-id="${esc(it.id)}" aria-label="Psalm ${n}">${n}</button>`
-           :`<button class="n${n===nx?' nx':''}" type="button" disabled aria-label="Psalm ${n}, ${n===nx?'up next':'not yet studied'}">${n}</button>`;
-    }
-    const rc=items.filter(x=>x.kind==='recap'&&x.to>=a&&x.to<=b).map(x=>`<button type="button" class="${x.id===curId?'cur':''}" data-id="${esc(x.id)}">${esc(label(x))}</button>`).join('');
-    return `<section class="bk"><h3>${name}<small>Psalms ${a}–${b}</small></h3><div class="grid">${g}</div>${rc?`<div class="rc">${rc}</div>`:''}</section>`;
-  }).join('');
+  const s=curIt.s,ses=sessions(s),done=new Map(ses.map(x=>[Number(x.n),x])),curId=curIt.id,U=unitOf(s);
+  const grid=Number(s.total)>0;
+  $('sht').textContent=s.title;
+  $('cnt').textContent=grid?`${ses.length} of ${s.total} ${(U+'s').toLowerCase()} studied`:countOf(ses.length);
+  $('pg').hidden=!grid;$('leg').hidden=!grid;
+  if(grid){
+    $('pgi').style.width=Math.max(ses.length/Number(s.total)*100,1.2)+'%';
+    const nx=maxN(s)+1;
+    const groups=Array.isArray(s.groups)&&s.groups.length?s.groups:[{label:'',from:1,to:Number(s.total)}];
+    books.innerHTML=groups.map(g=>{
+      const a=Number(g.from)||1,b=Math.max(a,Number(g.to)||a);let h='';
+      for(let n=a;n<=b;n++){
+        const it=done.get(n);
+        h+=it?`<button class="n done${it.id===curId?' cur':''}" type="button" data-id="${esc(it.id)}" aria-label="${esc(U)} ${n}">${n}</button>`
+             :`<button class="n${n===nx?' nx':''}" type="button" disabled aria-label="${esc(U)} ${n}, ${n===nx?'up next':'not yet studied'}">${n}</button>`;
+      }
+      const rc=s.items.filter(x=>x.kind==='recap'&&Number(x.to)>=a&&Number(x.to)<=b).map(x=>`<button type="button" class="${x.id===curId?'cur':''}" data-id="${esc(x.id)}">${esc(label(x))}</button>`).join('');
+      return `<section class="bk">${g.label?`<h3>${esc(g.label)}<small>${esc(U)}s ${a}–${b}</small></h3>`:''}<div class="grid">${h}</div>${rc?`<div class="rc">${rc}</div>`:''}</section>`;
+    }).join('');
+  }else{
+    books.innerHTML='<ul class="ls">'+s.items.map(x=>`<li><button type="button" class="${x.id===curId?'cur':''}" data-id="${esc(x.id)}"><b>${esc(label(x))}</b><span>${esc(x.title||'')}</span><small>${esc(fmtDate(x.date))}</small></button></li>`).join('')+'</ul>';
+  }
 }
-prev.addEventListener('click',()=>go(cur-1));
-next.addEventListener('click',()=>go(cur+1));
+/* Menu of every series in the library. */
+function renderLib(){
+  const box=$('series'),lb=lastBy();box.replaceChildren();
+  for(const s of LIB.series){
+    const ses=sessions(s),latest=s.items[s.items.length-1]||null;
+    const b=document.createElement('button');b.type='button';b.className='sr'+(curIt&&curIt.s===s?' cur':'');b.disabled=!latest;
+    const sw=document.createElement('span');sw.className='sw';sw.style.background=okColor(s.color);const wd=String(s.title).split(/\s+/).filter(w=>w&&!/^(a|an|and|of|the|to|in|on|for)$/i.test(w));sw.textContent=String(s.short||(wd.length>1?(wd[0][0]+wd[1][0]).toUpperCase():String(s.title).slice(0,2)));
+    const t=document.createElement('span');
+    const h=document.createElement('b');h.textContent=s.title;t.append(h);
+    if(s.subtitle){const sub=document.createElement('small');sub.textContent=String(s.subtitle);t.append(sub)}
+    const m=document.createElement('small');m.className='meta';
+    m.textContent=!latest?'Starting soon':(Number(s.total)>0?`${ses.length} of ${s.total}`:countOf(ses.length))+' · latest: '+label(latest)+(latest.date?' ('+fmtDate(latest.date)+')':'');
+    t.append(m);b.append(sw,t);
+    b.addEventListener('click',()=>{const back=byId(lb[s.id]);lib.close();go(back&&back.s===s?back:latest)});
+    box.append(b);
+  }
+}
+prev.addEventListener('click',()=>step(-1));
+next.addEventListener('click',()=>step(1));
 pick.addEventListener('click',()=>{
-  if(!items.length)return;
+  if(!curIt)return;
   render();sheet.showModal();
   books.querySelector('.cur')?.scrollIntoView({block:'center'});
 });
@@ -221,12 +293,15 @@ $('close').addEventListener('click',()=>sheet.close());
 sheet.addEventListener('click',e=>{
   if(e.target===sheet){sheet.close();return}
   const b=e.target.closest('button[data-id]');
-  if(b){sheet.close();go(items.findIndex(x=>x.id===b.dataset.id))}
+  if(b){sheet.close();go(byId(b.dataset.id))}
 });
+$('menu').addEventListener('click',()=>{if(!LIB.series.length)return;renderLib();lib.showModal()});
+$('lclose').addEventListener('click',()=>lib.close());
+lib.addEventListener('click',e=>{if(e.target===lib)lib.close()});
 document.addEventListener('keydown',e=>{
-  if(sheet.open||talk.open||join.open)return;
-  if(e.key==='ArrowLeft')go(cur-1);
-  if(e.key==='ArrowRight')go(cur+1);
+  if(sheet.open||lib.open||talk.open||join.open)return;
+  if(e.key==='ArrowLeft')step(-1);
+  if(e.key==='ArrowRight')step(1);
 });
 window.addEventListener('hashchange',()=>route(false));
 
@@ -285,9 +360,9 @@ function sendCounts(){
   const tn=$('talkn');tn.hidden=!posts.length;tn.textContent=posts.length;
 }
 function watch(){
-  if(!configured||cur<0)return;
+  if(!configured||!curIt)return;
   $('talkb').hidden=false;
-  const it=items[cur];
+  const it=curIt;
   if(it.id!==pid){pid=it.id;posts=[];loaded=false;failed=false;if(talk.open)talk.close();load()}
   refresh();
 }
@@ -400,7 +475,7 @@ async function remove(p,b){
   catch(err){b.disabled=false;b.textContent='Couldn’t delete. Try again';delete b.dataset.armed}
   busy=false;
 }
-$('talkb').addEventListener('click',()=>{if(cur>=0)openTalk({ref:'all',title:'Discussion · '+label(items[cur])})});
+$('talkb').addEventListener('click',()=>{if(curIt)openTalk({ref:'all',title:'Discussion · '+label(curIt)})});
 
 /* ---------- joining ---------- */
 function openJoin(msg){
@@ -443,9 +518,9 @@ window.addEventListener('message',e=>{
   const v=e.data.psalmVersionSet;
   if(v==='kjv'||v==='bsb'){try{localStorage.setItem('psalms.version',v)}catch(err){}}
   const a=e.data.psalmAction;
-  if(a&&configured&&cur>=0){
+  if(a&&configured&&curIt){
     const n=Math.max(1,Math.min(200,parseInt(a.n,10)||1)),ctx=String(a.label||'').slice(0,240);
-    if(a.type==='verse')openTalk({ref:'v'+n,title:`${label(items[cur])}:${n}`,ctx});
+    if(a.type==='verse')openTalk({ref:'v'+n,title:`${label(curIt)}:${n}`,ctx});
     if(a.type==='question')openTalk({ref:'q'+n,title:`Reflection ${n}`,ctx});
   }
 });
@@ -453,9 +528,9 @@ view.addEventListener('load',()=>{sendTheme();sendCounts()});
 const themeWatch=new MutationObserver(sendTheme);
 themeWatch.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
-fetch('studies.json',{cache:'no-cache'})
+fetch('library.json',{cache:'no-cache'})
   .then(r=>{if(!r.ok)throw new Error('status');return r.json()})
-  .then(d=>{items=Array.isArray(d.items)?d.items:[];if(!items.length)throw new Error('empty');route(true)})
+  .then(d=>{setLibrary(d);if(!all.length)throw new Error('empty');route(true)})
   .catch(()=>{view.hidden=true;$('msg').style.display='grid';$('ps').textContent='Couldn’t load'});
 }
 </script>

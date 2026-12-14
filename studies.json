@@ -1,7 +1,0 @@
-{
-  "total": 150,
-  "items": [
-    {"id": "psalm-1", "kind": "psalm", "n": 1, "title": "The two ways", "file": "studies/psalm-001.html", "date": "2026-12-14"},
-    {"id": "psalm-2", "kind": "psalm", "n": 2, "title": "The King on Zion", "file": "studies/psalm-002.html", "date": "2026-12-14"}
-  ]
-}

@@ -1,0 +1,24 @@
+{
+  "name": "Bible studies",
+  "series": [
+    {
+      "id": "psalms",
+      "title": "Psalms",
+      "subtitle": "One psalm a day, Psalm 1 to Psalm 150",
+      "unit": "Psalm",
+      "total": 150,
+      "color": "#b8cdaa",
+      "groups": [
+        {"label": "Book 1", "from": 1, "to": 41},
+        {"label": "Book 2", "from": 42, "to": 72},
+        {"label": "Book 3", "from": 73, "to": 89},
+        {"label": "Book 4", "from": 90, "to": 106},
+        {"label": "Book 5", "from": 107, "to": 150}
+      ],
+      "items": [
+        {"id": "psalm-1", "n": 1, "title": "The two ways", "file": "series/psalms/psalm-001.html", "date": "2026-12-14", "esv": "Psalm 1"},
+        {"id": "psalm-2", "n": 2, "title": "The King on Zion", "file": "series/psalms/psalm-002.html", "date": "2026-12-14", "esv": "Psalm 2"}
+      ]
+    }
+  ]
+}

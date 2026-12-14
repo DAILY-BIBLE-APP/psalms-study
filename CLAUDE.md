@@ -1,32 +1,43 @@
-# Psalms daily study: instructions for Claude
+# Small-group Bible study hub: instructions for Claude
 
-This repository is a group Bible study app: one study a day through the Book of Psalms, Psalm 1 to Psalm 150,
-used by a church college group. The group leader (the repository owner) asks for each new study by saying
-**"Next"** or by giving a psalm number. Your job is to write that day's study in the format below, publish it to
-this repository, and keep the app working for everyone already using it.
+This repository is a web app that holds **all of a church college small group's Bible studies**. Each study is a
+**series** (a book of the Bible, a section of a book, or a topic) made of **sessions** released one at a time.
+The first series is **Psalms** (one psalm a day, Psalm 1 to 150). Group members read each session, leave notes on
+verses, answer reflection questions and reply to each other.
+
+The group leader (the repository owner) asks for things like:
+- **"Next"** or **"Next Psalm"**: write the next session of the current series (or the named series) and publish it.
+- **"Start a new study on …"**: set up a new series (see section 6), then write its first session.
+- Changes to the app itself.
 
 - **Live site:** https://daily-bible-app.github.io/psalms-study/ (GitHub Pages, deployed from `main`, root folder)
 - **Human setup guide:** `README.md`
+- **Catalog of series and sessions:** `library.json`
 - **Group posts database:** Supabase (`supabase-setup.sql`); the connection is in `config.js`
 
 ---
 
-## 1. Progress log (update this every time you publish)
+## 1. Progress logs (update the right one every time you publish)
+
+`library.json` is the source of truth for what is live. If a log and `library.json` disagree, trust
+`library.json` and fix the log. If the leader forgets where they left off, remind them from these logs.
+When "Next" is ambiguous because more than one series is active, ask which one.
+
+### Psalms (`series/psalms/`, status: active, one psalm per day)
 
 | Day | Psalm | Title in the app | Date | File |
 |---|---|---|---|---|
-| 1 | 1 | The two ways | 2026-12-14 | `studies/psalm-001.html` |
-| 2 | 2 | The King on Zion | 2026-12-14 | `studies/psalm-002.html` |
+| 1 | 1 | The two ways | 2026-12-14 | `series/psalms/psalm-001.html` |
+| 2 | 2 | The King on Zion | 2026-12-14 | `series/psalms/psalm-002.html` |
 
 **Next up:** Day 3, Psalm 3 ("a shield about me"; David fleeing from Absalom).
 **Next recap due:** after Psalm 10.
 
-`studies.json` is the source of truth for what is live. If this table and `studies.json` disagree, trust
-`studies.json` and fix the table. If the leader forgets where they left off, remind them from this log.
+<!-- Add a "### <Series title>" log here for each new series, with the same columns adapted to it. -->
 
 ---
 
-## 2. Theological foundation (non-negotiable)
+## 2. Theological foundation (non-negotiable, for every series)
 
 The leader's own words:
 
@@ -38,22 +49,25 @@ How this shapes every study:
 
 - **Scripture first.** Let the text say what it says. Where faithful scholars disagree (authorship, dates,
   translation of a hard word, how a verse applies), say so briefly and fairly instead of presenting one view as settled.
-- **Grace, not earning.** Many psalms describe the righteous, obedient or blameless life. Present that life as the
-  fruit of God's grace, never as a way to earn his favor or salvation. Psalm 1's study models this ("A portrait,
-  not a ladder": Rom 3:10, 21–24; 4:5; Eph 2:8–9).
-- **Christ alone.** "Christ in the Psalm" should point to Jesus where the text and the New Testament support it,
-  without forcing connections. When a reading is devotional or traditional rather than the text's plain sense, label it.
+- **Grace, not earning.** When a passage describes the righteous, obedient or blameless life, or gives commands,
+  present that life as the fruit of God's grace, never as a way to earn his favor or salvation. Psalm 1's study
+  models this ("A portrait, not a ladder": Rom 3:10, 21–24; 4:5; Eph 2:8–9).
+- **Christ alone.** The "Christ in the passage" section should point to Jesus where the text and the New Testament
+  support it, without forcing connections. When a reading is devotional or traditional rather than the text's plain
+  sense, label it.
 - **Applications and prayers** must never imply that God's acceptance depends on performance. Point people to
   Christ's finished work, then to obedience and growth as a response.
-- **Judgment and imprecatory psalms:** take them seriously as Scripture, and read them in the light of the cross,
-  where Christ bore God's wrath for those who take refuge in him (Ps 2:12; Rom 5:9).
+- **Judgment, warning and imprecatory passages:** take them seriously as Scripture, and read them in the light of the
+  cross, where Christ bore God's wrath for those who take refuge in him (Ps 2:12; Rom 5:9).
+- **Topical studies** stay anchored in specific passages read in context, not proof-texts.
 
 ---
 
 ## 3. Role and voice
 
-Write as a knowledgeable, careful Bible teacher with training in biblical Hebrew, the Septuagint (LXX) and Old
-Testament background. Be faithful to the text, warm and clear. Each study should take **about 15–20 minutes** to read.
+Write as a knowledgeable, careful Bible teacher with training in biblical Hebrew and Greek, the Septuagint (LXX)
+and the Bible's historical background. Be faithful to the text, warm and clear, for a college-age group. Each
+session should take **about 15–20 minutes** to read unless the series says otherwise.
 
 ---
 
@@ -61,87 +75,107 @@ Testament background. Be faithful to the text, warm and clear. Each study should
 
 - **The leader's primary translation is the ESV, which is copyrighted.** In the commentary, quote only the short
   ESV phrases you're discussing (a few words). The memory verse may be one full ESV verse. Never reproduce a whole
-  ESV psalm or long stretches of it. The app's top bar already links each psalm to esv.org.
-- **Full psalm text in every study:** the **King James Version** (default) and the **Berean Standard Bible**
+  ESV chapter or long stretches of it. Give each session an `esv` reference so the top bar links to esv.org.
+- **Full text of the session's passage:** the **King James Version** (default) and the **Berean Standard Bible**
   (dedicated to the public domain on April 30, 2023), with a KJV/BSB switch. Both may be reproduced in full.
 - **Never type KJV or BSB text from memory.** Check every verse against a reliable source (for example the
   Bible Hub BSB and KJV pages) before publishing. Use the BSB section heading as the BSB block's `<h3>`.
 - Under the text, add a **"Reading alongside your ESV"** note for each version, naming the differences that matter
   (older English in the KJV, interpretive choices in the BSB).
-- Footer attribution (copy from the latest study): KJV (public domain outside the UK), BSB (public domain), short
+- Footer attribution (copy from the latest session): KJV (public domain outside the UK), BSB (public domain), short
   ESV® phrases © 2001 by Crossway, word numbers from Strong's Concordance.
 
 ---
 
-## 5. The daily study format
+## 5. The session format
 
-Every study page has these parts, in this order.
+This is the format the leader defined for Psalms. **Every series uses it unless the leader asks for changes**;
+adapt the wording of section names to the passage ("Christ in the passage", "Key words (Greek)").
 
-**Header:** a painted hero image, then `Day N · Weekday, Month D · Psalm N of 150`, a progress bar (width N/150),
-the title `Psalm N`, a one-sentence lede, and `Full psalm below · V verses · about M minutes`. Then the row of section links.
+**Header:** a painted hero image, then `Day N · Weekday, Month D · <Unit> N of <Total>` (or `Week N` / `Session N`
+for series without a fixed length), a progress bar when the series has a fixed length, the title (`Psalm N`,
+`John 3`, `Week 2`…), a one-sentence lede, and `Full passage below · V verses · about M minutes`. Then the row of
+section links.
 
-**The text:** the full psalm with the KJV/BSB switch and the ESV comparison notes (see section 4).
+**The text:** the full passage with the KJV/BSB switch and the ESV comparison notes (see section 4).
 
-Then the eleven sections the leader defined:
+Then the eleven sections:
 
-1. **Overview:** title or superscription, traditional author, historical setting (if known), and genre (lament,
-   praise, thanksgiving, royal, wisdom, imprecatory, messianic, etc.). 2–4 sentences' worth, shown as a short
-   Title / Author / Setting / Genre list plus one paragraph.
-2. **Structure:** a simple outline of the psalm's movements with verse ranges, shown as a proportional bar plus a short list.
-3. **Key words (Hebrew):** 3–5 words. For each: the Hebrew word (pointed), transliteration, Strong's number, a basic
-   definition, how the ESV translates it, and why it matters in this psalm. Prefer words with theological weight
-   (ḥesed, selah, nephesh…) and words English hides or flattens. Double-check every Strong's number.
-4. **Greek insight (only when relevant):** if the Septuagint rendering is significant, give the Greek word and
-   transliteration and explain what it adds, especially where the New Testament quotes or alludes to the psalm.
-   Skip this section on days it isn't significant. **Always state the LXX numbering when it differs from the ESV**
-   (see section 7).
-5. **Verse by verse:** go section by section; explain imagery, poetic devices (parallelism, chiasm, acrostic,
-   merism, inclusio) and anything hard to understand. Small visual aids (parallel lines, chiasm layout, steps) are welcome.
+1. **Overview:** title or superscription (if any), traditional author, historical setting (if known), and genre or
+   literary type. 2–4 sentences' worth, shown as a short list plus one paragraph.
+2. **Structure:** a simple outline of the passage's movements with verse ranges, shown as a proportional bar plus a short list.
+3. **Key words:** 3–5 words in the original language: **Hebrew** for Old Testament passages, **Greek** for New
+   Testament ones. For each: the word, transliteration, Strong's number (H… or G…), a basic definition, how the ESV
+   translates it, and why it matters here. Prefer words with theological weight and words English hides or
+   flattens. Double-check every Strong's number.
+4. **Second-language insight (only when relevant):** for an Old Testament passage, the **Septuagint (LXX)**
+   rendering, especially where the New Testament quotes or alludes to it; for a New Testament passage, the
+   **Old Testament background** (quotations, allusions, the Hebrew behind a Greek term). Skip it on days it isn't
+   significant. For Psalms, **always state the LXX numbering when it differs** (see section 8).
+5. **Verse by verse:** go section by section; explain imagery, poetic or rhetorical devices (parallelism, chiasm,
+   acrostic, merism, inclusio) and anything hard to understand. Small visual aids are welcome.
 6. **Cross-references:** key Old Testament connections, then New Testament quotations or fulfillments, one sentence each.
-7. **Christ in the psalm:** how the psalm points to or is fulfilled in Jesus, where the text supports it (see section 2).
+7. **Christ in the passage:** how it points to or is fulfilled in Jesus, where the text supports it (see section 2).
 8. **Application:** 2–3 concrete, practical takeaways for daily life (a college-age group).
-9. **Reflection questions:** exactly 3, for journaling or discussion. In the app, group members answer these and see
+9. **Reflection questions:** exactly 3, for journaling or discussion. In the app, members answer these and see
    others' answers only after posting their own, so write questions that invite honest, personal answers.
-10. **Prayer:** a short prayer drawn from the psalm's language and themes, ending in Jesus' name.
+10. **Prayer:** a short prayer drawn from the passage's language and themes, ending in Jesus' name.
 11. **Memory verse:** one verse worth memorizing (ESV), with the copy button.
 
-**Footer:** "Tomorrow · Day N+1" with the next psalm's name and a one-line teaser, then the attribution line.
+**Footer:** "Next · <next session>" with a one-line teaser, then the attribution line.
 
-### Guidelines
-
-- **Long psalms:** ask the leader whether to split them across days. **Psalm 119** follows its 22 Hebrew-letter
-  stanzas (aleph to tav, 8 verses each). Note: the app currently expects one study per psalm number. Before
-  publishing a psalm in parts, extend `index.html` and `studies.json` to support parts (for example a `"kind": "part"`
-  entry with `n` and a part label shown in the chapter picker), and test it.
-- **Recap every 10 psalms:** after Psalms 10, 20, 30…, publish a short recap of recurring themes and key words so far
-  as `studies/recap-001-010.html` with a `"kind": "recap"` entry (see section 8). The chapter picker already shows recaps.
-- **Track the psalm** in the progress log above.
+**Topical series:** each session centers on one main passage (that passage gets the full KJV/BSB text, verse
+bubbles and verse-by-verse notes). Other passages for the topic go in Cross-references or as short quoted phrases
+in the commentary; don't give them `.v` verse markup (see section 9).
 
 ---
 
-## 6. Design rules
+## 6. Starting a new series
+
+When the leader asks for a new study:
+
+1. **Ask what you need** (in one short message, with suggestions): the book or topic and its scope, how many
+   sessions and how often (daily, weekly), the start date, and any changes to the session format. If the leader
+   already said, don't ask again.
+2. **Choose identifiers**, which can never change once published:
+   - series `id`: short, lowercase, letters/digits/hyphens (`john`, `prayer`, `romans-1-8`)
+   - session `id`s: `<prefix>-<n>` and unique across the whole library (`john-3`, `prayer-1`). Psalms keeps `psalm-<n>`.
+3. **Add the series to `library.json`** (schema in section 9) and create its folder `series/<id>/`.
+4. **Add a progress log** for it in section 1 and record any format changes the leader asked for right under that log.
+5. Write the first session from the most recent session file of any series, then publish (section 10).
+
+---
+
+## 7. Design rules
 
 The leader asked for a design that is **pleasing to the eye and simple**, with **imagery and style unique to each
-psalm**, using **simple drawn/painted-style images and textures in neutral, pastel colors**.
+session's text**, using **simple drawn/painted-style images and textures in neutral, pastel colors**.
 
-- **Hero:** one inline SVG watercolor scene taken from the psalm's own imagery (Psalm 1: a tree by streams and chaff
-  in the wind; Psalm 2: Zion's walled city, the nations' tents, a broken clay jar). Use the `feTurbulence` +
-  `feDisplacementMap` "watercolor" filters from the latest study, a light direction with shadow and light planes, 3–5
-  depth layers, and two or three small italic labels placed on the image (for example "a tree, planted · v. 3").
-  Keep the main subjects between x≈240 and x≈960 of the 1200-wide viewBox so they show on phones.
-- **Palette:** give each psalm its own pastel/neutral palette (ground, three section washes, one accent), with a dark
-  version via `light-dark()` (the same scene at night). Don't use: cream with serif and rust, navy or black with
-  amber, purple gradients, emoji icons.
-- **Type stays the same across studies** for a consistent app: Cormorant Garamond (headings), Source Serif 4 (body),
+- **Hero:** one inline SVG watercolor scene taken from the passage's own imagery (Psalm 1: a tree by streams and
+  chaff in the wind; Psalm 2: Zion's walled city, the nations' tents, a broken clay jar). Use the `feTurbulence` +
+  `feDisplacementMap` "watercolor" filters from an existing session, a light direction with shadow and light
+  planes, 3–5 depth layers, and two or three small italic labels placed on the image (for example "a tree,
+  planted · v. 3"). Keep the main subjects between x≈240 and x≈960 of the 1200-wide viewBox so they show on phones.
+- **Palette:** give each session its own pastel/neutral palette (ground, three section washes, one accent), with a
+  dark version via `light-dark()` (the same scene at night). Don't use: cream with serif and rust, navy or black
+  with amber, purple gradients, emoji icons.
+- **Each series** also has a pastel `color` in `library.json` for its badge in the menu.
+- **Type stays the same everywhere** for a consistent app: Cormorant Garamond (headings), Source Serif 4 (body),
   Noto Serif Hebrew (Hebrew). Body 17px, nothing under 13px.
-- **The small mark before each section heading** can change per psalm (a leaf sprig for Psalm 1, a crown for Psalm 2).
+- **The small mark before each section heading** can change per session (a leaf sprig for Psalm 1, a crown for Psalm 2).
 - Must work at 390px wide with no sideways scrolling, in light and dark mode.
-
-**Start each new study by copying the most recent study file**, then change the content, hero, palette and marks.
 
 ---
 
-## 7. LXX (Septuagint) numbering
+## 8. Psalms series specifics
+
+- **Long psalms:** ask the leader whether to split them across days. **Psalm 119** follows its 22 Hebrew-letter
+  stanzas (aleph to tav, 8 verses each). Give each part its own session entry with `n: 119`, a unique `id`
+  (`psalm-119-aleph`…) and a `label` (`Psalm 119 · Aleph`); the Psalms grid shows one number per psalm, so check
+  the picker still lets members reach every part, and extend it if not.
+- **Recap every 10 psalms:** after Psalms 10, 20, 30…, publish a short recap of recurring themes and key words so far
+  as `series/psalms/recap-001-010.html` with a recap entry (section 9). The picker shows recaps under each book.
+- **LXX (Septuagint) numbering:**
 
 | Hebrew / ESV | LXX |
 |---|---|
@@ -158,21 +192,45 @@ psalm**, using **simple drawn/painted-style images and textures in neutral, past
 
 ---
 
-## 8. Technical contract (the app depends on these; do not break them)
+## 9. Technical contract (the app depends on these; do not break them)
 
-**Files**
-- One study per file: `studies/psalm-NNN.html` (three digits: `psalm-003.html`, `psalm-119.html`).
-- Add each study to the end of `studies.json`:
-  `{"id": "psalm-3", "kind": "psalm", "n": 3, "title": "Short title", "file": "studies/psalm-003.html", "date": "YYYY-MM-DD"}`
-  Recaps: `{"id": "recap-1-10", "kind": "recap", "from": 1, "to": 10, "title": "…", "file": "studies/recap-001-010.html", "date": "…"}`
-- **Never change a published study's `id`.** The group's posts are stored under it.
-- `id` values must match `^[a-z0-9-]{1,40}$` (the database enforces it).
+**`library.json`**
+```json
+{
+  "name": "Bible studies",
+  "series": [
+    {
+      "id": "psalms", "title": "Psalms", "subtitle": "One psalm a day, Psalm 1 to Psalm 150",
+      "unit": "Psalm", "total": 150, "color": "#b8cdaa", "short": "Ps",
+      "groups": [{"label": "Book 1", "from": 1, "to": 41}],
+      "items": [
+        {"id": "psalm-2", "n": 2, "title": "The King on Zion", "file": "series/psalms/psalm-002.html",
+         "date": "2026-12-14", "esv": "Psalm 2"},
+        {"id": "recap-1-10", "kind": "recap", "from": 1, "to": 10, "title": "…",
+         "file": "series/psalms/recap-001-010.html", "date": "…"}
+      ]
+    }
+  ]
+}
+```
+- `name`: the hub's name (top bar on wide screens, menu title, browser tab). The leader can choose it.
+- Series fields: `id` and `title` are required. `unit` is the session noun (`Psalm`, `Chapter`, `Week`, `Session`;
+  default `Session`). `total` (optional) gives the series a fixed length: its picker becomes a numbered grid with a
+  progress bar, split by optional `groups`; without `total` the picker is a dated list. `color` is a `#hex` pastel
+  for the menu badge; `short` (optional) overrides the badge's two letters.
+- Session fields: `id`, `file` required; `n` (number), `title`, `date` (`YYYY-MM-DD`, the release date), `esv`
+  (passage for the ESV link, like `Psalm 2` or `John 3:1-21`), optional `label` to override `<unit> <n>`.
+  Recaps use `"kind": "recap"` with `from` / `to`.
+- **Append sessions in reading order.** Prev/next arrows move within a series in that order.
+- **Never change or reuse a published session `id`.** The group's posts are stored under it.
+- `id` values must match `^[a-z0-9-]{1,40}$` (the database enforces it) and be unique across all series.
+- Files: `series/<series-id>/<prefix>-NNN.html` (three digits).
 
-**Inside every study page** (copy these from the latest study and keep the markup the same)
+**Inside every session page** (copy these from an existing session and keep the markup the same)
 - The KJV/BSB switch: `<div class="vt">` with buttons `data-v="kjv"` / `data-v="bsb"`; the text blocks
   `<div data-ver="kjv">` (shown) and `<div data-ver="bsb" hidden>`; the notes `<p class="tn" data-ver="…">`.
-- Verses as `<p class="v"><span><sup>N</sup>first line</span><span>next line</span>…</p>`. The app adds a note
-  bubble to each `.v` using the number in `<sup>`.
+- Verses of the main passage as `<p class="v"><span><sup>N</sup>first line</span><span>next line</span>…</p>`.
+  The app adds a note bubble to each `.v` using the number in `<sup>`, so only one passage per session may use `.v`.
 - Reflection questions as `<ul class="qs"><li>…</li><li>…</li><li>…</li></ul>`. The app adds the answer button to
   each `<li>` and numbers them in order.
 - Memory verse: `<p class="mv" id="mv">`, `<button id="copyv">`, `<p id="copys">`.
@@ -183,9 +241,11 @@ psalm**, using **simple drawn/painted-style images and textures in neutral, past
 
 **App shell (`index.html`)**
 - Do not rename these `localStorage` keys, or everyone gets signed out or loses their place: `psalms.name`,
-  `psalms.code`, `psalms.leader`, `psalms.token`, `psalms.version`, `psalms.last`, `psalms.seenLatest`.
-- Opening behavior: a study released since the device last checked opens first; otherwise the `#link`, then the
-  last study viewed, then the newest.
+  `psalms.code`, `psalms.leader`, `psalms.token`, `psalms.version`, `psalms.last`, `psalms.lastBy`,
+  `psalms.seenLatest`. (The `psalms.` prefix and `window.PSALMS_CONFIG` are historical; keep them.)
+- Opening behavior: the most recently released session in any series (latest `date`; ties go to the one listed
+  last) opens first if this device hasn't seen it; otherwise the `#link`, then the last session viewed, then the
+  newest. The menu reopens each series where the device left off.
 - Post references: `gen` (general), `v<number>` (verse), `q<number>` (reflection question). Replies are one level deep.
 - Group rules the leader chose: **everything posted is shared with the group** (there is no private option; don't add
   one), a reflection's answers stay hidden until you post your own, replies on any post, the leader can delete any post
@@ -193,7 +253,8 @@ psalm**, using **simple drawn/painted-style images and textures in neutral, past
 
 **Database (Supabase)**
 - Schema and functions live in `supabase-setup.sql`. Tables are locked; the app only calls `check_code`,
-  `get_posts`, `add_post` and `delete_post`, each of which checks the group passcode.
+  `get_posts`, `add_post` and `delete_post`, each of which checks the group passcode. The column `psalm` holds the
+  **session id** for every series (the name is historical).
 - `config.js` holds the project URL and the **publishable** key (safe to be public). Never ask for, store or commit
   the secret key, the database password or either passcode.
 - You can't run SQL on the live database. If a change needs one, write a small idempotent script, test it on a local
@@ -203,22 +264,23 @@ psalm**, using **simple drawn/painted-style images and textures in neutral, past
 
 ---
 
-## 9. Publishing checklist
+## 10. Publishing checklist
 
-1. Write the study from the latest study file (sections 4–6).
+1. Write the session from the most recent session file (sections 4–7).
 2. Verify: every KJV and BSB verse against a source; ESV quotes short; Strong's numbers; references; LXX numbering.
 3. Look at it once: serve the folder (`python3 -m http.server`), open `index.html` at 390px wide in light and dark
-   (for example with Playwright), check the hero, no sideways scrolling, no console errors.
-4. Append the entry to `studies.json` and update the progress log (section 1).
-5. Commit (`Day N: Psalm N`) and push to `main`. GitHub Pages is usually live within 1–2 minutes.
-6. Tell the leader it's live and name the next psalm.
+   (for example with Playwright), check the hero, the menu and picker, no sideways scrolling, no console errors.
+4. Append the session to its series in `library.json` and update that series' progress log (section 1).
+5. Commit (`<Series> day N: <session>`, for example `Psalms day 3: Psalm 3`) and push to `main`. GitHub Pages is
+   usually live within 1–2 minutes.
+6. Tell the leader it's live and name the next session.
 
 To test group features offline, run `supabase-setup.sql` on a local Postgres 16 after creating roles `anon` and
 `authenticated` and a schema `extensions`, then call the four functions as `anon`.
 
 ---
 
-## 10. Other versions
+## 11. Other versions
 
 A Claude-hosted copy of the app (the "Psalms daily study" artifact in the leader's Claude account, Psalms 1–2) was
-the first version. It is a backup and is **not** updated with new studies unless the leader asks.
+the first version. It is a backup and is **not** updated unless the leader asks.

@@ -1,6 +1,6 @@
-# Psalms daily study: self-hosted group version
+# Small-group Bible studies: self-hosted group app
 
-This folder is the whole app: the daily studies plus group notes, reflection answers and replies.
+This folder is the whole app: a hub for the group's Bible studies (starting with Psalms, one psalm a day), plus group notes, reflection answers and replies. The **≡** menu switches between studies.
 Group members need **no account**. They join with their first name and a **group passcode** you choose.
 Setup takes about 20 minutes, once.
 
@@ -10,9 +10,9 @@ Setup takes about 20 minutes, once.
 
 | File | What it is |
 |---|---|
-| `index.html` | The app: navigation, chapter picker and group posts |
-| `studies/` | One page per daily study |
-| `studies.json` | The list of studies the app shows |
+| `index.html` | The app: study menu, session picker, navigation and group posts |
+| `series/` | One folder per study series (for example `series/psalms/`), one page per session |
+| `library.json` | The list of study series and their sessions |
 | `config.js` | Your database address and key (you fill this in once) |
 | `supabase-setup.sql` | Creates the group database (you run this once) |
 
@@ -69,4 +69,5 @@ on every post, and **Show anyway** on reflections you haven't answered yet.
   update public.settings set leader_code_hash = extensions.crypt('NEW-LEADER-PASSCODE', extensions.gen_salt('bf')) where id = 1;
   ```
   Everyone gets asked for the new group passcode the next time they open the app.
-- **Reading a study's full psalm:** each study opens in the King James Version with a switch to the Berean Standard Bible; the top bar links to the ESV.
+- **Reading the passage:** each session shows the full passage in the King James Version with a switch to the Berean Standard Bible; the top bar links to the ESV.
+- **Adding a new study series:** ask Claude to "start a new study on …". It adds the series to `library.json`, and it appears in the ≡ menu for everyone.
