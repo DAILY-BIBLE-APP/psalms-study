@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psalm 1 study</title>
+<meta name="claude:search" content="A one-day Bible study page on Psalm 1, day 1 of a 150-day journey through the Psalms. It opens with the full psalm text, switchable between KJV and BSB, with group notes on each verse, then moves through an overview, outline, Hebrew key words, Septuagint notes, verse-by-verse highlights, cross-references, application, journaling questions, a prayer and a memory verse. Painted in soft pastel watercolor with a tree by a stream and chaff blowing in the wind. A devotional, quiet-time guide or Psalms reading plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+Hebrew:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* Psalm 1 palette: pale sage paper, stream blue, wheat. Painted washes with wavy edges; watercolor hero. */
+:root{color-scheme:light dark;--bg:light-dark(#eef0e6,#1b231f);--ink:light-dark(#25302a,#e8e6dc);--soft:light-dark(#5a675d,#a9b3a8);--card:light-dark(#f8f7f0,#232c27);--line:light-dark(#d3dacb,#37443c);--acc:light-dark(#336f74,#8fc6c9);--sage:light-dark(#dce6d3,#25322a);--water:light-dark(#d6e7e6,#203235);--wheat:light-dark(#efe4c6,#353022);
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .33 0 0 0 0 .25 .3 0 0 0 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+--edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 24' preserveAspectRatio='none'%3E%3Cpath d='M0 14C60 4 120 20 190 12S320 18 390 10S530 16 600 9V24H0Z'/%3E%3C/svg%3E") top left/600px 24px repeat-x,linear-gradient(#000 0 0) center/100% calc(100% - 46px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0H600V12C540 20 470 6 400 14S260 8 190 15S60 8 0 13Z'/%3E%3C/svg%3E") bottom left/600px 24px repeat-x}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--grain),var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 14px}a{color:var(--acc)}b{font-weight:600}
+.band{padding-block:clamp(40px,6vw,72px);padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:720px;margin:0 auto}
+.wash{background:var(--grain),var(--c);-webkit-mask:var(--edge);mask:var(--edge)}
+h2{font-size:clamp(32px,5vw,42px);display:flex;align-items:center;gap:12px}
+h2::before{content:"";width:30px;height:22px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Cpath d='M2 15C9 13 17 10 26 4' stroke='%2393ad8d' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Cpath d='M9 13C8 8 10 5 13 4C13 8 12 11 9 13ZM15 10C15 6 18 3.5 21 3C20.5 6.5 18.5 9 15 10ZM12 13.5C15 16 18.5 16.5 21 15.5C18.5 13 15.5 12.5 12 13.5Z' fill='%23a9c39f'/%3E%3C/svg%3E") no-repeat center/contain}
+.sub{font-style:italic;color:var(--soft);margin:8px 0 24px}
+.he{font-family:"Noto Serif Hebrew","Times New Roman",serif;font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:clamp(250px,calc(36vh + 10vw),560px);background:var(--k2);
+--k1:light-dark(#e2ebe6,#16212a);--k2:light-dark(#f4efdf,#28332f);--sun:light-dark(#f1d7a2,#ece5c4);--hl1:light-dark(#c4d4d0,#273a3c);--hl2:light-dark(#b7caaf,#2c4033);--mead:light-dark(#cad9b7,#314530);--fld:light-dark(#ecdcb1,#494230);--w1:light-dark(#d3e6e6,#3c5a5e);--w2:light-dark(#a1c6cd,#2d4950);--lfd:light-dark(#8ea98a,#3c5741);--lfm:light-dark(#a9c39f,#55745a);--lfl:light-dark(#cddeb9,#809f77);--trk:light-dark(#8a7a67,#78695a);--fru:light-dark(#e6b19a,#c99883);--grn:light-dark(#dfc68e,#a08d5f);--grn2:light-dark(#c9ad72,#7f704b);--chf:light-dark(#bb9b5c,#c2aa72);--shd:light-dark(#adbf9a,#22301f);--glint:light-dark(#f8fbf8,#a6c6c8)}
+.hero svg{display:block;width:100%;height:100%}
+.k1{stop-color:var(--k1)}.k2{stop-color:var(--k2)}.w1{stop-color:var(--w1)}.w2{stop-color:var(--w2)}
+.sun{fill:var(--sun)}.hl1{fill:var(--hl1)}.hl2{fill:var(--hl2)}.mead{fill:var(--mead)}.fld{fill:var(--fld)}
+.lfd{fill:var(--lfd)}.lfm{fill:var(--lfm)}.lfl{fill:var(--lfl)}.trk{fill:var(--trk)}.fru{fill:var(--fru)}.shd{fill:var(--shd);opacity:.7}
+.grn{fill:var(--grn)}.grn2{fill:var(--grn2)}.flr{fill:var(--grn2);opacity:.35}.head{fill:var(--grn)}
+.glint,.reed,.tuft,.wind,.chaff,.stalk,.bird{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.glint{stroke:var(--glint);stroke-width:3;opacity:.75}.reed,.tuft{stroke:var(--lfd);stroke-width:3}
+.wind{stroke:var(--soft);stroke-width:2.5;opacity:.45}.chaff{stroke:var(--chf);stroke-width:3.5}.stalk{stroke:var(--grn2);stroke-width:3}.bird{stroke:var(--soft);stroke-width:2.5;opacity:.6}
+.lab{font:italic 500 28px "Cormorant Garamond",Georgia,serif;fill:var(--ink);opacity:.75}
+</style>
+<header class="hero">
+<svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Watercolor painting: a fruitful tree planted beside a stream; across the water, chaff blows off a threshing floor in the wind.">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="k1"/><stop offset="1" class="k2"/></linearGradient>
+<linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="w1"/><stop offset="1" class="w2"/></linearGradient>
+<filter id="wc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="9" result="g"/><feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 .05" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
+</defs>
+<rect x="-40" y="-40" width="1280" height="720" fill="url(#sky)"/>
+<g filter="url(#wc)">
+<circle class="sun" cx="880" cy="140" r="112" opacity=".25"/>
+<circle class="sun" cx="880" cy="140" r="62" opacity=".75"/>
+<path class="hl1" d="M-40 332C150 282 300 300 420 290S640 250 760 262S1020 240 1240 272V680H-40Z"/>
+<path class="hl2" d="M-40 384C120 352 260 362 380 354S600 330 720 346S980 330 1240 352V680H-40Z"/>
+<path class="fld" d="M600 418C720 400 860 394 1000 404S1160 400 1240 404V680H560Z"/>
+<path class="mead" d="M-40 420C140 404 300 410 460 424S620 440 700 452L680 680H-40Z"/>
+<path fill="url(#wat)" transform="translate(40 0)" d="M586 372C600 372 614 375 620 382C644 420 600 452 642 500C684 548 760 592 790 680H506C540 600 562 560 540 520C518 470 570 430 574 392C576 380 580 373 586 372Z"/>
+</g>
+<g class="glint" transform="translate(40 0)"><path d="M590 402c8 6 6 14 0 20M604 470c14 8 18 20 10 30M656 540c20 10 34 22 40 36M560 566c6 14 4 26-4 38"/></g>
+<path class="reed" d="M575 506c-4-30-2-52 6-72M586 510c2-24 8-40 18-52M562 512c-10-22-12-38-8-56"/>
+<path class="tuft" d="M120 470l6-16 4 16 6-12 2 12M250 522l5-14 4 14 6-10 2 10M70 562l6-16 4 16 6-12 2 12M740 470l5-12 4 12 5-9 2 9"/>
+<path class="bird" d="M700 170q10-8 18 0q8-8 18 0M760 202q7-6 13 0q6-6 13 0"/>
+<g transform="translate(-40 0)">
+<g filter="url(#wc)">
+<ellipse class="flr" cx="905" cy="488" rx="138" ry="24"/>
+<path class="grn" d="M820 490C848 446 896 428 940 442C968 452 984 470 992 490Z"/>
+<path class="grn2" d="M820 490C840 460 862 444 890 436C878 452 872 472 874 490Z"/>
+</g>
+<path class="stalk" d="M1100 540C1102 500 1106 470 1114 440M1130 544C1130 504 1134 472 1144 446M1160 540C1162 502 1168 476 1180 454"/>
+<g class="head"><ellipse cx="1116" cy="428" rx="6" ry="16" transform="rotate(18 1116 428)"/><ellipse cx="1147" cy="434" rx="6" ry="16" transform="rotate(20 1147 434)"/><ellipse cx="1184" cy="442" rx="6" ry="15" transform="rotate(28 1184 442)"/></g>
+</g>
+<path class="wind" d="M740 300C820 282 880 302 940 284S1030 236 1010 214C996 200 974 210 980 226M800 362C870 350 930 362 990 342"/>
+<g transform="translate(-105 0)">
+<path class="chaff" d="M880 432l11-4M905 414l10-5M928 427l9-2M950 400l10-6M972 412l8-3M890 397l9-5"/>
+<path class="chaff" opacity=".6" d="M990 374l9-5M1012 354l8-3M1030 382l8-5M1052 342l9-4M1000 332l7-4M1070 364l7-3"/>
+<path class="chaff" opacity=".35" d="M1090 312l7-4M1110 292l6-3M1130 322l6-4M1150 272l6-2M1170 252l5-3M1120 252l5-3M1185 227l5-2"/>
+</g>
+<g transform="translate(30 0)">
+<g filter="url(#wc)">
+<ellipse class="shd" cx="330" cy="494" rx="150" ry="16"/>
+<path class="trk" d="M402 488C410 436 412 392 404 342C398 312 390 292 376 270L390 264C404 284 414 302 420 322C428 292 442 272 464 254L474 262C452 284 440 306 436 342C432 392 436 436 448 488Z"/>
+<path class="trk" d="M444 482C474 490 506 494 548 504L546 511C506 503 474 499 442 493ZM406 482C388 490 368 494 342 499L340 492C366 488 386 484 404 476Z"/>
+<ellipse class="lfd" cx="405" cy="250" rx="160" ry="110"/>
+<circle class="lfm" cx="350" cy="215" r="88"/><circle class="lfm" cx="468" cy="205" r="92"/><circle class="lfm" cx="415" cy="150" r="82"/><circle class="lfm" cx="292" cy="262" r="58"/><circle class="lfm" cx="532" cy="262" r="60"/>
+<circle class="lfl" cx="478" cy="150" r="56"/><circle class="lfl" cx="540" cy="212" r="44"/><ellipse class="lfl" cx="430" cy="112" rx="52" ry="34"/>
+<ellipse class="lfd" cx="355" cy="300" rx="115" ry="36" opacity=".8"/>
+</g>
+<g class="fru"><circle cx="350" cy="236" r="8"/><circle cx="452" cy="262" r="8"/><circle cx="505" cy="176" r="7"/><circle cx="392" cy="176" r="7"/><circle cx="548" cy="246" r="7"/><circle cx="300" cy="276" r="7"/><circle cx="430" cy="214" r="7"/></g>
+</g>
+<text class="lab" x="420" y="596" text-anchor="middle">a tree, planted · v. 3</text>
+<text class="lab" x="862" y="548" text-anchor="middle">like chaff · v. 4</text>
+</svg>
+</header>
+
+<style>
+.top{padding-bottom:26px}
+.day{font-size:15px;color:var(--soft);margin:0 0 8px}
+.prog{height:6px;background:var(--line);border-radius:9px;margin:0 0 22px;overflow:hidden}
+.prog i{display:block;height:100%;width:max(.67%,8px);background:var(--acc);border-radius:9px}
+h1{font-size:clamp(44px,7vw,52px)}
+.lede{font:italic 500 clamp(22px,3.4vw,26px)/1.3 "Cormorant Garamond",Georgia,serif;margin:10px 0 12px}
+.meta{font-size:15px;color:var(--soft);margin:0}
+.toc{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,18px);border-block:1px solid var(--line);background:var(--grain),var(--bg);scrollbar-width:none}
+.toc a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px}
+.toc a:hover,.toc a:focus-visible{background:var(--sage);outline:none}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:5;justify-content:center}}
+</style>
+<section class="band top"><div class="wrap">
+<p class="day">Day 1 · Monday, December 14 · Psalm 1 of 150</p>
+<div class="prog" role="img" aria-label="1 of 150 psalms"><i></i></div>
+<h1>Psalm 1</h1>
+<p class="lede">Two ways, one verdict: a life planted by God’s word, and a life the wind carries off.</p>
+<p class="meta">Full psalm below · 6 verses · about 15 minutes</p>
+</div></section>
+<nav class="toc scroll" aria-label="Sections">
+<a href="#text">Text</a><a href="#overview">Overview</a><a href="#structure">Structure</a><a href="#hebrew">Hebrew</a><a href="#greek">Greek</a><a href="#verses">Verses</a><a href="#refs">Cross-refs</a><a href="#christ">Christ</a><a href="#apply">Apply</a><a href="#reflect">Reflect</a><a href="#pray">Pray</a><a href="#memorize">Memorize</a>
+</nav>
+
+<style>
+.txt{background:var(--card);border-radius:24px 16px 26px 14px;padding:clamp(20px,4vw,34px);box-shadow:0 1px 0 var(--line);font-size:18px;line-height:1.6}
+.txt h3{font-size:28px;margin:0 0 4px}.bk{font-size:14px;color:var(--soft);margin:0 0 20px}
+.v{margin:0 0 14px}.v span{display:block;padding-left:1.6em}.v span:first-child{padding-left:0}
+.v sup{color:var(--acc);font-size:13px;font-weight:600;margin-right:5px;line-height:0}
+.tn{font-size:15px;color:var(--soft);margin:18px 0 0}
+[hidden]{display:none!important}
+.vt{display:inline-flex;gap:2px;padding:4px;margin:0 0 18px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.vt button{font:600 15px/1 "Source Serif 4",Georgia,serif;min-height:44px;min-width:72px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--soft);cursor:pointer}
+.vt button[aria-pressed=true]{background:var(--acc);color:var(--card)}
+.vt button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+<section class="band wash" id="text" style="--c:var(--wheat)"><div class="wrap">
+<h2>The text</h2>
+<p class="sub">King James Version or Berean Standard Bible, both public domain. Your ESV link is in the top bar.</p>
+<div class="vt" role="group" aria-label="Translation"><button type="button" data-v="kjv" aria-pressed="true">KJV</button><button type="button" data-v="bsb" aria-pressed="false">BSB</button></div>
+<div class="txt">
+<div data-ver="kjv">
+<h3>Psalm 1</h3>
+<p class="bk">King James Version · Book I · Psalms 1–41</p>
+<p class="v"><span><sup>1</sup>Blessed is the man</span><span>that walketh not in the counsel of the ungodly,</span><span>nor standeth in the way of sinners,</span><span>nor sitteth in the seat of the scornful.</span></p>
+<p class="v"><span><sup>2</sup>But his delight is in the law of the LORD;</span><span>and in his law doth he meditate day and night.</span></p>
+<p class="v"><span><sup>3</sup>And he shall be like a tree planted by the rivers of water,</span><span>that bringeth forth his fruit in his season;</span><span>his leaf also shall not wither;</span><span>and whatsoever he doeth shall prosper.</span></p>
+<p class="v"><span><sup>4</sup>The ungodly are not so:</span><span>but are like the chaff which the wind driveth away.</span></p>
+<p class="v"><span><sup>5</sup>Therefore the ungodly shall not stand in the judgment,</span><span>nor sinners in the congregation of the righteous.</span></p>
+<p class="v"><span><sup>6</sup>For the LORD knoweth the way of the righteous:</span><span>but the way of the ungodly shall perish.</span></p>
+</div>
+<div data-ver="bsb" hidden>
+<h3>The Two Paths</h3>
+<p class="bk">Berean Standard Bible · Book I · Psalms 1–41</p>
+<p class="v" id="v1"><span><sup>1</sup>Blessed is the man</span><span>who does not walk in the counsel of the wicked,</span><span>or set foot on the path of sinners,</span><span>or sit in the seat of mockers.</span></p>
+<p class="v" id="v2"><span><sup>2</sup>But his delight is in the Law of the LORD,</span><span>and on His law he meditates day and night.</span></p>
+<p class="v" id="v3"><span><sup>3</sup>He is like a tree planted by streams of water,</span><span>yielding its fruit in season,</span><span>whose leaf does not wither,</span><span>and who prospers in all he does.</span></p>
+<p class="v" id="v4"><span><sup>4</sup>Not so the wicked!</span><span>For they are like chaff driven off by the wind.</span></p>
+<p class="v" id="v5"><span><sup>5</sup>Therefore the wicked will not stand in the judgment,</span><span>nor sinners in the assembly of the righteous.</span></p>
+<p class="v" id="v6"><span><sup>6</sup>For the LORD guards the path of the righteous,</span><span>but the way of the wicked will perish.</span></p>
+</div>
+</div>
+<p class="tn" data-ver="kjv"><b>Reading alongside your ESV:</b> the KJV’s “the ungodly” (vv. 1, 4–6) is the ESV’s “the wicked,” the same choice the Septuagint made with <i>asebēs</i>. Its “the scornful” (v. 1) is “scoffers,” and “rivers of water” (v. 3) is “streams of water.” In “his fruit in his season” (v. 3), “his” is older English for “its.” In v. 6, “knoweth” matches the ESV’s “knows” (see <i>yāda‘</i> under Key words).</p>
+<p class="tn" data-ver="bsb" hidden><b>Reading alongside your ESV:</b> the BSB’s “set foot on the path” and “mockers” (v. 1) are the ESV’s “stands in the way” and “scoffers.” Its “assembly” (v. 5) is the ESV’s “congregation,” and its “guards” (v. 6) is the ESV’s “knows” (see <i>yāda‘</i> under Key words).</p>
+</div></section>
+
+<style>
+.facts{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px 18px;margin:0 0 20px}
+.facts dt{color:var(--soft);font-size:15px;padding-top:2px}.facts dd{margin:0}
+@media(max-width:520px){.facts{grid-template-columns:minmax(0,1fr);gap:2px}.facts dd{margin-bottom:12px}}
+</style>
+<section class="band" id="overview"><div class="wrap">
+<h2>Overview</h2>
+<p class="sub">The doorway into the whole Psalter.</p>
+<dl class="facts">
+<dt>Title</dt><dd>None. It’s one of only four untitled psalms in Book 1 (Psalms 1, 2, 10 and 33).</dd>
+<dt>Author</dt><dd>Anonymous. Tradition ties much of the Psalter to David, but nothing names a writer here. Many think the editors who gave the book its final shape placed it first on purpose.</dd>
+<dt>Setting</dt><dd>Unknown. Many scholars date its placement after the exile, when the psalms were gathered into a book; others think the poem itself is older.</dd>
+<dt>Genre</dt><dd>Wisdom psalm, often called a “torah psalm” (like Psalms 19 and 119).</dd>
+</dl>
+<p>With Psalm 2 it forms a two-part introduction. The Talmud (Berakhot 9b) treats Psalms 1–2 as one psalm, and some early manuscripts of Acts 13:33 cite Psalm 2:7 as “the first psalm.” Before the Psalter teaches you to lament or praise, it sets two roads in front of you.</p>
+</div></section>
+
+<style>
+.bar{display:flex;gap:5px;height:48px;margin:4px 0 26px}
+.bar span{display:flex;align-items:center;justify-content:center;font-size:15px;white-space:nowrap;border-radius:16px 10px 18px 9px;color:var(--ink)}
+.t1{background:light-dark(#b8cdaa,#3f5a43)}.t2{background:light-dark(#e4d09c,#6a5c39)}.t3{background:light-dark(#a8ccd0,#3b5c61)}
+.moves{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.moves li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px}
+.moves i{width:14px;height:14px;border-radius:50% 45% 55% 50%;margin-top:7px}
+.moves b{font:600 23px/1.2 "Cormorant Garamond",Georgia,serif}.moves small{color:var(--soft);font-size:15px;margin-left:6px}
+</style>
+<section class="band wash" id="structure" style="--c:var(--sage)"><div class="wrap">
+<h2>Structure</h2>
+<p class="sub">Three movements: the tree, the chaff, the reason.</p>
+<div class="bar" role="img" aria-label="Verses 1 to 3, 4 to 5, and 6"><span class="t1" style="flex:3">vv. 1–3</span><span class="t2" style="flex:2">vv. 4–5</span><span class="t3" style="flex:1">v. 6</span></div>
+<ul class="moves">
+<li><i class="t1"></i><div><b>The tree</b><small>vv. 1–3</small><br>The blessed one: what he refuses (v. 1), what he loves (v. 2), what he becomes (v. 3).</div></li>
+<li><i class="t2"></i><div><b>The chaff</b><small>vv. 4–5</small><br>The wicked: weightless now (v. 4), without standing when judgment comes (v. 5).</div></li>
+<li><i class="t3"></i><div><b>The reason</b><small>v. 6</small><br>The LORD knows one way; the other way perishes.</div></li>
+</ul>
+</div></section>
+
+<style>
+.kw{background:var(--card);border-radius:22px 16px 24px 14px;padding:20px 22px 22px;margin-bottom:16px;box-shadow:0 1px 0 var(--line)}
+.kh{display:flex;justify-content:space-between;align-items:center;gap:6px 16px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:14px}
+.kh .he{font-size:clamp(32px,6vw,40px);line-height:1.2;color:var(--acc)}
+.tr{font:italic 600 24px/1.1 "Cormorant Garamond",Georgia,serif;display:block}.sn{font-size:14px;color:var(--soft)}
+.kw dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 16px;margin:0}
+.kw dt{color:var(--soft);font-size:15px;padding-top:2px}.kw dd{margin:0}
+@media(max-width:520px){.kw{padding:18px}.kw dl{grid-template-columns:minmax(0,1fr);gap:0}.kw dd{margin-bottom:10px}}
+</style>
+<section class="band" id="hebrew"><div class="wrap">
+<h2>Key words</h2>
+<p class="sub">Five Hebrew words the English smooths over.</p>
+
+<article class="kw"><div class="kh"><div><span class="tr">’ashrê</span><span class="sn">Strong’s H835</span></div><span class="he" lang="he" dir="rtl">אַשְׁרֵי</span></div>
+<dl><dt>Meaning</dt><dd>“How happy!” or “O the flourishing of…”, an exclamation, plural in form, describing a life that is going well.</dd>
+<dt>ESV</dt><dd>“Blessed” (v. 1)</dd>
+<dt>Why it matters</dt><dd>This isn’t <i>barukh</i> (H1288), the word for God speaking a blessing over someone. <i>’Ashrê</i> describes the condition of a person whose life lines up with God’s ways: closer to “flourishing” than “lucky.” It’s the first word of the Psalter, and it returns at the end of Psalm 2 (2:12), framing the whole introduction.</dd></dl></article>
+
+<article class="kw"><div class="kh"><div><span class="tr">tôrâ</span><span class="sn">Strong’s H8451</span></div><span class="he" lang="he" dir="rtl">תּוֹרָה</span></div>
+<dl><dt>Meaning</dt><dd>Instruction, teaching, direction; from <i>yārâ</i> (H3384), “to point, aim, teach.”</dd>
+<dt>ESV</dt><dd>“law” (twice in v. 2)</dd>
+<dt>Why it matters</dt><dd>“Law” can sound like a rulebook. Torah is closer to a parent’s teaching: commands, but also stories, promises and wisdom. Jewish tradition (Midrash Tehillim) linked the Psalter’s five books to the five books of Moses, so Psalm 1 invites you to treat the Psalms themselves as torah to meditate on.</dd></dl></article>
+
+<article class="kw"><div class="kh"><div><span class="tr">hāgâ</span><span class="sn">Strong’s H1897</span></div><span class="he" lang="he" dir="rtl">הָגָה</span></div>
+<dl><dt>Meaning</dt><dd>To murmur, mutter, growl, moan; to ponder by speaking under your breath.</dd>
+<dt>ESV</dt><dd>“meditates” (v. 2)</dd>
+<dt>Why it matters</dt><dd>It’s used of a lion growling over its prey (Isa 31:4) and a dove moaning (Isa 38:14). Biblical meditation isn’t emptying the mind; it’s repeating God’s words half-aloud until they sink in. The same verb appears in Psalm 2:1, where the nations “plot” vain things. Everyone is murmuring something.</dd></dl></article>
+
+<article class="kw"><div class="kh"><div><span class="tr">derek</span><span class="sn">Strong’s H1870</span></div><span class="he" lang="he" dir="rtl">דֶּרֶךְ</span></div>
+<dl><dt>Meaning</dt><dd>Road, path; by extension, a person’s course of life or conduct.</dd>
+<dt>ESV</dt><dd>“way” (v. 1, and twice in v. 6)</dd>
+<dt>Why it matters</dt><dd>The psalm opens and closes on this word, so it frames life as a direction you’re traveling, not a pile of separate choices. This is the “two ways” teaching that runs from Deuteronomy 30 to Jesus in Matthew 7.</dd></dl></article>
+
+<article class="kw"><div class="kh"><div><span class="tr">yāda‘</span><span class="sn">Strong’s H3045</span></div><span class="he" lang="he" dir="rtl">יָדַע</span></div>
+<dl><dt>Meaning</dt><dd>To know by experience and relationship; to acknowledge, regard, care for.</dd>
+<dt>ESV</dt><dd>“knows” (v. 6)</dd>
+<dt>Why it matters</dt><dd>In English, “knows” sounds like information; of course God knows about everything. Here it’s covenant knowing, personal attention and care (compare Amos 3:2; Nahum 1:7), which is why the NIV has “watches over.” The form is a participle (<span class="he" lang="he">יוֹדֵעַ</span>, <i>yôdēa‘</i>), suggesting ongoing, present knowing. The opposite of being known by God is to perish (compare Matt 7:23).</dd></dl></article>
+</div></section>
+
+<style>
+.pill{display:inline-block;background:var(--card);border-radius:999px;padding:8px 16px;font-size:15px;margin:0 0 22px}
+.gk{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:0 0 20px}
+.gk h3{font-size:27px;font-weight:600}.gk h3 span{color:var(--acc);font-family:"Source Serif 4",Georgia,serif;font-size:22px;font-weight:400;margin-right:8px}
+</style>
+<section class="band wash" id="greek" style="--c:var(--water)"><div class="wrap">
+<h2>Greek insight</h2>
+<p class="sub">The Septuagint (LXX) hears Psalm 1 in the language of the Beatitudes.</p>
+<p class="pill">LXX numbering: Psalm 1, same as the ESV. The two systems first split at Psalms 9–10, which the LXX counts as one psalm.</p>
+<div class="gk"><h3><span lang="grc">μακάριος</span>makarios</h3>
+<p>The LXX’s word for <i>’ashrê</i> in v. 1 is the same word Jesus uses nine times in the Beatitudes (Matt 5:3–11). When he says “Blessed are…,” he speaks in the voice of Psalm 1, and like Psalm 1 he closes that sermon with two ways and two builders (Matt 7:13–27). Luke’s version even pairs blessings with woes (Luke 6:20–26).</p></div>
+<div class="gk"><h3><span lang="grc">ἀσεβής</span>asebēs</h3>
+<p>“Ungodly,” used for “the wicked” in vv. 1 and 4–6. Built from <i>a-</i> (“not”) and <i>sebō</i> (“to revere”), it stresses irreverence toward God more than broken rules. Paul uses the same word when he says God “justifies the ungodly” (Rom 4:5) and that “Christ died for the ungodly” (Rom 5:6): the very people Psalm 1 says cannot stand.</p></div>
+<div class="gk"><h3><span lang="grc">ἀναστήσονται</span>anastēsontai</h3>
+<p>“Will (not) rise” in v. 5, from <i>anistēmi</i>, the verb the New Testament uses for resurrection. Some early Christian readers took v. 5 to mean the wicked won’t rise to life at the final judgment. The Hebrew <i>qûm</i> more naturally means to stand your ground at the verdict, so treat the resurrection reading as a door the Greek opened rather than the psalm’s plain sense.</p></div>
+<p>One more difference: the LXX’s v. 4 is fuller. It repeats “not so” twice, and the chaff is driven “from the face of the earth.”</p>
+</div></section>
+
+<style>
+.part{margin-bottom:34px}.part h3{font-size:clamp(26px,4vw,30px);margin:0 0 14px}.part h3 small{font-size:.7em;color:var(--soft);font-weight:500;margin-left:8px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 8px;align-items:start}
+.steps div{background:var(--card);border-radius:18px 12px 20px 11px;padding:14px 12px;display:grid;gap:2px;font-size:15px;line-height:1.3}
+.steps div:nth-child(2){margin-top:16px}.steps div:nth-child(3){margin-top:32px}
+.steps b{font:italic 600 25px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--acc);margin-bottom:4px}
+.cap{font-size:15px;color:var(--soft);font-style:italic;margin:0 0 18px}
+.chi{background:var(--card);border-radius:20px 14px 22px 12px;padding:16px 20px;margin:4px 0 18px;font:italic 500 23px/1.35 "Cormorant Garamond",Georgia,serif}
+.chi p{margin:0}.chi .in{padding-left:2em}.chi i{font-style:normal;color:var(--acc);display:inline-block;width:1.8em;font-family:"Source Serif 4",Georgia,serif;font-size:16px}
+</style>
+<section class="band" id="verses"><div class="wrap">
+<h2>Verse by verse</h2>
+<p class="sub">Rooted versus rootless, read slowly.</p>
+
+<div class="part"><h3>The tree<small>vv. 1–3</small></h3>
+<p>Verse 1 is a triple parallel: three verbs, three places, three kinds of people.</p>
+<div class="steps" role="img" aria-label="walks in the counsel of the wicked; stands in the way of sinners; sits in the seat of scoffers"><div><b>walks</b>in the counsel<br>of the wicked</div><div><b>stands</b>in the way<br>of sinners</div><div><b>sits</b>in the seat<br>of scoffers</div></div>
+<p class="cap">The pace slows as the company hardens.</p>
+<p>Many readers see a downward slide here. The pace goes from walking to standing to sitting, and the company goes from the wicked (<i>rəshā‘îm</i>, guilty before God) to sinners (<i>ḥaṭṭā’îm</i>, who habitually miss the mark) to scoffers (<i>lēṣîm</i>, who mock what is holy; Prov 21:24). Others read the three lines as poetic variety meaning “no part of it at all.” Either way, the blessed life starts with what you refuse to be shaped by.</p>
+<p>Verse 2 turns on “but,” Hebrew <i>kî ’im</i>, a strong “rather.” The psalm defines the blessed life less by avoidance than by delight (<i>ḥēpheṣ</i>, H2656, what someone takes pleasure in). “Day and night” is a <i>merism</i>, two extremes standing for everything between: all the time, woven into ordinary hours.</p>
+<p>The simile in verse 3 is careful. “Planted” (<i>shātûl</i>) is used for deliberate planting or transplanting (Ps 92:13; Ezek 17:22–23). This tree didn’t spring up wild; someone put it there. “Streams of water” are channels (<i>palgê</i>), like irrigation canals in a dry land: tended, steady water. Fruit comes “in its season,” not on demand, and the leaf stays green through the dry months.</p>
+<p>The last line can read “whatever he does prospers” or “whatever it [the tree] produces prospers.” The echo of Joshua 1:8 favors the person. Either way it’s not a promise of an easy life, since the Psalter’s many laments show the righteous suffering. It promises a life God makes fruitful in the end.</p></div>
+
+<div class="part"><h3>The chaff<small>vv. 4–5</small></h3>
+<p>“The wicked are not so” is only two Hebrew words (<i>lō’-khēn</i>), an abrupt stop after three lines of growth. Chaff (<i>mōṣ</i>, H4671) is the husk around the grain. At harvest, farmers tossed threshed grain into the breeze with a winnowing fork on an open threshing floor. The heavy kernels fell back and the chaff blew away. The contrast is weight: the tree is rooted and fruitful, and the chaff has nothing to hold it down.</p>
+<p>“Therefore” draws the consequence. English uses “stand” in both v. 1 and v. 5, but the Hebrew verbs differ: <i>‘āmad</i> in v. 1 (to take a position) and <i>qûm</i> in v. 5 (to rise, to hold your ground). The wicked will have no standing when the verdict comes. Scholars differ on whether “the judgment” means God’s judgments within history, the final judgment, or both. Notice the two gatherings: the scoffers had their “seat” (v. 1), but they have no place in “the congregation of the righteous.”</p></div>
+
+<div class="part"><h3>The reason<small>v. 6</small></h3>
+<p>“For” (<i>kî</i>) grounds everything in God. His covenant name, the LORD (YHWH), appears only twice in the psalm: his instruction at the center of the blessed life (v. 2) and his knowing at its end (v. 6).</p>
+<div class="chi" role="img" aria-label="Chiasm: A the LORD knows, B the way of the righteous, B prime the way of the wicked, A prime will perish"><p><i>A</i>the LORD knows</p><p class="in"><i>B</i>the way of the righteous</p><p class="in"><i>B′</i>the way of the wicked</p><p><i>A′</i>will perish</p></div>
+<p>The lines cross in a chiasm (A–B–B′–A′): the two ways sit side by side in the middle, and the two outcomes are on the outside. Notice what perishes: not only the wicked but their <i>way</i>, a path that simply runs out like a track lost in the sand.</p>
+<p>Some readers also notice the alphabet. The psalm opens with <i>’ashrê</i>, which starts with aleph (<span class="he" lang="he">א</span>), and closes with <i>tō’bēd</i> (“will perish”), which starts with tav (<span class="he" lang="he">ת</span>): the first and last letters, as if to say this is the whole story.</p></div>
+</div></section>
+
+<style>
+.refs h3{font-size:26px;margin:0 0 10px}
+.refs ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px}
+.refs li b{color:var(--acc);display:block;font-size:16px}
+</style>
+<section class="band wash refs" id="refs" style="--c:var(--wheat)"><div class="wrap">
+<h2>Cross-references</h2>
+<p class="sub">Psalm 1 isn’t quoted in the New Testament, but it’s echoed often.</p>
+<h3>Old Testament</h3>
+<ul>
+<li><b>Joshua 1:8</b>The closest verbal parallel: meditate on the book of the law day and night, and you will prosper.</li>
+<li><b>Deuteronomy 17:18–20</b>Israel’s king must copy the law and read it all his life, so the ideal king is a Psalm 1 man.</li>
+<li><b>Psalm 2</b>The twin introduction: “blessed” frames 1:1 and 2:12, <i>hāgâ</i> returns in 2:1, and “perish in the way” (2:12) echoes 1:6.</li>
+<li><b>Jeremiah 17:5–8</b>The same picture in prophecy: a shrub in the desert versus a tree planted by water that doesn’t fear the heat.</li>
+<li><b>Deuteronomy 30:15–20</b>Life and death, blessing and curse are set before Israel: “choose life.”</li>
+<li><b>Psalm 92:12–14</b>The righteous are “planted” in the LORD’s house and still bear fruit in old age.</li>
+</ul>
+<h3>New Testament</h3>
+<ul>
+<li><b>Matthew 5:3–12</b>The Beatitudes open with the LXX’s word for <i>’ashrê</i> (<i>makarios</i>).</li>
+<li><b>Matthew 7:13–14, 24–27</b>Jesus ends the Sermon on the Mount with two gates, two roads and two builders.</li>
+<li><b>Matthew 3:12</b>John the Baptist: the winnowing fork, the wheat gathered, the chaff burned.</li>
+<li><b>Matthew 7:23; 2 Timothy 2:19</b>“I never knew you” and “The Lord knows those who are his” carry the weight of v. 6’s “knows.”</li>
+<li><b>John 15:1–8</b>Fruitfulness comes from abiding in Christ, the true vine.</li>
+<li><b>Ezekiel 47:12; Revelation 22:1–2</b>Trees by the river of life whose leaves don’t wither and whose fruit never fails: Psalm 1’s tree in the new creation.</li>
+</ul>
+</div></section>
+
+<section class="band" id="christ"><div class="wrap">
+<h2>Christ in the psalm</h2>
+<p class="sub">Following the psalm’s own lines, not forcing them.</p>
+<p><b>A portrait, not a ladder.</b> Psalm 1 describes the life God blesses; it isn’t a ladder for climbing into his favor. Paul strings the psalms together to show that “none is righteous, no, not one” (Rom 3:10), and then announces a righteousness given as a gift, through faith in Jesus Christ, apart from our record (Rom 3:21–24; 4:5; Eph 2:8–9). Delight in God’s word is the fruit of that grace, never its price.</p>
+<p><b>The one truly blessed man.</b> The ESV footnote explains that the singular “man” pictures a representative godly person. The rest of the Psalter, and an honest look inward, shows none of us lives vv. 1–2 perfectly. Jesus did: his “food” was to do his Father’s will (John 4:34), and Hebrews 10:5–7 applies Psalm 40:6–8, the psalm of the one whose “law is within my heart,” to him. Augustine read “Blessed is the man” directly as Christ. Many modern scholars read it as any faithful Israelite, fulfilled most fully in him.</p>
+<p><b>The king of the torah.</b> Psalm 1 stands beside Psalm 2, a royal psalm the apostles apply to Jesus (Acts 4:25–26; 13:33; Heb 1:5). Deuteronomy 17 asked Israel’s king to be a man of the law. Read together, the torah-delighting man and the anointed Son meet in one person.</p>
+<p><b>Chaff made fruitful.</b> Verse 5 says the wicked cannot stand in the judgment. The gospel’s answer is that the Righteous One suffered for the unrighteous (1 Pet 3:18; Rom 5:6), so former chaff can be rooted in him (Col 2:6–7) and bear fruit by abiding in him (John 15:5). Some early Christian writers also saw the tree as a picture of the cross; that’s a devotional connection rather than the psalm’s direct meaning.</p>
+</div></section>
+
+<style>
+.app{display:grid;gap:18px;margin:0 0 8px}
+.app div{background:var(--card);border-radius:20px 14px 22px 12px;padding:18px 20px}
+.app b{font:600 24px/1.15 "Cormorant Garamond",Georgia,serif;display:block;margin-bottom:6px}
+.app p{margin:0}
+.qs{list-style:none;padding:0;margin:0}
+.qs li{margin-bottom:22px;font-size:18px}
+.qs li::after{content:"";display:block;height:58px;margin-top:6px;background:repeating-linear-gradient(transparent 0 28px,var(--line) 28px 29px)}
+</style>
+<section class="band" id="apply" style="padding-top:0"><div class="wrap">
+<h2>Application</h2>
+<p class="sub">Three small ways to live it this week.</p>
+<div class="app">
+<div><b>Notice the drift</b><p>Walking becomes standing becomes sitting without one big decision (v. 1). Look at what counsels you most this week, like feeds, podcasts, group chats or the voices you replay, and change one input on purpose.</p></div>
+<div><b>Murmur the word</b><p>Read Psalm 1 aloud, slowly, twice. Pick one phrase, maybe “planted by streams of water,” and repeat it under your breath through the day: walking to class, before an exam, on a break in a long shift. That’s <i>hāgâ</i>.</p></div>
+<div><b>Trust the season</b><p>Fruit comes “in its season” (v. 3). Don’t grade your walk with God by one dry day. This 150-day study is itself a planting by the stream; the goal is showing up, not instant results.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="reflect" style="padding-top:0"><div class="wrap">
+<h2>Reflect</h2>
+<p class="sub">For journaling or discussion.</p>
+<ul class="qs">
+<li>Whose counsel do I walk in most days, and is it moving me toward God’s way or quietly away from it?</li>
+<li>Is Scripture a delight or a duty for me right now? What’s one thing that would move it toward delight?</li>
+<li>Where do I feel like chaff, rootless or blown around? What changes if I believe the LORD knows (watches over) my way?</li>
+</ul>
+</div></section>
+
+<style>
+.prayer{font:italic 400 19px/1.7 "Source Serif 4",Georgia,serif;max-width:620px;margin:0 auto}
+.prayer p:last-child{font-style:normal;font-weight:600;margin:0}
+</style>
+<section class="band wash" id="pray" style="--c:var(--water)"><div class="wrap">
+<h2>Prayer</h2>
+<p class="sub">From the psalm’s own words.</p>
+<div class="prayer">
+<p>LORD, you know the way of the righteous. Guard me from drifting, from walking, standing and sitting where your word does not lead. Make your instruction my delight, and teach me to murmur it day and night.</p>
+<p>Plant me by your streams. Give me patience for fruit in its season, and green leaves in the dry months. Where I have been chaff, root me in Christ, the blessed Man who bore judgment for me.</p>
+<p>Amen.</p>
+</div>
+</div></section>
+
+<style>
+.mv{font:italic 500 clamp(28px,5vw,38px)/1.25 "Cormorant Garamond",Georgia,serif;margin:6px 0 12px}
+.ref{color:var(--soft);margin:0 0 18px}
+button{font:inherit;font-size:16px;min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#copys{font-size:15px;color:var(--soft);margin:10px 0 0;min-height:1.5em}
+</style>
+<section class="band wash" id="memorize" style="--c:var(--sage)"><div class="wrap">
+<h2>Memory verse</h2>
+<p class="mv" id="mv">“but his delight is in the law of the LORD, and on his law he meditates day and night.”</p>
+<p class="ref">Psalm 1:2 (ESV)</p>
+<button type="button" id="copyv">Copy verse</button>
+<p id="copys" aria-live="polite"></p>
+</div></section>
+
+<style>
+.next{background:var(--card);border-radius:22px 16px 24px 14px;padding:20px 22px;margin-bottom:22px}
+.next b{font:600 28px/1.1 "Cormorant Garamond",Georgia,serif;display:block;margin-bottom:6px}
+.next p{margin:0}
+.fine{font-size:14px;color:var(--soft);margin:0}
+</style>
+<footer class="band"><div class="wrap">
+<div class="next"><p class="fine">Tomorrow · Day 2</p><b>Psalm 2, the King on Zion</b><p>Psalm 1’s twin. Just say “Next.” After Psalm 10 you’ll get a short recap of recurring themes and key words.</p></div>
+<p class="fine">Full psalm text: King James Version (public domain outside the UK) and the Berean Standard Bible (BSB), dedicated to the public domain. Short phrases quoted elsewhere are from the ESV® Bible, © 2001 by Crossway. Word numbers follow Strong’s Concordance.</p>
+</div></footer>
+
+<script>
+{
+const b=document.getElementById('copyv'),s=document.getElementById('copys');
+b.addEventListener('click',async()=>{
+const t=document.getElementById('mv').textContent.trim()+' Psalm 1:2 (ESV)';
+try{await navigator.clipboard.writeText(t);s.textContent='Copied. Paste it somewhere you’ll see it today.'}
+catch(e){s.textContent='Copy isn’t available here. Press and hold the verse to copy it.'}
+});
+const setV=(v,save)=>{
+if(v!=='kjv'&&v!=='bsb')return;
+document.querySelectorAll('[data-ver]').forEach(el=>{el.hidden=el.dataset.ver!==v});
+document.querySelectorAll('.vt button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===v)));
+if(save){try{localStorage.setItem('psalms.version',v)}catch(e){}try{window.parent.postMessage({psalmVersionSet:v},'*')}catch(e){}}
+};
+try{const sv=localStorage.getItem('psalms.version');if(sv)setV(sv,false)}catch(e){}
+document.querySelectorAll('.vt button').forEach(x=>x.addEventListener('click',()=>setV(x.dataset.v,true)));
+window.addEventListener('message',e=>{
+if(e.source!==window.parent||!e.data)return;
+if('psalmTheme' in e.data){const r=document.documentElement,t=e.data.psalmTheme;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme}
+if(e.data.psalmVersion)setV(e.data.psalmVersion,false);
+});
+}
+</script>
+<script>
+/* Group-study bridge: verse bubbles and reflection buttons. The app frame owns the posts; this page only shows counts and asks it to open a thread. */
+{
+const root=document.documentElement;
+const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H10l-4.5 3.5V15.5H4Z"/></svg>';
+const st=document.createElement('style');
+st.textContent='.vc,.qb,.hint{display:none}'
++'.talk-on .vc{display:inline-flex;align-items:center;gap:3px;vertical-align:-3px;margin-left:6px;height:26px;padding:0 7px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--acc);font:600 13px/1 "Source Serif 4",Georgia,serif;cursor:pointer;opacity:.5;position:relative}'
++'.talk-on .vc::after{content:"";position:absolute;inset:-9px -6px}'
++'.talk-on .vc.has{opacity:1;border-color:var(--line);background:var(--bg)}.talk-on .vc:hover{opacity:1}'
++'.vc svg,.qb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}'
++'.talk-on .qs li::after{display:none}'
++'.talk-on .qb{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:44px;padding:0 16px;border:1.5px solid var(--acc);border-radius:999px;background:var(--card);color:var(--acc);font:600 15px/1.2 "Source Serif 4",Georgia,serif;cursor:pointer;text-align:start}'
++'.qb .qn{color:var(--soft);font-weight:400}'
++'.talk-on .hint{display:block;font-size:15px;color:var(--soft);margin:-6px 0 16px}'
++'.vc:focus-visible,.qb:focus-visible{outline:2px solid var(--acc);outline-offset:2px}';
+document.head.append(st);
+const say=m=>{try{window.parent.postMessage(m,'*')}catch(e){}};
+document.querySelectorAll('[data-ver] .v').forEach(p=>{
+  const s=p.querySelector('sup'),n=parseInt(s&&s.textContent,10);
+  if(!n)return;
+  const label=[...p.querySelectorAll('span')].map(x=>x.textContent.trim()).join(' ').replace(/^\d+\s*/,'');
+  const b=document.createElement('button');
+  b.type='button';b.className='vc';b.dataset.n=n;b.setAttribute('aria-label','Notes on verse '+n);
+  b.innerHTML=icon+'<span></span>';
+  b.addEventListener('click',()=>say({psalmAction:{type:'verse',n,label}}));
+  (p.lastElementChild||p).append(b);
+});
+document.querySelectorAll('.qs li').forEach((li,i)=>{
+  const label=li.textContent.trim();
+  const b=document.createElement('button');
+  b.type='button';b.className='qb';b.dataset.n=i+1;
+  b.innerHTML=icon+'<span>Answer and see the group’s thoughts</span><span class="qn"></span>';
+  b.addEventListener('click',()=>say({psalmAction:{type:'question',n:i+1,label}}));
+  li.append(b);
+});
+const vt=document.querySelector('.vt');
+if(vt){const h=document.createElement('p');h.className='hint';h.textContent='Tap the bubble beside any verse to read the group’s notes or add your own.';vt.after(h)}
+window.addEventListener('message',e=>{
+  if(e.source!==window.parent||!e.data||!e.data.psalmCommunity)return;
+  const c=e.data.psalmCommunity,v=(c.counts&&c.counts.v)||{},q=(c.counts&&c.counts.q)||{};
+  root.classList.toggle('talk-on',!!c.on);
+  document.querySelectorAll('.vc').forEach(b=>{
+    const k=Number(v[b.dataset.n])||0;
+    b.classList.toggle('has',k>0);b.lastChild.textContent=k?String(k):'';
+    b.setAttribute('aria-label','Notes on verse '+b.dataset.n+(k?', '+k+' shared':''));
+  });
+  document.querySelectorAll('.qb').forEach(b=>{const k=Number(q[b.dataset.n])||0;b.querySelector('.qn').textContent=k?'· '+k+' shared':''});
+});
+}
+</script>
+</body>
+</html>

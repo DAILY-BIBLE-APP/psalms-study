@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psalms daily study</title>
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* App shell: constant pale-sage paper frame; each study inside keeps its own painted theme. Group posts live here. */
+:root{color-scheme:light dark;--bg:light-dark(#eef0e6,#1b231f);--ink:light-dark(#25302a,#e8e6dc);--soft:light-dark(#5a675d,#a9b3a8);--card:light-dark(#f8f7f0,#232c27);--line:light-dark(#d3dacb,#37443c);--acc:light-dark(#336f74,#8fc6c9);--done:light-dark(#b8cdaa,#3f5a43);--warn:light-dark(#8a3b2e,#e8a598);
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .33 0 0 0 0 .25 .3 0 0 0 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;overflow:hidden;background:var(--grain),var(--bg);color:var(--ink);font:16px/1.5 "Source Serif 4",Georgia,serif}
+button,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{flex:none;display:flex;align-items:center;gap:4px;padding:6px max(8px,env(safe-area-inset-right,0px)) 6px max(8px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--grain),var(--bg)}
+.brand{display:none;font:600 23px/1 "Cormorant Garamond",Georgia,serif;margin-right:auto;padding-left:8px;white-space:nowrap}
+@media(min-width:680px){.brand{display:block}.pk{flex:0 1 340px}}
+.nb{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink);text-decoration:none}
+.nb:hover{background:var(--card)}.nb:disabled{opacity:.3;cursor:default;background:transparent}
+.nb svg{width:22px;height:22px}
+.esv{width:auto;display:inline-flex;gap:2px;padding:0 8px;border-radius:999px;font-size:14px;font-weight:600;color:var(--acc)}
+.esv svg{width:13px;height:13px}
+.cnt{position:absolute;top:3px;right:1px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--acc);color:var(--card);font:600 12px/19px "Source Serif 4",Georgia,serif;text-align:center}
+.pk{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer}
+.pk>span{display:grid;text-align:center}
+.pk span span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt{font:600 21px/1.05 "Cormorant Garamond",Georgia,serif}.ps{font-size:13px;line-height:1.25;color:var(--soft)}
+.pk svg{flex:none;width:14px;height:14px;color:var(--soft)}
+#view{flex:1;min-height:0;width:100%;border:0;display:block;background:var(--bg)}
+.msg{flex:1;display:none;place-items:center;padding:24px;text-align:center;color:var(--soft)}
+</style>
+<header class="bar">
+<span class="brand">Psalms, day by day</span>
+<button class="nb" id="prev" type="button" aria-label="Previous study" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="pk" id="pick" type="button" aria-haspopup="dialog" aria-label="Choose a psalm"><span><span class="pt" id="pt">Psalms</span><span class="ps" id="ps">Loading…</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+<a class="nb esv" id="esv" href="https://www.esv.org/Psalm+1/" aria-label="Read this psalm in the ESV">ESV<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+<button class="nb" id="talkb" type="button" aria-label="Group discussion" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H10l-4.5 3.5V15.5H4Z"/></svg><span class="cnt" id="talkn" hidden></span></button>
+<button class="nb" id="next" type="button" aria-label="Next study" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</header>
+<iframe id="view" title="Daily study"></iframe>
+<div class="msg" id="msg"><p>The list of studies didn’t load. Check your connection, then reopen this page.</p></div>
+
+<style>
+dialog{width:min(600px,calc(100% - 20px));max-height:min(88vh,820px);margin:auto;padding:0;border:0;border-radius:26px 18px 28px 16px;background:var(--grain),var(--card);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.25)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgb(24 34 28/.42)}
+.in{overflow:auto;padding:18px 20px 28px}
+.sh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sh h2{font:600 32px/1.05 "Cormorant Garamond",Georgia,serif;margin:6px 0 0}
+.count{font-size:15px;color:var(--soft);margin:4px 0 8px}
+.pg{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:12px}.pg i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin:0}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.bk h3{font:600 24px/1.2 "Cormorant Garamond",Georgia,serif;margin:22px 0 10px}
+.bk h3 small{font:14px "Source Serif 4",Georgia,serif;color:var(--soft);margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px 4px}
+.n{justify-self:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--soft);font-size:15px}
+.n.done{background:var(--done);border-color:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+.n.cur{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acc)}
+.n.nx{border:1.5px dashed var(--acc);color:var(--acc)}
+.rc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rc button{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--done);font-size:15px;cursor:pointer}
+.rc button.cur{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acc)}
+</style>
+<dialog id="sheet" aria-labelledby="sht"><div class="in">
+<div class="sh"><h2 id="sht">Choose a psalm</h2><button class="nb" id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p class="count" id="cnt"></p>
+<div class="pg"><i id="pgi"></i></div>
+<p class="leg"><span><i style="background:var(--done)"></i>Studied</span><span><i style="border:1.5px dashed var(--acc)"></i>Up next</span></p>
+<div id="books"></div>
+</div></dialog>
+
+<style>
+#talk .in{padding-bottom:20px}
+.ctx{font:italic 400 16px/1.45 "Source Serif 4",Georgia,serif;color:var(--soft);margin:8px 0 0;border-left:3px solid var(--line);padding-left:12px}
+.note{font-size:15px;color:var(--soft);margin:14px 0 0}
+.sec{font:600 22px/1.2 "Cormorant Garamond",Georgia,serif;margin:20px 0 8px}
+.pst{background:var(--bg);border-radius:16px 11px 18px 10px;padding:12px 14px;margin-bottom:10px}
+.pst header{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:4px}
+.who{font-weight:600}.when{font-size:13px;color:var(--soft)}
+.tag{font-size:13px;color:var(--acc);font-weight:600;margin-left:auto}
+.pst p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.acts{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:2px;margin-top:6px}
+.act{min-height:36px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--soft);font-size:14px;cursor:pointer}
+.act:hover{background:var(--card)}.act.rp{color:var(--acc);font-weight:600}
+.del:hover,.del[data-armed]{color:var(--warn);background:var(--card)}
+.reps{margin:10px 0 0 4px;padding-left:12px;border-left:2px solid var(--line);display:grid;gap:8px}
+.reps .pst{background:var(--card);margin:0;padding:10px 12px}
+.lock{border:1.5px dashed var(--acc);border-radius:16px 11px 18px 10px;padding:14px 16px;margin-bottom:10px}
+.lock p{margin:0}.lock .act{margin:8px 0 0 -12px}
+.rbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border-radius:12px;padding:4px 4px 4px 12px;margin:0 0 10px;font-size:14px;color:var(--soft)}
+.rbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{color:var(--soft);font-style:italic;margin:6px 0 0}
+#tform{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+#tin{display:block;width:100%;min-height:92px;resize:vertical;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-size:16px;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+#tpost{min-height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--acc);color:var(--card);font-weight:600;cursor:pointer}
+#tpost:disabled{opacity:.5;cursor:default}
+.fine{font-size:13px;color:var(--soft);margin:10px 0 0}
+#terr{color:var(--warn)}
+</style>
+<dialog id="talk" aria-labelledby="tt"><div class="in">
+<div class="sh"><div><h2 id="tt">Discussion</h2><p class="ctx" id="tx" hidden></p></div><button class="nb" id="tclose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p class="note" id="tstate" hidden></p>
+<div id="tlist"></div>
+<form id="tform" hidden>
+<label class="sec" for="tin" id="tlab">Add a thought</label>
+<div class="rbar" id="rbar" hidden><span id="rsn"></span><button type="button" class="act" id="rcancel">Cancel</button></div>
+<textarea id="tin" maxlength="1200" placeholder="Write what you noticed, a question, or how this lands for you…"></textarea>
+<div class="row"><button type="submit" id="tpost">Post</button></div>
+<p class="fine" id="terr" hidden></p>
+<p class="fine">Posts show your name to everyone in the group, and the group leader can remove any post.</p>
+</form>
+<p class="fine" id="tme">Posting as <b id="tmen"></b><span id="tlead" hidden> · group leader</span>. <button type="button" class="act" id="tchg">Change</button></p>
+</div></dialog>
+
+
+<style>
+#join form{display:grid;gap:14px}
+#join label{display:grid;gap:6px;font-size:15px;color:var(--soft)}
+#join input{font:inherit;font-size:16px;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+#join summary{cursor:pointer;color:var(--acc);font-size:15px;min-height:36px;display:flex;align-items:center}
+#join details label{margin-top:8px}
+#jgo{min-height:46px;border:0;border-radius:999px;background:var(--acc);color:var(--card);font-weight:600;cursor:pointer}
+#jgo:disabled{opacity:.5}
+#jerr{color:var(--warn)}
+</style>
+<dialog id="join" aria-labelledby="jt"><form class="in" id="jform">
+<div class="sh"><h2 id="jt">Join the group</h2><button class="nb" id="jclose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p class="note" style="margin:0">Enter the passcode your group leader shared, and the name you’d like on your posts.</p>
+<label>Your name<input id="jname" maxlength="40" autocomplete="given-name" required></label>
+<label>Group passcode<input id="jcode" type="password" autocomplete="off" required></label>
+<details id="jlead"><summary>I’m the group leader</summary><label>Leader passcode<input id="jleader" type="password" autocomplete="off"></label></details>
+<p class="fine" id="jerr" hidden></p>
+<button type="submit" id="jgo">Join</button>
+<p class="fine" style="margin:0">Your name and passcode are saved on this device only.</p>
+</form></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const view=$('view'),prev=$('prev'),next=$('next'),pick=$('pick'),esv=$('esv'),sheet=$('sheet'),books=$('books');
+const BOOKS=[['Book 1',1,41],['Book 2',42,72],['Book 3',73,89],['Book 4',90,106],['Book 5',107,150]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let items=[],cur=-1;
+const label=it=>it.kind==='recap'?`Recap, Psalms ${it.from}–${it.to}`:`Psalm ${it.n}`;
+const maxPsalm=()=>Math.max(0,...items.filter(x=>x.kind==='psalm').map(x=>Number(x.n)));
+const getVer=()=>{try{return localStorage.getItem('psalms.version')||''}catch(e){return ''}};
+const post=m=>{try{view.contentWindow.postMessage(m,'*')}catch(e){}};
+const sendTheme=()=>post({psalmTheme:document.documentElement.dataset.theme||'',psalmVersion:getVer()});
+
+/* ---------- navigation ---------- */
+function show(i){
+  cur=i;const it=items[i];
+  if(view.getAttribute('src')!==it.file)view.setAttribute('src',it.file);
+  $('pt').textContent=label(it);
+  $('ps').textContent=it.title||'';
+  if(it.kind==='psalm'){esv.href='https://www.esv.org/Psalm+'+Number(it.n)+'/';esv.hidden=false}else esv.hidden=true;
+  prev.disabled=i<=0;next.disabled=i>=items.length-1;
+  next.title=next.disabled?`Psalm ${maxPsalm()+1} is up next.`:'';
+  try{localStorage.setItem('psalms.last',it.id)}catch(e){}
+  watch();
+}
+function route(){
+  if(!items.length)return;
+  let i=items.findIndex(x=>x.id===location.hash.slice(1));
+  if(i<0){let l=null;try{l=localStorage.getItem('psalms.last')}catch(e){}i=items.findIndex(x=>x.id===l);if(i<0)i=items.length-1}
+  show(i);
+}
+function go(i){
+  if(i<0||i>=items.length)return;
+  const id=items[i].id;
+  if(location.hash.slice(1)===id)show(i);else location.hash=id;
+}
+function render(){
+  const done=new Map(items.filter(x=>x.kind==='psalm').map(x=>[Number(x.n),x]));
+  const nx=maxPsalm()+1,curId=items[cur]?.id;
+  $('cnt').textContent=`${done.size} of 150 psalms studied`;
+  $('pgi').style.width=Math.max(done.size/150*100,1.2)+'%';
+  books.innerHTML=BOOKS.map(([name,a,b])=>{
+    let g='';
+    for(let n=a;n<=b;n++){
+      const it=done.get(n);
+      g+=it?`<button class="n done${it.id===curId?' cur':''}" type="button" data-id="${esc(it.id)}" aria-label="Psalm ${n}">${n}</button>`
+           :`<button class="n${n===nx?' nx':''}" type="button" disabled aria-label="Psalm ${n}, ${n===nx?'up next':'not yet studied'}">${n}</button>`;
+    }
+    const rc=items.filter(x=>x.kind==='recap'&&x.to>=a&&x.to<=b).map(x=>`<button type="button" class="${x.id===curId?'cur':''}" data-id="${esc(x.id)}">${esc(label(x))}</button>`).join('');
+    return `<section class="bk"><h3>${name}<small>Psalms ${a}–${b}</small></h3><div class="grid">${g}</div>${rc?`<div class="rc">${rc}</div>`:''}</section>`;
+  }).join('');
+}
+prev.addEventListener('click',()=>go(cur-1));
+next.addEventListener('click',()=>go(cur+1));
+pick.addEventListener('click',()=>{
+  if(!items.length)return;
+  render();sheet.showModal();
+  books.querySelector('.cur')?.scrollIntoView({block:'center'});
+});
+$('close').addEventListener('click',()=>sheet.close());
+sheet.addEventListener('click',e=>{
+  if(e.target===sheet){sheet.close();return}
+  const b=e.target.closest('button[data-id]');
+  if(b){sheet.close();go(items.findIndex(x=>x.id===b.dataset.id))}
+});
+document.addEventListener('keydown',e=>{
+  if(sheet.open||talk.open||join.open)return;
+  if(e.key==='ArrowLeft')go(cur-1);
+  if(e.key==='ArrowRight')go(cur+1);
+});
+window.addEventListener('hashchange',route);
+
+/* ---------- group posts (Supabase) ---------- */
+const talk=$('talk'),tlist=$('tlist'),tform=$('tform'),tin=$('tin'),tpost=$('tpost'),terr=$('terr'),tstate=$('tstate'),join=$('join');
+const CFG=window.PSALMS_CONFIG||{};
+const configured=typeof CFG.supabaseUrl==='string'&&/^https:\/\/\S+$/.test(CFG.supabaseUrl)&&!/YOUR-/.test(CFG.supabaseUrl)
+  &&typeof CFG.supabaseKey==='string'&&CFG.supabaseKey.length>20&&!/YOUR-/.test(CFG.supabaseKey);
+const ready=configured;
+const store={get:k=>{try{return localStorage.getItem('psalms.'+k)||''}catch(e){return ''}},set:(k,v)=>{try{v?localStorage.setItem('psalms.'+k,v):localStorage.removeItem('psalms.'+k)}catch(e){}}};
+const S={name:store.get('name'),code:store.get('code'),leader:store.get('leader'),token:store.get('token')};
+if(!S.token){const r=new Uint8Array(16);crypto.getRandomValues(r);S.token=[...r].map(x=>x.toString(16).padStart(2,'0')).join('');store.set('token',S.token)}
+const joined=()=>!!(S.code&&S.name);
+let posts=[],pid='',loaded=false,failed=false,fetching=false,again=false;
+let open=null,busy=false,replyTo=null,pending=null;
+const reveal=new Set(),qctx={};
+const refLabel=r=>r[0]==='v'?'v. '+r.slice(1):r[0]==='q'?'Reflection '+r.slice(1):'';
+const when=t=>{const d=Date.now()-t;if(d<6e4)return'just now';if(d<36e5)return Math.floor(d/6e4)+' min ago';if(d<864e5)return Math.floor(d/36e5)+' h ago';return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'})};
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const PASS_CHANGED='The group passcode has changed. Ask your group leader for the new one.';
+
+async function rpc(fn,args){
+  const h={'Content-Type':'application/json',apikey:CFG.supabaseKey};
+  if(CFG.supabaseKey.startsWith('eyJ'))h.Authorization='Bearer '+CFG.supabaseKey;
+  const r=await fetch(CFG.supabaseUrl.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(args)});
+  const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok)throw new Error((d&&d.message)||('http_'+r.status));
+  return d;
+}
+async function load(){
+  if(!configured||!joined()||!pid)return;
+  if(fetching){again=true;return}
+  fetching=true;const p=pid;
+  try{
+    const d=await rpc('get_posts',{p_code:S.code,p_psalm:p,p_token:S.token});
+    if(p===pid){
+      posts=(Array.isArray(d)?d:[]).map(x=>({id:String(x.id),ref:String(x.ref||'gen'),parent:x.parent?String(x.parent):'',name:String(x.name||'Someone'),text:String(x.body||''),at:Date.parse(x.created_at)||0,mine:x.mine===true}));
+      loaded=true;failed=false;
+    }
+  }catch(e){if(e.message==='bad_code')signOut(PASS_CHANGED);else failed=true}
+  fetching=false;refresh();
+  if(again){again=false;load()}
+}
+setInterval(()=>{if(document.visibilityState==='visible')load()},20000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
+
+/* A reflection's group answers stay hidden until you've shared your own answer. */
+function unlocked(ref){
+  if(ref[0]!=='q'||reveal.has(pid+'|'+ref))return true;
+  return posts.some(p=>p.mine&&p.ref===ref&&!p.parent);
+}
+function sendCounts(){
+  const c={v:{},q:{}};
+  for(const p of posts){if(p.parent)continue;const k=p.ref[0],n=p.ref.slice(1);if(k==='v'||k==='q')c[k][n]=(c[k][n]||0)+1}
+  post({psalmCommunity:{on:configured,counts:c}});
+  const tn=$('talkn');tn.hidden=!posts.length;tn.textContent=posts.length;
+}
+function watch(){
+  if(!configured||cur<0)return;
+  $('talkb').hidden=false;
+  const it=items[cur];
+  if(it.id!==pid){pid=it.id;posts=[];loaded=false;failed=false;if(talk.open)talk.close();load()}
+  refresh();
+}
+function refresh(){sendCounts();if(talk.open)paint()}
+
+function btn(text,cls,fn){const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=text;b.addEventListener('click',fn);return b}
+function postEl(p,top){
+  const a=document.createElement('article');a.className='pst';
+  const h=document.createElement('header');
+  const w=document.createElement('span');w.className='who';w.textContent=p.mine?'You':p.name;
+  const t=document.createElement('span');t.className='when';t.textContent=when(p.at);
+  h.append(w,t);
+  if(top&&open.ref==='all'&&p.ref!=='gen'){const g=document.createElement('span');g.className='tag';g.textContent=refLabel(p.ref);h.append(g)}
+  const x=document.createElement('p');x.textContent=p.text;
+  a.append(h,x);
+  const acts=document.createElement('div');acts.className='acts';
+  acts.append(btn('Reply','act rp',()=>startReply(p)));
+  if(p.mine||S.leader){
+    const d=btn('Delete','act del',()=>{if(!d.dataset.armed){d.dataset.armed='1';d.textContent='Tap again to delete';return}remove(p,d)});
+    acts.append(d);
+  }
+  a.append(acts);
+  return a;
+}
+function lockEl(ref,n,inAll){
+  const d=document.createElement('div');d.className='lock';
+  const p=document.createElement('p');
+  p.textContent=inAll?`${refLabel(ref)}: ${plural(n,'answer')} hidden until you answer it.`
+    :`Answer first. Once you’ve shared your own answer, you’ll see what the group wrote${n?` (${plural(n,'answer')} so far)`:''}.`;
+  d.append(p);
+  if(inAll)d.append(btn('Answer it','act rp',()=>openTalk({ref,title:'Reflection '+ref.slice(1),ctx:qctx[pid+'|'+ref]||''})));
+  else if(S.leader)d.append(btn('Show anyway (group leader)','act',()=>{reveal.add(pid+'|'+ref);paint()}));
+  return d;
+}
+function paint(){
+  const r=open.ref;
+  const tops=posts.filter(p=>!p.parent&&(r==='all'||p.ref===r));
+  const ids=new Set(tops.map(p=>p.id)),reps={};
+  for(const p of posts)if(p.parent&&ids.has(p.parent))(reps[p.parent]=reps[p.parent]||[]).push(p);
+  tstate.hidden=!(failed&&!loaded);tstate.textContent='The group’s posts can’t be reached right now. They’ll appear here when the connection comes back.';
+  tlist.replaceChildren();
+  const h=document.createElement('h3');h.className='sec';h.textContent=r==='all'?'Everything shared on this psalm':'From the group';tlist.append(h);
+  if(r!=='all'&&!unlocked(r)){tlist.append(lockEl(r,tops.length,false));return}
+  const shown=tops.filter(p=>unlocked(p.ref)),hidden={};
+  for(const p of tops)if(!unlocked(p.ref))hidden[p.ref]=(hidden[p.ref]||0)+1;
+  for(const p of shown){
+    const a=postEl(p,true),rs=reps[p.id];
+    if(rs){const w=document.createElement('div');w.className='reps';rs.forEach(x=>w.append(postEl(x,false)));a.append(w)}
+    tlist.append(a);
+  }
+  if(r==='all')Object.keys(hidden).sort().forEach(ref=>tlist.append(lockEl(ref,hidden[ref],true)));
+  if(!shown.length&&!Object.keys(hidden).length){const e=document.createElement('p');e.className='empty';e.textContent=loaded?'Nothing shared yet. Be the first.':'Loading…';tlist.append(e)}
+}
+function setLabels(){
+  if(!open||replyTo)return;
+  const k=open.ref[0];
+  $('tlab').textContent=k==='q'?'Your answer':k==='v'?'Your note on this verse':'Add to the discussion';
+  tin.placeholder=k==='q'?'Write your answer…':'Write what you noticed, a question, or how this lands for you…';
+  tpost.textContent='Post';
+}
+function startReply(p){
+  replyTo={id:p.parent||p.id,ref:p.ref};
+  const nm=p.mine?'yourself':p.name;
+  $('rsn').textContent=`Replying to ${nm}: “${p.text.length>70?p.text.slice(0,70)+'…':p.text}”`;
+  $('rbar').hidden=false;
+  $('tlab').textContent='Your reply';tin.placeholder='Add your thoughts on this…';tpost.textContent='Reply';
+  tform.scrollIntoView({block:'nearest'});tin.focus();
+}
+function endReply(){replyTo=null;$('rbar').hidden=true;setLabels()}
+$('rcancel').addEventListener('click',endReply);
+function openTalk(o){
+  if(!joined()){pending=o;openJoin();return}
+  open=o;if(o.ref[0]==='q'&&o.ctx)qctx[pid+'|'+o.ref]=o.ctx;
+  $('tt').textContent=o.title;
+  $('tx').hidden=!o.ctx;$('tx').textContent=o.ctx||'';
+  replyTo=null;$('rbar').hidden=true;setLabels();
+  $('tmen').textContent=S.name;$('tlead').hidden=!S.leader;
+  tform.hidden=false;terr.hidden=true;
+  paint();
+  if(!talk.open)talk.showModal();
+  load();
+}
+$('tclose').addEventListener('click',()=>talk.close());
+talk.addEventListener('click',e=>{if(e.target===talk)talk.close()});
+function fail(e){
+  const m=e&&e.message;
+  if(m==='bad_code'){signOut(PASS_CHANGED);return}
+  terr.hidden=false;
+  terr.textContent=m==='slow_down'?'You’re posting quickly. Wait a few minutes, then try again.'
+    :m==='bad_parent'?'That post was removed, so your reply couldn’t be added.'
+    :'That didn’t save. Check your connection and try again.';
+}
+tform.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const text=tin.value.trim();
+  if(!text||busy||!open||!joined())return;
+  busy=true;tpost.disabled=true;terr.hidden=true;
+  let ref=open.ref==='all'?'gen':open.ref,parent=null;
+  if(replyTo){ref=replyTo.ref;parent=replyTo.id}
+  try{
+    await rpc('add_post',{p_code:S.code,p_token:S.token,p_psalm:pid,p_ref:ref,p_parent:parent,p_name:S.name,p_body:text});
+    tin.value='';if(replyTo)endReply();
+    await load();
+  }catch(err){fail(err)}
+  busy=false;tpost.disabled=false;
+});
+async function remove(p,b){
+  if(busy)return;busy=true;b.disabled=true;
+  try{await rpc('delete_post',{p_code:S.code,p_token:S.token,p_id:p.id,p_leader:S.leader||null});await load()}
+  catch(err){b.disabled=false;b.textContent='Couldn’t delete. Try again';delete b.dataset.armed}
+  busy=false;
+}
+$('talkb').addEventListener('click',()=>{if(cur>=0)openTalk({ref:'all',title:'Discussion · '+label(items[cur])})});
+
+/* ---------- joining ---------- */
+function openJoin(msg){
+  $('jname').value=S.name;$('jcode').value=S.code;$('jleader').value=S.leader;$('jlead').open=!!S.leader;
+  $('jerr').hidden=!msg;$('jerr').textContent=msg||'';
+  if(talk.open)talk.close();
+  if(!join.open)join.showModal();
+}
+function signOut(msg){
+  S.code='';S.leader='';store.set('code','');store.set('leader','');
+  posts=[];loaded=false;refresh();
+  if(msg)openJoin(msg);
+}
+$('jclose').addEventListener('click',()=>{pending=null;join.close()});
+$('tchg').addEventListener('click',()=>{pending=open;openJoin()});
+$('jform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('jname').value.trim(),code=$('jcode').value.trim(),lead=$('jleader').value.trim();
+  if(!name||!code)return;
+  $('jgo').disabled=true;$('jerr').hidden=true;
+  try{
+    const r=await rpc('check_code',{p_code:code,p_leader:lead||null});
+    if(lead&&!(r&&r.leader))throw new Error('bad_leader');
+    S.name=name;S.code=code;S.leader=lead?lead:'';
+    store.set('name',name);store.set('code',code);store.set('leader',S.leader);
+    join.close();posts=[];loaded=false;
+    await load();
+    if(pending){const o=pending;pending=null;openTalk(o)}
+  }catch(err){
+    $('jerr').hidden=false;
+    $('jerr').textContent=err.message==='bad_code'?'That passcode didn’t work. Check with your group leader.'
+      :err.message==='bad_leader'?'That leader passcode didn’t work.'
+      :'Couldn’t reach the group. Check your connection and try again.';
+  }
+  $('jgo').disabled=false;
+});
+
+window.addEventListener('message',e=>{
+  if(e.source!==view.contentWindow||!e.data)return;
+  const v=e.data.psalmVersionSet;
+  if(v==='kjv'||v==='bsb'){try{localStorage.setItem('psalms.version',v)}catch(err){}}
+  const a=e.data.psalmAction;
+  if(a&&configured&&cur>=0){
+    const n=Math.max(1,Math.min(200,parseInt(a.n,10)||1)),ctx=String(a.label||'').slice(0,240);
+    if(a.type==='verse')openTalk({ref:'v'+n,title:`${label(items[cur])}:${n}`,ctx});
+    if(a.type==='question')openTalk({ref:'q'+n,title:`Reflection ${n}`,ctx});
+  }
+});
+view.addEventListener('load',()=>{sendTheme();sendCounts()});
+const themeWatch=new MutationObserver(sendTheme);
+themeWatch.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+fetch('studies.json',{cache:'no-cache'})
+  .then(r=>{if(!r.ok)throw new Error('status');return r.json()})
+  .then(d=>{items=Array.isArray(d.items)?d.items:[];if(!items.length)throw new Error('empty');route()})
+  .catch(()=>{view.hidden=true;$('msg').style.display='grid';$('ps').textContent='Couldn’t load'});
+}
+</script>
+</body>
+</html>

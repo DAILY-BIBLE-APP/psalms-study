@@ -1,2 +1,70 @@
-# psalms-study
-Daily Psalms Bible Study
+# Psalms daily study: self-hosted group version
+
+This folder is the whole app: the daily studies plus group notes, reflection answers and replies.
+Group members need **no account**. They join with their first name and a **group passcode** you choose.
+Setup takes about 20 minutes, once.
+
+## What's in this folder
+
+| File | What it is |
+|---|---|
+| `index.html` | The app: navigation, chapter picker and group posts |
+| `studies/` | One page per daily study |
+| `studies.json` | The list of studies the app shows |
+| `config.js` | Your database address and key (you fill this in once) |
+| `supabase-setup.sql` | Creates the group database (you run this once) |
+
+## Step 1: Create the database (Supabase, free)
+
+1. Go to **supabase.com**, sign up, and click **New project**. Any name works (for example "psalms-group"); pick the region closest to you and save the database password somewhere safe.
+2. When the project is ready, open **SQL Editor** in the left sidebar and click **New query**.
+3. Open `supabase-setup.sql` from this folder, copy all of it, and paste it in.
+4. At the top of the script (step 1), replace the two `CHANGE-ME` values:
+   - **Group passcode**: what members type to join. Share it only with the group.
+   - **Leader passcode**: yours alone. It lets you remove any post and peek at answers.
+5. Click **Run**. You should see "Setup complete." If it says to edit the passcodes, do step 4 and run it again.
+
+## Step 2: Connect the app to the database
+
+1. In Supabase, open **Project Settings → API Keys** (or the **Connect** button at the top).
+2. Copy the **Project URL** (looks like `https://abcd1234.supabase.co`) and the **publishable key** (starts with `sb_publishable_`).
+3. Open `config.js` in any text editor and paste them in place of the `YOUR-…` values. Save.
+
+The publishable key is designed to be public, so it's fine on a website. Never paste the **secret** key anywhere.
+If you'd rather not edit the file, send both values to Claude in your chat and it will fill them in for you.
+
+## Step 3: Put the app online (pick one)
+
+**Option A: Netlify (drag and drop, needs a computer)**
+1. Sign up free at **netlify.com**.
+2. Choose **Add new site → Deploy manually** and drag this whole folder onto the page.
+3. You'll get a link like `https://something.netlify.app`. You can rename it under **Site configuration**.
+4. Each day: download the updated folder from Claude, open your site's **Deploys** tab, and drag the folder in again.
+
+**Option B: GitHub Pages (Claude can publish each new study for you)**
+1. Sign up free at **github.com** and create a new **public** repository (for example `psalms-study`).
+2. Upload everything in this folder to it (**Add file → Upload files**).
+3. In the repository, open **Settings → Pages**, set **Source** to "Deploy from a branch", branch `main`, folder `/ (root)`, and save.
+4. Your link appears there after a minute or two: `https://YOUR-NAME.github.io/psalms-study/`.
+5. If you connect this repository to Claude, saying "Next" can publish each new study straight to the site.
+
+## Step 4: Invite the group
+
+Send everyone the link and the group passcode. The first time someone taps a verse bubble, a reflection button
+or the discussion button, the app asks for their name and the passcode, and remembers both on that device.
+
+**You, as leader:** when you join, tap **I'm the group leader** and enter your leader passcode. You'll see **Delete**
+on every post, and **Show anyway** on reflections you haven't answered yet.
+
+## Good to know
+
+- **Each post is tied to the device it was written on.** People can delete only posts they wrote on the same phone or computer, and a reflection unlocks for the device you answered on.
+- **Only people with the passcode can read posts.** The studies themselves are public pages; the group's posts are not.
+- **Free Supabase projects pause after a week with little activity.** Daily use keeps it awake. If it ever pauses (say, over a long break), sign in to Supabase, open the project and click **Resume project**. Your posts are kept.
+- **Changing a passcode:** in the SQL Editor, run one of these (with your new passcode):
+  ```sql
+  update public.settings set group_code_hash  = extensions.crypt('NEW-GROUP-PASSCODE',  extensions.gen_salt('bf')) where id = 1;
+  update public.settings set leader_code_hash = extensions.crypt('NEW-LEADER-PASSCODE', extensions.gen_salt('bf')) where id = 1;
+  ```
+  Everyone gets asked for the new group passcode the next time they open the app.
+- **Reading a study's full psalm:** each study opens in the King James Version with a switch to the Berean Standard Bible; the top bar links to the ESV.
