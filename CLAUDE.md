@@ -30,9 +30,9 @@ this repository, and keep the app working for everyone already using it.
 
 The leader's own words:
 
-> "I want it to be firmly rooted in scripture and also firmly rooted in the fact that salvation comes through
-> faith in Jesus alone, not by any works of man. Salvation is a free gift offered by faith alone through grace
-> alone and the sacrifice of Jesus Christ."
+> "A scriptural study firmly rooted in scripture and firmly rooted in the fact that salvation comes through
+> faith in Jesus alone, not by any works of man. Salvation is a guaranteed free gift offered by grace alone
+> through faith alone in Christ alone."
 
 How this shapes every study:
 
