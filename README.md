@@ -70,4 +70,6 @@ on every post, and **Show anyway** on reflections you haven't answered yet.
   ```
   Everyone gets asked for the new group passcode the next time they open the app.
 - **Reading the passage:** each session shows the full passage in the King James Version with a switch to the Berean Standard Bible; the top bar links to the ESV.
+- **Group members:** the ≡ menu has a **Group members** list showing who has joined. As leader you also see each person's devices and last activity, and can **Remove** someone (or **Restore** them). Removal blocks the devices they've used under that name; to lock someone out completely, also change the group passcode.
+- **Database updates:** when a new feature needs the database changed, there's a script to run once in Supabase's SQL Editor (like the first setup). Update 1 is `supabase-update-members.sql` (group members). `supabase-setup.sql` already includes every update, for brand-new installs.
 - **Adding a new study series:** ask Claude to "start a new study on …". It adds the series to `library.json`, and it appears in the ≡ menu for everyone.

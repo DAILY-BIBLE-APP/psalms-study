@@ -99,7 +99,27 @@ dialog::backdrop{background:rgb(24 34 28/.42)}
 <dialog id="lib" aria-labelledby="lt"><div class="in">
 <div class="sh"><h2 id="lt">Bible studies</h2><button class="nb" id="lclose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <p class="count">Choose a study. Each one keeps its own place and its own group discussion.</p>
+<button class="sr" id="pplb" type="button" hidden><span class="sw" style="background:#cfdcc4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 13.7c3 .2 5.5 2.2 5.5 5.3"/></svg></span><span><b>Group members</b><small>See who’s in the study</small></span></button>
+<h3 class="sec">Studies</h3>
 <div id="series"></div>
+</div></dialog>
+
+<style>
+.pl{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.pl li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px 10px 16px 9px;background:var(--bg)}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 19px/1 "Cormorant Garamond",Georgia,serif;color:#2b2f2a}
+.pl b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl small{display:block;font-size:13px;color:var(--soft)}
+#prem li{opacity:.75}
+.sw svg{width:26px;height:26px}
+</style>
+<dialog id="people" aria-labelledby="pt2"><div class="in">
+<div class="sh"><h2 id="pt2">Group members</h2><button class="nb" id="pclose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<p class="count" id="pcount"></p>
+<ul class="pl" id="plist"></ul>
+<h3 class="sec" id="premh" hidden>Removed</h3>
+<ul class="pl" id="prem"></ul>
+<p class="fine" id="pnote" hidden>Removing someone blocks every device they’ve used under that name. Their past posts stay unless you delete them. If they still know the group passcode, they could rejoin under a different name, so to lock someone out for good, change the group passcode too.</p>
 </div></dialog>
 
 <style>
@@ -299,7 +319,7 @@ $('menu').addEventListener('click',()=>{if(!LIB.series.length)return;renderLib()
 $('lclose').addEventListener('click',()=>lib.close());
 lib.addEventListener('click',e=>{if(e.target===lib)lib.close()});
 document.addEventListener('keydown',e=>{
-  if(sheet.open||lib.open||talk.open||join.open)return;
+  if(sheet.open||lib.open||talk.open||join.open||people.open)return;
   if(e.key==='ArrowLeft')step(-1);
   if(e.key==='ArrowRight')step(1);
 });
@@ -341,7 +361,7 @@ async function load(){
       posts=(Array.isArray(d)?d:[]).map(x=>({id:String(x.id),ref:String(x.ref||'gen'),parent:x.parent?String(x.parent):'',name:String(x.name||'Someone'),text:String(x.body||''),at:Date.parse(x.created_at)||0,mine:x.mine===true}));
       loaded=true;failed=false;
     }
-  }catch(e){if(e.message==='bad_code')signOut(PASS_CHANGED);else failed=true}
+  }catch(e){if(e.message==='bad_code')signOut(PASS_CHANGED);else if(e.message==='removed')removedOut();else failed=true}
   fetching=false;refresh();
   if(again){again=false;load()}
 }
@@ -450,6 +470,7 @@ talk.addEventListener('click',e=>{if(e.target===talk)talk.close()});
 function fail(e){
   const m=e&&e.message;
   if(m==='bad_code'){signOut(PASS_CHANGED);return}
+  if(m==='removed'){removedOut();return}
   terr.hidden=false;
   terr.textContent=m==='slow_down'?'You’re posting quickly. Wait a few minutes, then try again.'
     :m==='bad_parent'?'That post was removed, so your reply couldn’t be added.'
@@ -499,19 +520,100 @@ $('jform').addEventListener('submit',async e=>{
   try{
     const r=await rpc('check_code',{p_code:code,p_leader:lead||null});
     if(lead&&!(r&&r.leader))throw new Error('bad_leader');
+    let h=null;
+    try{h=await rpc('hello',{p_code:code,p_token:S.token,p_name:name,p_leader:lead||null})}
+    catch(e2){if(!isMissingFn(e2.message))throw e2}
+    if(h&&h.removed)throw new Error('removed');
+    membersOn=!!h;
     S.name=name;S.code=code;S.leader=lead?lead:'';
     store.set('name',name);store.set('code',code);store.set('leader',S.leader);
     join.close();posts=[];loaded=false;
     await load();
-    if(pending){const o=pending;pending=null;openTalk(o)}
+    setMembersUi();
+    if(pending){const o=pending;pending=null;if(o.people){if(membersOn)openPeople()}else openTalk(o)}
   }catch(err){
     $('jerr').hidden=false;
     $('jerr').textContent=err.message==='bad_code'?'That passcode didn’t work. Check with your group leader.'
       :err.message==='bad_leader'?'That leader passcode didn’t work.'
+      :err.message==='removed'?REMOVED
       :'Couldn’t reach the group. Check your connection and try again.';
   }
   $('jgo').disabled=false;
 });
+
+/* ---------- group members ---------- */
+const people=$('people');
+let membersOn=false,plist=[],pbusy=false;
+const REMOVED='The group leader has removed you from this group. If you think that’s a mistake, talk to them.';
+const isMissingFn=m=>/could not find the function|schema cache|http_404/i.test(String(m||''));
+const AV=['#b8cdaa','#e6cf98','#b3c3d6','#dcb7b1','#c3d0b4','#d8c3e0','#a8ccd0','#efd2b0'];
+const avColor=n=>{let h=0;for(const c of String(n).toLowerCase())h=(h*31+c.charCodeAt(0))>>>0;return AV[h%AV.length]};
+function setMembersUi(){$('pplb').hidden=!(configured&&(membersOn||!joined()))}
+/* Check in on load: records this device under its name; a removed device is signed out. Before the leader runs
+   the members database update, the function doesn't exist yet and the members list simply stays hidden. */
+async function hello(){
+  if(!configured||!joined())return null;
+  try{
+    const r=await rpc('hello',{p_code:S.code,p_token:S.token,p_name:S.name,p_leader:S.leader||null});
+    membersOn=true;setMembersUi();
+    if(r&&r.removed)removedOut();
+    return r;
+  }catch(e){
+    if(e.message==='bad_code')signOut(PASS_CHANGED);
+    else if(isMissingFn(e.message)){membersOn=false;setMembersUi()}
+    return null;
+  }
+}
+function removedOut(){if(people.open)people.close();signOut(REMOVED)}
+async function openPeople(){
+  if(!joined()){pending={people:true};if(lib.open)lib.close();openJoin();return}
+  if(lib.open)lib.close();
+  $('pcount').textContent='Loading…';$('plist').replaceChildren();$('prem').replaceChildren();$('premh').hidden=true;$('pnote').hidden=!S.leader;
+  if(!people.open)people.showModal();
+  await loadPeople();
+}
+async function loadPeople(){
+  try{
+    const d=await rpc('list_members',{p_code:S.code,p_token:S.token,p_leader:S.leader||null});
+    plist=Array.isArray(d)?d:[];paintPeople();
+  }catch(e){
+    if(e.message==='removed'){removedOut();return}
+    if(e.message==='bad_code'){people.close();signOut(PASS_CHANGED);return}
+    if(isMissingFn(e.message)){membersOn=false;setMembersUi();people.close();return}
+    $('pcount').textContent='The member list can’t be reached right now. Try again in a moment.';
+  }
+}
+function personEl(p){
+  const li=document.createElement('li');
+  const nm=String(p.name||'Someone');
+  const av=document.createElement('span');av.className='av';av.style.background=avColor(nm);av.textContent=nm.trim().charAt(0).toUpperCase();
+  const t=document.createElement('span');
+  const b=document.createElement('b');b.textContent=nm;t.append(b);
+  const tags=[];if(p.me)tags.push('You');if(p.is_leader)tags.push('Group leader');
+  if(S.leader&&!p.is_leader&&p.devices){tags.push(plural(Number(p.devices),'device'));if(p.last_seen)tags.push('active '+when(Date.parse(p.last_seen)||0))}
+  if(tags.length){const s=document.createElement('small');s.textContent=tags.join(' · ');t.append(s)}
+  li.append(av,t);
+  if(S.leader&&!p.is_leader){
+    const x=btn(p.removed?'Restore':'Remove','act'+(p.removed?' rp':' del'),async()=>{
+      if(!p.removed&&!x.dataset.armed){x.dataset.armed='1';x.textContent='Tap again to remove';return}
+      if(pbusy)return;pbusy=true;x.disabled=true;
+      try{await rpc('set_removed',{p_code:S.code,p_leader:S.leader,p_name:nm,p_removed:!p.removed});await loadPeople()}
+      catch(e){x.disabled=false;x.textContent='Couldn’t update. Try again';delete x.dataset.armed}
+      pbusy=false;
+    });
+    li.append(x);
+  }
+  return li;
+}
+function paintPeople(){
+  const on=plist.filter(p=>!p.removed),off=plist.filter(p=>p.removed);
+  $('pcount').textContent=plural(on.length,'member')+' in the study';
+  $('plist').replaceChildren(...on.map(personEl));
+  $('premh').hidden=!off.length;$('prem').replaceChildren(...off.map(personEl));
+}
+$('pplb').addEventListener('click',openPeople);
+$('pclose').addEventListener('click',()=>people.close());
+people.addEventListener('click',e=>{if(e.target===people)people.close()});
 
 window.addEventListener('message',e=>{
   if(e.source!==view.contentWindow||!e.data)return;
@@ -532,6 +634,8 @@ fetch('library.json',{cache:'no-cache'})
   .then(r=>{if(!r.ok)throw new Error('status');return r.json()})
   .then(d=>{setLibrary(d);if(!all.length)throw new Error('empty');route(true)})
   .catch(()=>{view.hidden=true;$('msg').style.display='grid';$('ps').textContent='Couldn’t load'});
+setMembersUi();
+hello();
 }
 </script>
 </body>

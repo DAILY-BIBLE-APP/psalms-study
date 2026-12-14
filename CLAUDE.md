@@ -250,11 +250,25 @@ session's text**, using **simple drawn/painted-style images and textures in neut
 - Group rules the leader chose: **everything posted is shared with the group** (there is no private option; don't add
   one), a reflection's answers stay hidden until you post your own, replies on any post, the leader can delete any post
   and reveal answers. Keep the app simple; ask before adding features.
+- **Group members** (≡ menu → Group members): everyone sees the names of people who have joined, one entry per name,
+  with "You" and "Group leader" tags. Only the leader also sees each name's device count and last activity, and gets
+  **Remove** / **Restore**. Removing blocks every device that has used that name (and any new device that joins with
+  it) from reading and posting; past posts stay. It is not airtight: someone who knows the group passcode can rejoin
+  under a new name, so the airtight step is changing the group passcode. The list stays hidden until the database has
+  the members update (the app checks whether `hello` exists).
 
 **Database (Supabase)**
-- Schema and functions live in `supabase-setup.sql`. Tables are locked; the app only calls `check_code`,
-  `get_posts`, `add_post` and `delete_post`, each of which checks the group passcode. The column `psalm` holds the
-  **session id** for every series (the name is historical).
+- Schema and functions live in `supabase-setup.sql` (the full, current setup for a new database). Tables
+  (`posts`, `members`, `settings`) are locked; the app only calls `check_code`, `hello`, `get_posts`, `add_post`,
+  `delete_post`, `list_members` and `set_removed`, each of which checks the group passcode (and `set_removed` the
+  leader passcode). Devices marked removed in `members` are refused with `removed`. The column `posts.psalm` holds
+  the **session id** for every series (the name is historical).
+- **Database updates** for the live database are separate scripts the leader runs once, in order. Keep
+  `supabase-setup.sql` equal to "original setup + every update" so new installs need only that file.
+
+  | Update | Script | Run on the live database? |
+  |---|---|---|
+  | 1. Group members list and removal | `supabase-update-members.sql` | Sent to the leader 2026-12-14; not yet confirmed. Ask, and update this cell. |
 - `config.js` holds the project URL and the **publishable** key (safe to be public). Never ask for, store or commit
   the secret key, the database password or either passcode.
 - You can't run SQL on the live database. If a change needs one, write a small idempotent script, test it on a local
