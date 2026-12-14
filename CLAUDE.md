@@ -272,8 +272,13 @@ session's text**, using **simple drawn/painted-style images and textures in neut
 - **Prayer requests** (`#prayer`, ≡ menu, and a preview on the home page): pastel paper notes taped to a board.
   Members post requests and reply to them (one level, in a small reply dialog). The poster can delete their own
   request or reply (same device); the leader can delete any. Requests and their replies expire **7 days** after the
-  request was posted (hidden by `list_prayers`, purged by `add_prayer`); each note shows "Expires in N days". The
-  board refreshes every 30 seconds while open. Hidden until the database has update 3.
+  request was posted (hidden by `list_prayers`, purged by `add_prayer`); each note's date line shows "expires in N
+  days". The board refreshes every 30 seconds while open. Hidden until the database has update 3.
+  **"I'm praying"**: a heart button with a count on each request (`set_praying` turns it on or off, `list_praying`
+  returns each request's count, names and whether you're praying). People count once per name across their devices,
+  and removed people aren't counted. The poster sees "N people praying for you" instead of a button (nothing while
+  it's 0); the home page preview adds "· N praying". Counts only for now: `list_praying` also returns the names, if
+  the leader ever wants to show who is praying. Hidden until the database has update 4.
 - Post references: `gen` (general), `v<number>` (verse), `q<number>` (reflection question). Replies are one level deep.
 - Group rules the leader chose: **everything posted is shared with the group** (there is no private option; don't add
   one), a reflection's answers stay hidden until you post your own, replies on any post, the leader can delete any post
@@ -287,9 +292,9 @@ session's text**, using **simple drawn/painted-style images and textures in neut
 
 **Database (Supabase)**
 - Schema and functions live in `supabase-setup.sql` (the full, current setup for a new database). Tables
-  (`posts`, `members`, `visits`, `prayers`, `settings`) are locked; the app only calls `check_code`, `hello`,
+  (`posts`, `members`, `visits`, `prayers`, `praying`, `settings`) are locked; the app only calls `check_code`, `hello`,
   `get_posts`, `add_post`, `delete_post`, `list_members`, `set_removed`, `mark_visit`, `get_visitors`,
-  `list_prayers`, `add_prayer` and `delete_prayer`, each of which checks the group passcode (and `set_removed` the
+  `list_prayers`, `add_prayer`, `delete_prayer`, `list_praying` and `set_praying`, each of which checks the group passcode (and `set_removed` the
   leader passcode). Devices marked removed in `members` are refused with `removed`. The column `posts.psalm` holds
   the **session id** for every series (the name is historical).
 - **Database updates** for the live database are separate scripts the leader runs once, in order. Keep
@@ -298,8 +303,9 @@ session's text**, using **simple drawn/painted-style images and textures in neut
   | Update | Script | Run on the live database? |
   |---|---|---|
   | 1. Group members list and removal | `supabase-update-members.sql` | Yes, run by the leader on 2026-12-14. |
-  | 2. Who joined each study (home page) | `supabase-update-visits.sql` | Sent to the leader 2026-12-14; not yet confirmed. Ask, and update this cell. |
-  | 3. Prayer request board | `supabase-update-prayer.sql` | Sent to the leader 2026-12-14; not yet confirmed. Ask, and update this cell. |
+  | 2. Who joined each study (home page) | `supabase-update-visits.sql` | Yes, run by the leader on 2026-12-14. |
+  | 3. Prayer request board | `supabase-update-prayer.sql` | Yes, run by the leader on 2026-12-14. |
+  | 4. "I'm praying" button on prayer requests | `supabase-update-praying.sql` | Sent to the leader 2026-12-14; not yet confirmed. Ask, and update this cell. |
 - `config.js` holds the project URL and the **publishable** key (safe to be public). Never ask for, store or commit
   the secret key, the database password or either passcode.
 - You can't run SQL on the live database. If a change needs one, write a small idempotent script, test it on a local

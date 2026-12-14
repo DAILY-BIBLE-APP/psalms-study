@@ -179,8 +179,15 @@ button,textarea{font:inherit;color:inherit}
 .slip .pm{font-size:13px;color:var(--soft);margin:2px 0 8px}
 .slip .pb{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.55}
 .slip .pf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;margin-top:10px}
-.slip .exp{font-size:13px;color:var(--soft)}
-.slip .acts{margin:0}
+.slip .acts{margin:0 0 0 auto}
+.pray{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 10px;border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pray svg,.prayn svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.pray .pc{min-width:22px;padding:0 6px;border-radius:999px;background:color-mix(in srgb,var(--ink) 9%,transparent);font-size:13px;line-height:21px;text-align:center}
+.pray[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc);font-weight:600}
+.pray[aria-pressed=true] svg{fill:currentColor;animation:ppop .35s ease-out}
+.pray[aria-pressed=true] .pc{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+@keyframes ppop{0%{transform:scale(.6)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.prayn{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--soft)}
 .preps{margin:12px 0 0;padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--ink) 25%,transparent);display:grid;gap:8px}
 .prep{font-size:15px}.prep b{font-weight:600}.prep .pm{display:inline;margin-left:6px}.prep p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .prep .acts{justify-content:flex-start;margin-top:0}
@@ -702,7 +709,7 @@ function openJoin(msg){
 function signOut(msg){
   S.code='';S.leader='';store.set('code','');store.set('leader','');
   posts=[];loaded=false;refresh();
-  prayers=[];pLoaded=false;if(!prayer.hidden)paintPrayer();if(!home.hidden)renderHome();
+  prayers=[];praying={};pLoaded=false;if(!prayer.hidden)paintPrayer();if(!home.hidden)renderHome();
   if(msg)openJoin(msg);
 }
 $('jclose').addEventListener('click',()=>{pending=null;join.close()});
@@ -933,6 +940,9 @@ $('brand').addEventListener('click',goHome);
 /* ---------- prayer board ---------- */
 const prayer=$('prayer'),prd=$('prd');
 let prayerOn,prayers=[],pLoaded=false,pFailed=false,pBusy=false,pReply=null;
+/* "I'm praying": per request {n: people praying, me: whether you are}. Hidden until database update 4. */
+let prayingOn,praying={},prayEpoch=0;
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 5.9 14.4a3.9 3.9 0 0 1 5.5-5.5l.6.6.6-.6a3.9 3.9 0 0 1 5.5 5.5Z"/></svg>';
 const PCOL=[['#dfe9d3','#3a4635'],['#f4e6bf','#4a4230'],['#d8e5ee','#32404b'],['#f1dbd6','#4a3634'],['#e5ddee','#3e3747'],['#f3e1cc','#4a3a2c']];
 const hashOf=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
 const expText=t=>{const ms=t-Date.now();if(ms<=0)return 'Expiring now';const h=Math.ceil(ms/36e5);if(h<24)return `Expires in ${plural(h,'hour')}`;return `Expires in ${plural(Math.ceil(ms/864e5),'day')}`};
@@ -952,7 +962,7 @@ async function probePrayer(){
   if(!configured){prayerOn=false;setPrayerUi();return}
   try{
     const d=await rpc('list_prayers',{p_code:S.code||'',p_token:S.token});
-    prayerOn=true;if(joined()){prayers=normPrayers(d);pLoaded=true}
+    prayerOn=true;if(joined()){prayers=normPrayers(d);pLoaded=true;await loadPraying()}
   }catch(e){
     if(isMissingFn(e.message))prayerOn=false;
     else if(e.message==='bad_code'||e.message==='removed')prayerOn=true;
@@ -963,7 +973,7 @@ function normPrayers(d){return (Array.isArray(d)?d:[]).map(x=>({id:String(x.id),
 async function loadPrayers(){
   if(!configured||!joined()||prayerOn===false)return;
   try{
-    const d=await rpc('list_prayers',{p_code:S.code,p_token:S.token});
+    const [d]=await Promise.all([rpc('list_prayers',{p_code:S.code,p_token:S.token}),loadPraying()]);
     prayerOn=true;prayers=normPrayers(d);pLoaded=true;pFailed=false;
   }catch(e){
     if(e.message==='removed'){removedOut();return}
@@ -975,12 +985,61 @@ async function loadPrayers(){
   if(!home.hidden)renderHomePrayer();
 }
 setInterval(()=>{if(document.visibilityState==='visible'&&!prayer.hidden)loadPrayers()},30000);
+/* Errors other than a missing function are left to list_prayers, which runs alongside. A result that started
+   before a tap is dropped, so it can't undo the tap. */
+async function loadPraying(){
+  if(!configured||!joined()||prayingOn===false)return;
+  const ep=prayEpoch;
+  try{
+    const d=await rpc('list_praying',{p_code:S.code,p_token:S.token});
+    prayingOn=true;if(ep!==prayEpoch)return;
+    const m={};for(const x of (Array.isArray(d)?d:[]))m[String(x.prayer_id)]={n:Number(x.n)||0,me:x.me===true};
+    praying=m;
+  }catch(e){if(isMissingFn(e.message))prayingOn=false}
+}
+function prayState(p){return praying[p.id]||{n:0,me:false}}
+function setPrayBtn(b,st){
+  b.setAttribute('aria-pressed',st.me?'true':'false');
+  b.setAttribute('aria-label','I’m praying'+(st.n?` (${st.n} praying)`:''));
+  const c=b.querySelector('.pc');if(st.n){c.textContent=st.n;c.hidden=false}else c.hidden=true;
+}
+function prayEl(p){
+  if(prayingOn!==true)return null;
+  const st=prayState(p);
+  if(p.mine){
+    if(!st.n)return null;
+    const s=el('span','prayn');s.innerHTML=HEART;s.append(st.n===1?'1 person praying for you':`${st.n} people praying for you`);return s;
+  }
+  const b=document.createElement('button');b.type='button';b.className='pray';b.innerHTML=HEART;
+  b.append(el('span','','I’m praying'));const c=el('span','pc');b.append(c);
+  setPrayBtn(b,st);b.addEventListener('click',()=>togglePray(p,b));
+  return b;
+}
+async function togglePray(p,b){
+  if(b.dataset.busy)return;
+  const was=prayState(p),on=!was.me;
+  praying[p.id]={n:Math.max(0,was.n+(on?1:-1)),me:on};prayEpoch++;setPrayBtn(b,praying[p.id]);
+  b.dataset.busy='1';
+  try{
+    const n=await rpc('set_praying',{p_code:S.code,p_token:S.token,p_prayer:p.id,p_on:on});
+    praying[p.id]={n:Math.max(0,Number(n)||0),me:on};
+  }catch(e){
+    const m=e.message;
+    if(m==='removed'){removedOut();return}
+    if(m==='bad_code'){signOut(PASS_CHANGED);return}
+    praying[p.id]=was;
+    if(isMissingFn(m)){prayingOn=false;paintPrayer();return}
+    if(m==='bad_parent'){delete b.dataset.busy;loadPrayers();return}
+  }
+  prayEpoch++;delete b.dataset.busy;setPrayBtn(b,praying[p.id]);
+}
 function slipEl(p,reps,full){
   const c=PCOL[hashOf(p.id)%PCOL.length],r=((hashOf(p.id+'r')%5)-2)*0.6;
   const a=el('article','slip');a.style.setProperty('--pc',`light-dark(${c[0]},${c[1]})`);a.style.setProperty('--r',r+'deg');
-  a.append(el('h3','',p.mine?'You':p.name),el('p','pm',when(p.at)),el('p','pb',p.text));
+  const st=prayState(p),cnt=prayingOn===true&&st.n?` · ${st.n} praying`:'';
+  a.append(el('h3','',p.mine?'You':p.name),el('p','pm',full?when(p.at)+' · '+expText(p.exp).replace(/^E/,'e'):when(p.at)+cnt),el('p','pb',p.text));
   if(!full)return a;
-  const f=el('div','pf');f.append(el('span','exp',expText(p.exp)));
+  const f=el('div','pf'),pe=prayEl(p);if(pe)f.append(pe);
   const acts=el('div','acts');
   acts.append(btn('Reply','act rp',()=>openPReply(p)));
   if(p.mine||S.leader){const d=btn('Delete','act del',()=>{if(!d.dataset.armed){d.dataset.armed='1';d.textContent='Tap again to delete';return}delPrayer(p,d)});acts.append(d)}
