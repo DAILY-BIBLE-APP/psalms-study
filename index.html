@@ -102,6 +102,16 @@ button,textarea{font:inherit;color:inherit}
 .hb{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .sb{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-size:15px}
 .sb.pri{background:var(--acc);color:var(--card);border-color:var(--acc);font-weight:600}
+.hi{background:var(--card);border:1px solid var(--rim);border-radius:22px 16px 24px 14px;padding:18px 20px 20px}
+.hit{display:flex;align-items:center;gap:14px}.hit p{margin:0}
+.hit img{width:56px;height:56px;flex:none;border-radius:13px;box-shadow:0 1px 4px rgb(0 0 0/.22)}
+.his{display:grid;gap:18px 28px;margin-top:18px}
+@media(min-width:600px){.his{grid-template-columns:1fr 1fr}}
+.his h3{font:600 22px/1.15 "Cormorant Garamond",Georgia,serif;margin:0 0 8px}
+.his ol{margin:0;padding-left:22px}.his li{margin:0 0 8px;padding-left:2px}
+.k{display:inline-block;padding:0 7px;border:1px solid var(--line);border-radius:7px;background:var(--bg);font-size:14px;line-height:1.55;white-space:nowrap}
+.ksh{width:15px;height:18px;vertical-align:-3px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hin{margin:10px 0 0;font-size:15px;color:var(--soft)}
 .htitle{flex:1;text-align:center;font:600 22px/1.1 "Cormorant Garamond",Georgia,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:opacity .2s}
 .htitle.fade{opacity:0}
 @media(min-width:680px){.htitle{display:none!important}}
@@ -167,6 +177,14 @@ button,textarea{font:inherit;color:inherit}
 <section id="hrbox" hidden><h2 class="hs" id="hrh">Recent studies</h2><ul class="rl" id="hrecent"></ul><div class="hb"><button class="sb" type="button" id="hall">All studies</button></div></section>
 <section id="hpbox" hidden><h2 class="hs">Prayer requests</h2><p id="hptext"></p><div class="hpp" id="hplist"></div><div class="hb"><button class="sb pri" type="button" id="hpgo">Open the prayer board</button></div></section>
 <section id="hgbox" hidden><h2 class="hs">Our group</h2><p id="hgtext"></p><div class="hb" id="hgbtn"></div></section>
+<section id="hibox" hidden><h2 class="hs">Add Daily Bible to your Home Screen</h2>
+<div class="hi">
+<div class="hit"><img src="icons/icon-192.png" alt="" width="56" height="56"><p>Keep Daily Bible one tap away. It gets its own icon and opens full screen, like an app.</p></div>
+<div class="his" id="histeps">
+<div id="hios"><h3>iPhone (Safari)</h3><ol><li>Open this page in Safari.</li><li>Tap <span class="k" aria-label="the three-dot button">•••</span> beside the address bar, then <b>Share</b>. On older iPhones, tap the Share button <svg class="ksh" viewBox="0 0 20 24" aria-label="Share button" role="img"><path d="M10 2v13M5.5 6.5 10 2l4.5 4.5M6.5 10H4v12h12V10h-2.5"/></svg> at the bottom of the screen.</li><li>Scroll down, tap <b>Add to Home Screen</b>, then tap <b>Add</b>.</li></ol><p class="hin" id="hinote">The first time you open it from the icon, join once more with your name and the group passcode. Everything you’ve posted is still there.</p></div>
+<div id="hand"><h3>Android (Chrome)</h3><ol><li>Open this page in Chrome.</li><li>Tap <span class="k" aria-label="the menu button">⋮</span> at the top right, then <b>Add to home screen</b> (or <b>Install app</b>).</li><li>Tap <b>Install</b>.</li></ol></div>
+</div>
+</div></section>
 </div>
 </main>
 
@@ -880,6 +898,10 @@ function pplRow(id){const r=el('div','ppl');r.dataset.sid=id;r.hidden=true;retur
 function renderHome(){
   const H=LIB.home&&typeof LIB.home==='object'?LIB.home:{};
   $('hname').textContent=LIB.name;
+  /* Home Screen tip: hidden once opened from the icon; Android steps first on Android. */
+  $('hibox').hidden=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  $('hinote').hidden=!configured;
+  if(/Android/i.test(navigator.userAgent))$('histeps').prepend($('hand'));
   $('htag').hidden=!H.tagline;$('htag').textContent=H.tagline||'';
   const nr=nextRelease(Number(H.releaseDay));
   const sc=$('hsched');sc.replaceChildren();

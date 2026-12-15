@@ -319,7 +319,11 @@ session's text**, using **simple drawn/painted-style images and textures in neut
   `icons/`: `icon-source.svg` is the master; regenerate every PNG from it (apple-touch-icon 180, icon-192,
   icon-512, icon-maskable-512 with the subject inside the middle 80%, favicon-32) if it changes. On iPhone, the
   Home Screen app keeps its own storage, so a member joins once more (name and passcode) the first time they open it
-  from the icon; their posts are unaffected.
+  from the icon; their posts are unaffected. The home page ends with an **"Add Daily Bible to your Home Screen"** tip
+  (the leader asked, 2026-12-15): iPhone (Safari, the ••• → Share route of iOS 26 plus the older Share button) and
+  Android (Chrome ⋮ → Add to home screen → Install) steps, Android first on Android phones, the iPhone rejoin note
+  only when group features are on, and the whole tip hidden when the app is opened from the icon. If a phone maker
+  moves these buttons, update the steps.
 - **Who joined each study:** when a signed-in member opens a session, the app records it (`mark_visit`); the home
   page shows "Jordan, Sam and 3 others joined this study" under each study (`get_visitors`; names from the members
   list, removed people left out). Hidden until the database has update 2. The join form tells people their name
