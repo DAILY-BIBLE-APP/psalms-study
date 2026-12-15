@@ -360,7 +360,7 @@ session's text**, using **simple drawn/painted-style images and textures in neut
   | 2. Who joined each study (home page) | `supabase-update-visits.sql` | Yes, run by the leader on 2026-12-14. |
   | 3. Prayer request board | `supabase-update-prayer.sql` | Yes, run by the leader on 2026-12-14. |
   | 4. "I'm praying" button on prayer requests | `supabase-update-praying.sql` | Yes, run by the leader on 2026-12-14. |
-  | 5. Comments on every lesson section (`s-…` references) | `supabase-update-sections.sql` | Sent to the leader 2026-12-15; not yet confirmed. Ask, and update this cell. |
+  | 5. Comments on every lesson section (`s-…` references) | `supabase-update-sections.sql` | Yes, run by the leader on 2026-12-15. |
 - `config.js` holds the project URL and the **publishable** key (safe to be public). Never ask for, store or commit
   the secret key, the database password or either passcode.
 - You can't run SQL on the live database. If a change needs one, write a small idempotent script, test it on a local
