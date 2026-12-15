@@ -296,9 +296,29 @@ session's text**, using **simple drawn/painted-style images and textures in neut
   each `<li>` and numbers them in order.
 - Memory verse: `<p class="mv" id="mv">`, `<button id="copyv">`, `<p id="copys">`.
 - CSS rule `[hidden]{display:none!important}`.
-- **Two scripts at the end of `<body>`, copied verbatim:** the page script (copy button, version switch saving
+- **Three scripts at the end of `<body>`, copied verbatim:** the page script (copy button, version switch saving
   `psalms.version` and posting `psalmVersionSet` to the parent, and the listener for `psalmTheme` / `psalmVersion`),
-  then the script marked `Group-study bridge`.
+  then the script marked `Group-study bridge`, then the script marked `Verse references` (its master copy is
+  `tools/verse-refs.js`; edit that file and paste it into every session page so all copies stay identical).
+- **Verse references** (the leader asked, 2026-12-15): every Bible reference in a lesson is tappable and opens a
+  floating bubble with the verse in the version the member has chosen (KJV/BSB), an × to close (also Esc, a tap
+  outside, or tapping the reference again; the page never moves) and a "Read in ESV" link. Verses of the lesson's own
+  passage come from the page's `.v` text; everything else from `bible/kjv/<book>.json` and `bible/bsb/<book>.json`
+  (one file per book, built by `tools/build-bible.py`; see its header for the sources and how the KJV wording was
+  matched to Bible Hub). The script finds references in every `section[id]` except `memorize` (not in `h1`, `h2`,
+  links, buttons, the structure bar `[role=img]`, the Hebrews `.dots` tracker, `.bk` or the verse text itself), and
+  reads the lesson's passage from the `h1` (`Hebrews 1`, `Psalm 2`; for a topical title it uses the `.bk` line). So
+  write references the way the lessons already do and they work with no markup:
+  - full references with a book name or common abbreviation: `Romans 8:17`, `Rom 8:17`, `2 Sam 7:14`, `1 John 1:9`,
+    whole chapters (`Psalm 110`, `Psalms 9–10`, `Psalms 19 and 119`), chains that carry the book forward
+    (`Rom 3:10, 21–24; 4:5; Eph 2:8–9`), en dash for ranges, `a`/`b` for half verses (`v. 5a`);
+  - the lesson's own passage: `v. 3`, `vv. 1, 4–6`, `verse 3`, `Verses 10–12`;
+  - a bare `chapter:verse` means the lesson's own book (`2:1–4` in Hebrews, `1:6` in Psalms);
+  - put **`LXX` directly before Septuagint numbers** (`LXX Psalm 103`) so they are not linked to the English psalm;
+  - the lesson's own whole chapter (`Hebrews 1` in Hebrews 1) and verses past its end are not linked; books outside
+    the 66 (`Wis 7:26`) are skipped.
+  After writing a lesson, list its links (serve the folder, open the page, read each `.xref`'s text and
+  `aria-label`) and fix any wording the finder reads wrongly.
 
 **App shell (`index.html`)**
 - Do not rename these `localStorage` keys, or everyone gets signed out or loses their place: `psalms.name`,
@@ -385,6 +405,8 @@ session's text**, using **simple drawn/painted-style images and textures in neut
 
 1. Write the session from the most recent session file (sections 4–7).
 2. Verify: every KJV and BSB verse against a source; ESV quotes short; Strong's numbers; references; LXX numbering.
+   Then check the verse references: every link points where the lesson means, and every bubble opens with text in
+   both KJV and BSB (section 9, "Verse references").
 3. Look at it once: serve the folder (`python3 -m http.server`), open `index.html` at 390px wide in light and dark
    (for example with Playwright), check the hero, the menu and picker, no sideways scrolling, no console errors.
 4. Append the session to its series in `library.json` and update that series' progress log (section 1).
