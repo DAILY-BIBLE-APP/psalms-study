@@ -296,10 +296,17 @@ session's text**, using **simple drawn/painted-style images and textures in neut
   each `<li>` and numbers them in order.
 - Memory verse: `<p class="mv" id="mv">`, `<button id="copyv">`, `<p id="copys">`.
 - CSS rule `[hidden]{display:none!important}`.
-- **Three scripts at the end of `<body>`, copied verbatim:** the page script (copy button, version switch saving
+- **Four scripts at the end of `<body>`, copied verbatim:** the page script (copy button, version switch saving
   `psalms.version` and posting `psalmVersionSet` to the parent, and the listener for `psalmTheme` / `psalmVersion`),
-  then the script marked `Group-study bridge`, then the script marked `Verse references` (its master copy is
-  `tools/verse-refs.js`; edit that file and paste it into every session page so all copies stay identical).
+  then the script marked `Group-study bridge`, then the script marked `Verse references` (master copy
+  `tools/verse-refs.js`), then the script marked `Section bar` (master copy `tools/section-bar.js`). For the last two,
+  edit the master file and paste it into every session page so all copies stay identical.
+- **Section bar** (the leader asked, 2026-12-15: always visible): the row of section links (`<nav class="toc">`, one
+  `<a href="#<section id>">` per section) stays pinned at the top of the lesson on every screen size (52px tall on
+  phones), highlights the section being read once it is pinned (`aria-current`, a soft wash of the lesson's `--acc`),
+  slides sideways to keep that link in view (not while the reader is swiping the row), and sets `scroll-padding-top`
+  so a tapped link lands its heading just below the row. On touch screens the hover color is turned off so a tapped
+  link doesn't stay lit. The verse-reference bubble already keeps clear of the pinned row.
 - **Verse references** (the leader asked, 2026-12-15): every Bible reference in a lesson is tappable and opens a
   floating bubble with the verse in the version the member has chosen (KJV/BSB), an × to close (also Esc, a tap
   outside, or tapping the reference again; the page never moves) and a "Read in ESV" link. Verses of the lesson's own
