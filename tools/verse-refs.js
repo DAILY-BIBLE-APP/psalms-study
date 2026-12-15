@@ -25,7 +25,7 @@ const START=/([Vv]v?\.\s?|[Vv]erses?\s+)(?=\d)|(LXX)\s+(?:(?:Psalms?|Pss?)\.?\s+
 const CV=/(\d{1,3}):(\d{1,3})([a-c](?![a-z]))?(?:\s?[–-]\s?(\d{1,3})(?::(\d{1,3}))?([a-c](?![a-z]))?)?/y;
 const N=/(\d{1,3})([a-c](?![a-z]))?(?:\s?[–-]\s?(\d{1,3})([a-c](?![a-z]))?)?/y;
 const SEP=/\s*([,;])\s*(?:and\s+)?|\s+(and)\s+/y;
-const at=(re,s,i)=>{re.lastIndex=i;const m=re.exec(s);return m&&!/[\d:]/.test(s[re.lastIndex]||'')?m:null};
+const at=(re,s,i)=>{re.lastIndex=i;const m=re.exec(s),j=re.lastIndex;return m&&!/\d/.test(s[j]||'')&&!(s[j]===':'&&/\d/.test(s[j+1]||''))?m:null};
 function chain(s,i,b,mode,chap){
   const out=[];let kind=mode==='v'?'v':null,first=true;
   const single=BY[b].ch===1;
@@ -95,7 +95,7 @@ for(const sec of document.querySelectorAll('section[id]:not(#memorize)')){
     for(const r of found){
       if(r.s<last)continue;
       f.append(s.slice(last,r.s));
-      const b=document.createElement('button');b.type='button';b.className='xref';b.textContent=s.slice(r.s,r.e);
+      const b=document.createElement('span');b.setAttribute('role','button');b.tabIndex=0;b.className='xref';b.textContent=s.slice(r.s,r.e);
       b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');
       r.label=label(r);if(b.textContent!==r.label)b.setAttribute('aria-label',r.label);
       refs.set(b,r);f.append(b);last=r.e;
@@ -105,7 +105,7 @@ for(const sec of document.querySelectorAll('section[id]:not(#memorize)')){
 }
 /* The bubble. */
 const st=document.createElement('style');
-st.textContent='.xref{all:unset;cursor:pointer;text-decoration:underline dotted var(--acc);text-decoration-thickness:1.5px;text-underline-offset:.22em;border-radius:3px;-webkit-tap-highlight-color:transparent}'
+st.textContent='.xref{all:unset;white-space:nowrap;cursor:pointer;text-decoration:underline dotted var(--acc);text-decoration-thickness:1.5px;text-underline-offset:.22em;border-radius:3px;-webkit-tap-highlight-color:transparent}'
 +'.xref:hover,.xref[aria-expanded=true]{background:color-mix(in srgb,var(--acc) 15%,transparent)}.xref:focus-visible{outline:2px solid var(--acc);outline-offset:2px}'
 +'.xr{position:absolute;z-index:60;box-sizing:border-box;background:var(--card);color:var(--ink);border:1px solid var(--rim,var(--line));border-radius:18px 14px 20px 12px;box-shadow:0 16px 40px rgb(0 0 0/.24),0 2px 6px rgb(0 0 0/.1);padding:12px 16px 10px;font:16px/1.58 "Source Serif 4",Georgia,serif;text-align:start;animation:xrin .16s ease-out}'
 +'@keyframes xrin{from{opacity:0;transform:translateY(var(--xy,4px))}}@media(prefers-reduced-motion:reduce){.xr{animation:none}}'
@@ -186,7 +186,11 @@ document.addEventListener('click',e=>{
   if(cur&&!box.contains(e.target))hide(false);
 });
 $('.xr-x').addEventListener('click',()=>hide(true));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)hide(true)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&cur)hide(true);
+  const b=(e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.xref');
+  if(b&&refs.has(b)){e.preventDefault();if(cur&&cur.btn===b)hide(true);else show(b,true)}
+});
 addEventListener('resize',()=>{if(cur)place()});
 const again=()=>setTimeout(()=>{if(cur)fill(cur.r)},0);
 document.querySelectorAll('.vt button').forEach(x=>x.addEventListener('click',again));

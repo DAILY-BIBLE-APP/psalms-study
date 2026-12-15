@@ -365,6 +365,16 @@ session's text**, using **simple drawn/painted-style images and textures in neut
   `psalmSections` (each section's id and title) to the app, which labels those threads ("Overview · Hebrews 1") and
   counts them. So every section of a session page is a `<section id>` with an `h2`, ids match `^[a-z0-9-]{1,30}$`, and
   a published section's id never changes: its comments are stored under it.
+- **Idea comments** (the leader asked, 2026-12-15: "one box per idea", open comments, not answer-first): every element
+  inside a section with `data-c="<name>"` gets its own comment box at the end of its last `p`/`dd`/`.p`, stored as
+  `s-<name>` (no database change: the `s-` format already allows it) and labeled "<h2 title> · <data-ct>" (for
+  example "Key words (Greek) · klēronomos · Hebrews 1"). The section-heading boxes stay for general thoughts. Ideas
+  are: each Through the week day, each key word card, each Greek or Old Testament note, each Verse by verse paragraph
+  (not captions or diagrams), each Christ point and each Application takeaway; Overview, Structure, Cross-references
+  and Prayer keep only the heading box. `tools/tag-ideas.py <lesson.html>` adds the attributes and prints the list;
+  names come from the content (`greek-kleronomos`, `week-monday`, `verses-the-sons-name-5`), are at most 30 characters,
+  never repeat a section id, and **never change once published** (the group's comments are stored under them). The
+  app accepts up to 200 section and idea names per lesson.
 - Group rules the leader chose: **everything posted is shared with the group** (there is no private option; don't add
   one), a reflection's answers stay hidden until you post your own, replies on any post, the leader can delete any post
   and reveal answers. Keep the app simple; ask before adding features.
@@ -403,7 +413,8 @@ session's text**, using **simple drawn/painted-style images and textures in neut
 
 ## 10. Publishing checklist
 
-1. Write the session from the most recent session file (sections 4–7).
+1. Write the session from the most recent session file (sections 4–7), then run `python3 tools/tag-ideas.py <file>`
+   to give each idea its comment box (section 9, "Idea comments") and read the list it prints.
 2. Verify: every KJV and BSB verse against a source; ESV quotes short; Strong's numbers; references; LXX numbering.
    Then check the verse references: every link points where the lesson means, and every bubble opens with text in
    both KJV and BSB (section 9, "Verse references").
