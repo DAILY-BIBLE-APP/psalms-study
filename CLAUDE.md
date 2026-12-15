@@ -313,6 +313,13 @@ session's text**, using **simple drawn/painted-style images and textures in neut
   lamp and mugs apart, inside x≈270–940 so phones show all of it. The home and prayer board banners have **no text
   labels** (the leader asked; the prayer board's verse is printed in full under its heading). The ≡ menu
   has Home, Group members, Prayer requests and the list of series; each series reopens where the device left off.
+- **Home Screen icon** (the leader chose it 2026-12-15): an open Bible with a warm leather cover in lamplight on dusk
+  blue. `manifest.webmanifest` (name and short name "Daily Bible", `display: standalone`, start and scope `./`) and
+  the `<head>` links in `index.html` (apple-touch-icon, favicon, theme colors for light and dark). The files are in
+  `icons/`: `icon-source.svg` is the master; regenerate every PNG from it (apple-touch-icon 180, icon-192,
+  icon-512, icon-maskable-512 with the subject inside the middle 80%, favicon-32) if it changes. On iPhone, the
+  Home Screen app keeps its own storage, so a member joins once more (name and passcode) the first time they open it
+  from the icon; their posts are unaffected.
 - **Who joined each study:** when a signed-in member opens a session, the app records it (`mark_visit`); the home
   page shows "Jordan, Sam and 3 others joined this study" under each study (`get_visitors`; names from the members
   list, removed people left out). Hidden until the database has update 2. The join form tells people their name

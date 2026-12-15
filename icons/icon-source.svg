@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs><filter id="wc" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="4" result="g"/><feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.25 0 0 0 .12" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .28 0 0 0 -.9 .55"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46607a"/><stop offset="1" stop-color="#2c3f52"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".9"/><stop offset=".4" stop-color="#f6cf86" stop-opacity=".42"/><stop offset="1" stop-color="#f6cf86" stop-opacity="0"/></radialGradient></defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<circle cx="512" cy="450" r="400" fill="url(#gl)"/>
+<g filter="url(#wc)">
+<ellipse cx="512" cy="742" rx="330" ry="40" fill="#1b2a38" opacity=".6"/>
+<path d="M170 452C300 392 430 404 512 436C594 404 724 392 854 452L866 706C730 668 610 676 512 712C414 676 294 668 158 706Z" fill="#8a6a4f"/>
+<path d="M196 440C314 388 434 396 506 428L506 684C428 652 322 648 196 676Z" fill="#fdf8ec"/>
+<path d="M518 428C590 396 710 388 828 440L828 676C702 648 596 652 518 684Z" fill="#fbf3e2"/>
+<path d="M440 410C470 414 494 420 506 428L506 684C494 676 476 670 452 666Z" fill="#e9dcc2" opacity=".85"/>
+<path d="M506 676L522 676L532 790L514 772L498 792Z" fill="#c98f86"/>
+</g>
+<g stroke="#cdbb9a" stroke-width="7" stroke-linecap="round" fill="none" opacity=".8">
+<path d="M246 470C310 448 380 444 452 456M246 512C310 490 380 486 452 498M246 554C310 532 380 528 452 540M246 596C310 574 380 570 452 582"/>
+<path d="M572 456C644 444 714 448 778 470M572 498C644 486 714 490 778 512M572 540C644 528 714 532 778 554M572 582C644 570 714 574 778 596"/>
+</g>
+<rect width="1024" height="1024" fill="#fff" filter="url(#grain)" opacity=".35"/>
+</svg>
