@@ -461,7 +461,7 @@ if(e.data.psalmVersion)setV(e.data.psalmVersion,false);
 }
 </script>
 <script>
-/* Group-study bridge: verse bubbles and reflection buttons. The app frame owns the posts; this page only shows counts and asks it to open a thread. */
+/* Group-study bridge: verse bubbles, section bubbles and reflection buttons. The app frame owns the posts; this page only shows counts and asks it to open a thread. */
 {
 const root=document.documentElement;
 const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H10l-4.5 3.5V15.5H4Z"/></svg>';
@@ -470,6 +470,8 @@ st.textContent='.vc,.qb,.hint{display:none}'
 +'.talk-on .vc{display:inline-flex;align-items:center;gap:3px;vertical-align:-3px;margin-left:6px;height:26px;padding:0 7px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--acc);font:600 13px/1 "Source Serif 4",Georgia,serif;cursor:pointer;opacity:.5;position:relative}'
 +'.talk-on .vc::after{content:"";position:absolute;inset:-9px -6px}'
 +'.talk-on .vc.has{opacity:1;border-color:var(--line);background:var(--bg)}.talk-on .vc:hover{opacity:1}'
++'.talk-on h2 .vc.sc{flex:none;align-self:center;margin-left:4px;height:30px;padding:0 9px;opacity:.7;border-color:var(--line)}'
++'.talk-on h2 .vc.sc.has{opacity:1}'
 +'.vc svg,.qb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}'
 +'.talk-on .qs li::after{display:none}'
 +'.talk-on .qb{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:44px;padding:0 16px;border:1.5px solid var(--acc);border-radius:999px;background:var(--card);color:var(--acc);font:600 15px/1.2 "Source Serif 4",Georgia,serif;cursor:pointer;text-align:start}'
@@ -488,6 +490,20 @@ document.querySelectorAll('[data-ver] .v').forEach(p=>{
   b.addEventListener('click',()=>say({psalmAction:{type:'verse',n,label}}));
   (p.lastElementChild||p).append(b);
 });
+/* A bubble after every section heading, except the text (it has verse bubbles) and the reflection questions (their own buttons). */
+const secs=[];
+document.querySelectorAll('section[id]').forEach(sec=>{
+  const id=sec.id,h=sec.querySelector('h2');
+  if(!h||id==='text'||id==='reflect'||!/^[a-z0-9-]{1,30}$/.test(id))return;
+  const title=h.textContent.trim().slice(0,60);
+  secs.push([id,title]);
+  const b=document.createElement('button');
+  b.type='button';b.className='vc sc';b.dataset.s=id;b.setAttribute('aria-label','Group thoughts on '+title);
+  b.innerHTML=icon+'<span></span>';
+  b.addEventListener('click',()=>say({psalmAction:{type:'section',key:id,label:title}}));
+  h.append(b);
+});
+say({psalmSections:secs});
 document.querySelectorAll('.qs li').forEach((li,i)=>{
   const label=li.textContent.trim();
   const b=document.createElement('button');
@@ -497,15 +513,20 @@ document.querySelectorAll('.qs li').forEach((li,i)=>{
   li.append(b);
 });
 const vt=document.querySelector('.vt');
-if(vt){const h=document.createElement('p');h.className='hint';h.textContent='Tap the bubble beside any verse to read the group’s notes or add your own.';vt.after(h)}
+if(vt){const h=document.createElement('p');h.className='hint';h.textContent='Tap a bubble beside any verse or section heading to read the group’s notes or add your own.';vt.after(h)}
 window.addEventListener('message',e=>{
   if(e.source!==window.parent||!e.data||!e.data.psalmCommunity)return;
-  const c=e.data.psalmCommunity,v=(c.counts&&c.counts.v)||{},q=(c.counts&&c.counts.q)||{};
+  const c=e.data.psalmCommunity,v=(c.counts&&c.counts.v)||{},q=(c.counts&&c.counts.q)||{},s=(c.counts&&c.counts.s)||{};
   root.classList.toggle('talk-on',!!c.on);
-  document.querySelectorAll('.vc').forEach(b=>{
+  document.querySelectorAll('.vc:not(.sc)').forEach(b=>{
     const k=Number(v[b.dataset.n])||0;
     b.classList.toggle('has',k>0);b.lastChild.textContent=k?String(k):'';
     b.setAttribute('aria-label','Notes on verse '+b.dataset.n+(k?', '+k+' shared':''));
+  });
+  document.querySelectorAll('.vc.sc').forEach(b=>{
+    const k=Number(s[b.dataset.s])||0,t=b.getAttribute('aria-label').replace(/, \d+ shared$/,'');
+    b.classList.toggle('has',k>0);b.lastChild.textContent=k?String(k):'';
+    b.setAttribute('aria-label',t+(k?', '+k+' shared':''));
   });
   document.querySelectorAll('.qb').forEach(b=>{const k=Number(q[b.dataset.n])||0;b.querySelector('.qn').textContent=k?'· '+k+' shared':''});
 });

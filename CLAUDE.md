@@ -24,9 +24,9 @@ The group leader (the repository owner) asks for things like:
 
 `library.json` is the source of truth for what is live. If a log and `library.json` disagree, trust
 `library.json` and fix the log. If the leader forgets where they left off, remind them from these logs.
-When "Next" is ambiguous because more than one series is active, ask which one.
+When "Next" is ambiguous because more than one series is active, ask which one. Right now only Hebrews is active.
 
-### Psalms (`series/psalms/`, status: active, one lesson per week, posted Sunday morning)
+### Psalms (`series/psalms/`, status: **paused** after Psalm 2 while Hebrews runs; the leader's choice, 2026-12-15)
 
 Lessons 1–2 were posted together on Monday, December 14, 2026, before the weekly rhythm began. From Psalm 3 on,
 each lesson's `date` is the Sunday it is posted.
@@ -36,8 +36,46 @@ each lesson's `date` is the Sunday it is posted.
 | 1 | 1 | The two ways | 2026-12-14 | `series/psalms/psalm-001.html` |
 | 2 | 2 | The King on Zion | 2026-12-14 | `series/psalms/psalm-002.html` |
 
-**Next up:** Lesson 3, Psalm 3 ("a shield about me"; David fleeing from Absalom), for **Sunday, December 20, 2026**.
+**Next up when Psalms resumes:** Lesson 3, Psalm 3 ("a shield about me"; David fleeing from Absalom), on a Sunday the
+leader chooses. Its footer already promises it as "Next Sunday" from Psalm 2; that line can stay.
 **Next recap due:** after Psalm 10.
+
+### Hebrews (`series/hebrews/`, status: active, one chapter per week, posted Sunday morning)
+
+Lesson 1 went up on Tuesday, December 15, 2026, the day the leader asked to start; from Lesson 2 on, each lesson's
+`date` is its Sunday. The whole 13-week plan (titles, big ideas, movements, Greek words, Old Testament quotations,
+daily readings, memory verses, picture ideas, how to handle the hard passages) is in the leader's doc **Hebrews lesson
+map** (https://claude.ai/artifact/JaDo6xXwzFV9ABMyexKmgb). Read it with the Claude Docs tools before writing each
+lesson, and follow it unless the leader has changed it there.
+
+| Week | Chapter | Title in the app | Date | File |
+|---|---|---|---|---|
+| 1 | Hebrews 1 | The radiant Son | 2026-12-15 | `series/hebrews/hebrews-001.html` |
+
+**Schedule:** Hebrews 2 on Dec 20 · 3 on Dec 27 · 4 on Jan 3, 2027 · 5 on Jan 10 · 6 on Jan 17 · 7 on Jan 24 ·
+8 on Jan 31 · 9 on Feb 7 · 10 on Feb 14 · 11 on Feb 21 · 12 on Feb 28 · 13 on Mar 7.
+**Next up:** Lesson 2, Hebrews 2 ("Our pioneer and brother"), for **Sunday, December 20, 2026**.
+
+**Format for Hebrews** (the leader previewed Lesson 1 and approved it, 2026-12-15). The session format (section 5)
+with these changes; start each new lesson from `series/hebrews/hebrews-001.html`:
+- Longer: the meta line reads `Full chapter below · V verses · about M minutes, plus a short reading each day` (about
+  30 minutes of reading in the lesson itself).
+- **Through the week** (section id `week`) right after the section links: Sun–Sat, one reading per day (parts of the
+  chapter midweek, the Old Testament passages it quotes, a cross-reference pairing, then Saturday's reflection, prayer
+  and memory verse), each with a one-line prompt in italics.
+- In the text, Old Testament quotations go on their own indented lines (`<span>` lines; `class="v q"` for a verse that
+  is all quotation, `class="ni"` for a connecting phrase that shouldn't indent).
+- **Key words (Greek):** 4–5 words. The second-language section is **Old Testament background** (id `ot`): a numbered
+  list of every Old Testament quotation in the chapter with its LXX number, then short notes where the Greek Old
+  Testament reads differently from the Hebrew.
+- **Better than** (id `better`) after Verse by verse: 13 pills for the 13 uses of "better" (1:4; 6:9; 7:7, 19, 22;
+  8:6 twice; 9:23; 10:34; 11:16, 35, 40; 12:24), the ones reached so far filled. Chapters 2–5 and 13 add none: keep
+  the tracker with one line pointing to where the next one comes.
+- Header: `Lesson N · Sunday, Month D · Chapter N of 13`, title `Hebrews N`. In `library.json`: id `hebrews-<n>`,
+  `label: "Hebrews N"`, file `series/hebrews/hebrews-NNN.html`.
+- Warning passages (2:1–4; 3:7–4:13; 5:11–6:12; 10:26–39; 12:14–29): as the lesson map's "Handling the hard
+  passages" says: full weight, the main readings named briefly and fairly, then land on the promises Hebrews sets
+  beside each warning.
 
 <!-- Add a "### <Series title>" log here for each new series, with the same columns adapted to it. -->
 
@@ -289,7 +327,13 @@ session's text**, using **simple drawn/painted-style images and textures in neut
   and removed people aren't counted. The poster sees "N people praying for you" instead of a button (nothing while
   it's 0); the home page preview adds "· N praying". Counts only for now: `list_praying` also returns the names, if
   the leader ever wants to show who is praying. Hidden until the database has update 4.
-- Post references: `gen` (general), `v<number>` (verse), `q<number>` (reflection question). Replies are one level deep.
+- Post references: `gen` (general), `v<number>` (verse), `q<number>` (reflection question), `s-<section id>` (a
+  section of the lesson, such as `s-overview`). Replies are one level deep.
+- **Section comments:** the bridge script puts a comment bubble after every section heading (`<section id="…">` with an
+  `h2`), except `text` (it has verse bubbles) and `reflect` (it has the answer buttons), and posts
+  `psalmSections` (each section's id and title) to the app, which labels those threads ("Overview · Hebrews 1") and
+  counts them. So every section of a session page is a `<section id>` with an `h2`, ids match `^[a-z0-9-]{1,30}$`, and
+  a published section's id never changes: its comments are stored under it.
 - Group rules the leader chose: **everything posted is shared with the group** (there is no private option; don't add
   one), a reflection's answers stay hidden until you post your own, replies on any post, the leader can delete any post
   and reveal answers. Keep the app simple; ask before adding features.
@@ -316,6 +360,7 @@ session's text**, using **simple drawn/painted-style images and textures in neut
   | 2. Who joined each study (home page) | `supabase-update-visits.sql` | Yes, run by the leader on 2026-12-14. |
   | 3. Prayer request board | `supabase-update-prayer.sql` | Yes, run by the leader on 2026-12-14. |
   | 4. "I'm praying" button on prayer requests | `supabase-update-praying.sql` | Yes, run by the leader on 2026-12-14. |
+  | 5. Comments on every lesson section (`s-…` references) | `supabase-update-sections.sql` | Sent to the leader 2026-12-15; not yet confirmed. Ask, and update this cell. |
 - `config.js` holds the project URL and the **publishable** key (safe to be public). Never ask for, store or commit
   the secret key, the database password or either passcode.
 - You can't run SQL on the live database. If a change needs one, write a small idempotent script, test it on a local

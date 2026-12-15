@@ -66,6 +66,26 @@
           "esv": "Psalm 2"
         }
       ]
+    },
+    {
+      "id": "hebrews",
+      "title": "Hebrews",
+      "subtitle": "Thirteen weeks in Hebrews, one chapter a week",
+      "unit": "Chapter",
+      "total": 13,
+      "color": "#cdd3ea",
+      "short": "He",
+      "items": [
+        {
+          "id": "hebrews-1",
+          "n": 1,
+          "label": "Hebrews 1",
+          "title": "The radiant Son",
+          "file": "series/hebrews/hebrews-001.html",
+          "date": "2026-12-15",
+          "esv": "Hebrews 1"
+        }
+      ]
     }
   ]
 }

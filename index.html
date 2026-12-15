@@ -32,11 +32,12 @@ button,textarea{font:inherit;color:inherit}
 .nb svg{width:22px;height:22px}
 .esv{width:auto;display:inline-flex;gap:2px;padding:0 8px;border-radius:999px;font-size:14px;font-weight:600;color:var(--acc)}
 .esv svg{width:13px;height:13px}
+@media(max-width:400px){.bar{gap:2px}#prev,#next{width:38px}.esv{padding:0 6px}.esv svg{display:none}.pk{padding:4px 10px}}
 .cnt{position:absolute;top:3px;right:1px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--acc);color:var(--card);font:600 12px/19px "Source Serif 4",Georgia,serif;text-align:center}
 .pk{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer}
 .pk>span{display:grid;text-align:center}
 .pk span span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pt{font:600 21px/1.05 "Cormorant Garamond",Georgia,serif}.ps{font-size:13px;line-height:1.25;color:var(--soft)}
+.pt{font:600 21px/1.05 "Cormorant Garamond",Georgia,serif}.pt.long{font-size:18px}.ps{font-size:13px;line-height:1.25;color:var(--soft)}
 .pk svg{flex:none;width:14px;height:14px;color:var(--soft)}
 #view{flex:1;min-height:0;width:100%;border:0;display:block;background:var(--bg)}
 .msg{flex:1;display:none;place-items:center;padding:24px;text-align:center;color:var(--soft)}
@@ -442,7 +443,7 @@ function show(it){
   curIt=it;const s=it.s,xs=s.items,i=xs.indexOf(it);
   home.hidden=true;prayer.hidden=true;view.hidden=false;setBarMode(false);
   if(view.getAttribute('src')!==it.file)view.setAttribute('src',it.file);
-  $('pt').textContent=label(it);
+  $('pt').textContent=label(it);$('pt').classList.toggle('long',label(it).length>8);
   $('ps').textContent=s.title+(it.title?' · '+it.title:'');
   if(typeof it.esv==='string'&&it.esv.trim()){esv.href='https://www.esv.org/'+encodeURIComponent(it.esv.trim()).replace(/%20/g,'+').replace(/%3A/gi,':')+'/';esv.hidden=false}else esv.hidden=true;
   prev.disabled=i<=0;next.disabled=i>=xs.length-1;
@@ -541,8 +542,10 @@ if(!S.token){const r=new Uint8Array(16);crypto.getRandomValues(r);S.token=[...r]
 const joined=()=>!!(S.code&&S.name);
 let posts=[],pid='',loaded=false,failed=false,fetching=false,again=false;
 let open=null,busy=false,replyTo=null,pending=null;
+const secTitles={};
 const reveal=new Set(),qctx={};
-const refLabel=r=>r[0]==='v'?'v. '+r.slice(1):r[0]==='q'?'Reflection '+r.slice(1):'';
+const secName=id=>(secTitles[pid]&&secTitles[pid][id])||id.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase());
+const refLabel=r=>r[0]==='v'?'v. '+r.slice(1):r[0]==='q'?'Reflection '+r.slice(1):r.startsWith('s-')?secName(r.slice(2)):'';
 const when=t=>{const d=Date.now()-t;if(d<6e4)return'just now';if(d<36e5)return Math.floor(d/6e4)+' min ago';if(d<864e5)return Math.floor(d/36e5)+' h ago';return new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'})};
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 const PASS_CHANGED='The group passcode has changed. Ask your group leader for the new one.';
@@ -578,8 +581,8 @@ function unlocked(ref){
   return posts.some(p=>p.mine&&p.ref===ref&&!p.parent);
 }
 function sendCounts(){
-  const c={v:{},q:{}};
-  for(const p of posts){if(p.parent)continue;const k=p.ref[0],n=p.ref.slice(1);if(k==='v'||k==='q')c[k][n]=(c[k][n]||0)+1}
+  const c={v:{},q:{},s:{}};
+  for(const p of posts){if(p.parent)continue;if(p.ref.startsWith('s-')){const n=p.ref.slice(2);c.s[n]=(c.s[n]||0)+1;continue}const k=p.ref[0],n=p.ref.slice(1);if(k==='v'||k==='q')c[k][n]=(c[k][n]||0)+1}
   post({psalmCommunity:{on:configured,counts:c}});
   const tn=$('talkn');tn.hidden=!posts.length;tn.textContent=posts.length;
 }
@@ -628,7 +631,7 @@ function paint(){
   for(const p of posts)if(p.parent&&ids.has(p.parent))(reps[p.parent]=reps[p.parent]||[]).push(p);
   tstate.hidden=!(failed&&!loaded);tstate.textContent='The group’s posts can’t be reached right now. They’ll appear here when the connection comes back.';
   tlist.replaceChildren();
-  const h=document.createElement('h3');h.className='sec';h.textContent=r==='all'?'Everything shared on this psalm':'From the group';tlist.append(h);
+  const h=document.createElement('h3');h.className='sec';h.textContent=r==='all'?'Everything shared on this lesson':'From the group';tlist.append(h);
   if(r!=='all'&&!unlocked(r)){tlist.append(lockEl(r,tops.length,false));return}
   const shown=tops.filter(p=>unlocked(p.ref)),hidden={};
   for(const p of tops)if(!unlocked(p.ref))hidden[p.ref]=(hidden[p.ref]||0)+1;
@@ -643,8 +646,8 @@ function paint(){
 function setLabels(){
   if(!open||replyTo)return;
   const k=open.ref[0];
-  $('tlab').textContent=k==='q'?'Your answer':k==='v'?'Your note on this verse':'Add to the discussion';
-  tin.placeholder=k==='q'?'Write your answer…':'Write what you noticed, a question, or how this lands for you…';
+  $('tlab').textContent=k==='q'?'Your answer':k==='v'?'Your note on this verse':k==='s'&&open.ref!=='all'?'Your thoughts on this section':'Add to the discussion';
+  tin.placeholder=k==='q'?'Write your answer…':k==='s'&&open.ref!=='all'?'What stood out to you in this section?':'Write what you noticed, a question, or how this lands for you…';
   tpost.textContent='Post';
 }
 function startReply(p){
@@ -678,6 +681,7 @@ function fail(e){
   terr.hidden=false;
   terr.textContent=m==='slow_down'?'You’re posting quickly. Wait a few minutes, then try again.'
     :m==='bad_parent'?'That post was removed, so your reply couldn’t be added.'
+    :/posts_ref_check/.test(m||'')?'Comments on sections need a one-time database update. Ask your group leader to run it.'
     :'That didn’t save. Check your connection and try again.';
 }
 tform.addEventListener('submit',async e=>{
@@ -1145,6 +1149,16 @@ window.addEventListener('message',e=>{
     const n=Math.max(1,Math.min(200,parseInt(a.n,10)||1)),ctx=String(a.label||'').slice(0,240);
     if(a.type==='verse')openTalk({ref:'v'+n,title:`${label(curIt)}:${n}`,ctx});
     if(a.type==='question')openTalk({ref:'q'+n,title:`Reflection ${n}`,ctx});
+    const key=String(a.key||'');
+    if(a.type==='section'&&/^[a-z0-9-]{1,30}$/.test(key)){
+      const t=ctx||secName(key);(secTitles[pid]=secTitles[pid]||{})[key]=t;
+      openTalk({ref:'s-'+key,title:`${t} · ${label(curIt)}`,ctx:''});
+    }
+  }
+  const ss=e.data.psalmSections;
+  if(Array.isArray(ss)&&curIt){
+    const m={};for(const x of ss.slice(0,40))if(Array.isArray(x)&&/^[a-z0-9-]{1,30}$/.test(String(x[0])))m[x[0]]=String(x[1]||'').slice(0,60);
+    secTitles[curIt.id]=m;
   }
 });
 view.addEventListener('load',()=>{sendTheme();sendCounts()});

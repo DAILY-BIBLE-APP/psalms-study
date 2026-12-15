@@ -33,7 +33,7 @@ create table if not exists public.settings (
 create table if not exists public.posts (
   id          uuid primary key default extensions.gen_random_uuid(),
   psalm       text not null check (psalm ~ '^[a-z0-9-]{1,40}$'),
-  ref         text not null check (ref ~ '^(gen|v[0-9]{1,3}|q[0-9]{1,2})$'),
+  ref         text not null constraint posts_ref_check check (ref ~ '^(gen|v[0-9]{1,3}|q[0-9]{1,2}|s-[a-z0-9-]{1,30})$'),
   parent      uuid references public.posts(id) on delete cascade,
   name        text not null check (char_length(name) between 1 and 40),
   body        text not null check (char_length(body) between 1 and 1200),

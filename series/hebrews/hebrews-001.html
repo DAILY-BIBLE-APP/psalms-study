@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hebrews 1 study</title>
+<meta name="claude:search" content="A weekly Bible study page on Hebrews 1, lesson 1 of a 13-week study of Hebrews. It opens with a day-by-day reading plan for the week and the full chapter, switchable between KJV and BSB, then moves through an overview, outline, Greek key words, the seven Old Testament quotations, verse-by-verse notes, cross-references, Christ in the chapter, application, journaling questions, a prayer and a memory verse. Painted in dawn gold and soft indigo watercolor: light breaking from behind clouds, an alabaster flask of oil and a wax seal with its impression. A small-group study guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+Hebrew:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* Hebrews 1 palette: dawn and radiance. Gold, sky and heather washes; deep indigo accent; small sun marks. */
+:root{color-scheme:light dark;--bg:light-dark(#eff0ee,#1b1c24);--ink:light-dark(#272833,#e9e7e2);--soft:light-dark(#5f6070,#afadb8);--card:light-dark(#fafaf7,#24252f);--line:light-dark(#d7d8d4,#484a59);--acc:light-dark(#4a5088,#b6bbe9);--gold:light-dark(#f1e6cb,#2c2920);--sky:light-dark(#dde5ee,#1f2530);--heath:light-dark(#e7e2ee,#272330);
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .36 .3 0 0 0 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+--edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 24' preserveAspectRatio='none'%3E%3Cpath d='M0 12C70 4 130 18 200 10S330 20 400 11S530 4 600 12V24H0Z'/%3E%3C/svg%3E") top left/600px 24px repeat-x,linear-gradient(#000 0 0) center/100% calc(100% - 46px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0H600V13C530 21 470 7 400 15S270 6 200 14S70 20 0 12Z'/%3E%3C/svg%3E") bottom left/600px 24px repeat-x}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--grain),var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+p{margin:0 0 14px}a{color:var(--acc)}b{font-weight:600}[hidden]{display:none!important}
+.band{padding-block:clamp(40px,6vw,72px);padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:720px;margin:0 auto}
+.wash{background:var(--grain),var(--c);-webkit-mask:var(--edge);mask:var(--edge)}
+h2{font-size:clamp(32px,5vw,42px);display:flex;align-items:center;gap:12px}
+h2::before{content:"";width:26px;height:26px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4.6' fill='%23d6ad5c'/%3E%3Cpath d='M12 2.5v3.6M12 17.9v3.6M2.5 12h3.6M17.9 12h3.6M5.3 5.3l2.5 2.5M16.2 16.2l2.5 2.5M5.3 18.7l2.5-2.5M16.2 7.8l2.5-2.5' stroke='%23c99d48' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/contain}
+.sub{font-style:italic;color:var(--soft);margin:8px 0 24px}
+.he{font-family:"Noto Serif Hebrew","Times New Roman",serif;font-weight:500}
+.gr{font-family:"Source Serif 4",Georgia,serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* Rims: a soft 1px border on cards and panels so they stand apart, especially in dark mode. */
+:root{--rim:light-dark(rgb(40 38 30/.13),rgb(238 234 224/.17))}
+.txt,.kw,.pill,.steps div,.chi,.par div,.dec,.brk span,.app div,.next,.days li,.seven li,.vs>div,.otq li,.bt{border:1px solid var(--rim)}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:clamp(250px,calc(36vh + 10vw),560px);background:var(--k2);
+--k1:light-dark(#d2d7ef,#14152a);--k2:light-dark(#f8e5c6,#2a2533);--glow:light-dark(#fbe3ad,#e9d39a);--cl1:light-dark(#f4ece4,#3b3a52);--cl2:light-dark(#fff8ea,#8c84a0);--mt:light-dark(#c2c6e2,#262840);--mt2:light-dark(#d3c6dc,#322e46);--hl:light-dark(#dccfa9,#363729);--gnd:light-dark(#ede2cb,#38332c);--led:light-dark(#d6cbb8,#4a443b);--ledd:light-dark(#beb19b,#3a352e);--pch:light-dark(#fbf4e4,#cfc3a8);--pln:light-dark(#d9ccb2,#9f9479);--wax:light-dark(#cf9a9a,#b07b7f);--waxd:light-dark(#b07e80,#8c5f64);--brs:light-dark(#d4b778,#b39558);--brsd:light-dark(#b29653,#8a7140);--jar:light-dark(#f4ede3,#bdb6aa);--jard:light-dark(#c3b6a3,#8f887d);--oil:light-dark(#e7cf86,#cdb26a);--shd:light-dark(#cdbfa6,#221f1b)}
+.hero svg{display:block;width:100%;height:100%}
+.k1{stop-color:var(--k1)}.k2{stop-color:var(--k2)}
+.glow{fill:var(--glow)}.cl1{fill:var(--cl1)}.cl2{fill:var(--cl2)}.mt{fill:var(--mt)}.mt2{fill:var(--mt2)}.hl{fill:var(--hl)}.gnd{fill:var(--gnd)}
+.led{fill:var(--led)}.ledd{fill:var(--ledd)}.pch{fill:var(--pch)}.wax{fill:var(--wax)}.waxd{fill:var(--waxd)}.brs{fill:var(--brs)}.brsd{fill:var(--brsd)}.jar{fill:var(--jar)}.jard{fill:var(--jard)}.oil{fill:var(--oil)}.shd{fill:var(--shd);opacity:.75}
+.ray,.pln,.wxl{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ray{stroke:var(--glow);stroke-width:26;opacity:.16}.pln{stroke:var(--pln);stroke-width:2.5}.wxl{stroke:var(--waxd);stroke-width:2.5}
+.lab{font:italic 500 26px "Cormorant Garamond",Georgia,serif;fill:var(--ink);opacity:.78}
+</style>
+<header class="hero">
+<svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Watercolor painting: light breaking from behind a bank of clouds above layered hills at dawn; in the foreground, an alabaster flask of oil on the left and, on a stone ledge, a sheet of parchment with a wax seal pressed into it and the brass seal standing beside it.">
+<defs>
+<linearGradient id="skyh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="k1"/><stop offset="1" class="k2"/></linearGradient>
+<filter id="wc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".028" numOctaves="3" seed="21" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="5" result="g"/><feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.3 0 0 0 .05" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
+<filter id="wc2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="7" result="g"/><feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 0 0 0 .1" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
+</defs>
+<rect x="-40" y="-40" width="1280" height="720" fill="url(#skyh)"/>
+<g filter="url(#wc)">
+<circle class="glow" cx="600" cy="200" r="300" opacity=".2"/>
+<circle class="glow" cx="600" cy="200" r="170" opacity=".45"/>
+<circle class="glow" cx="600" cy="200" r="80" opacity=".7"/>
+</g>
+<path class="ray" d="M600 230L330 490M600 230L470 490M600 230L600 500M600 230L730 490M600 230L870 490"/>
+<g filter="url(#wc)">
+<path class="cl1" d="M250 280 C270 250 316 242 346 258 C364 230 412 224 440 246 C462 222 508 218 534 240 C556 222 600 220 624 240 C650 220 696 222 716 246 C744 226 792 230 808 258 C840 244 884 252 902 280 C928 282 950 296 948 312 H252 C236 302 236 288 250 280 Z"/>
+<path class="cl2" opacity=".9" d="M346 258 C364 230 412 224 440 246 C462 222 508 218 534 240 C556 222 600 220 624 240 C650 220 696 222 716 246 C744 226 792 230 808 258 C780 250 744 254 716 266 C690 248 648 248 624 264 C598 246 558 248 534 264 C508 248 470 248 440 268 C414 250 374 250 346 258 Z"/>
+<path class="mt" d="M-40 380C80 330 170 344 260 320S430 290 520 300C560 268 640 268 680 300C770 292 900 300 980 320S1140 330 1240 360V680H-40Z"/>
+<path class="mt2" d="M-40 432C110 404 220 414 340 400S540 418 620 420S840 398 980 410S1150 420 1240 414V680H-40Z"/>
+<path class="hl" d="M-40 486C140 466 300 476 460 470S760 480 900 468S1120 474 1240 470V680H-40Z"/>
+<path class="gnd" d="M-40 540C200 528 420 536 600 546S1000 532 1240 538V680H-40Z"/>
+</g>
+<g filter="url(#wc2)" transform="translate(372 600) scale(1.35) translate(-372 -600)">
+<ellipse class="shd" cx="372" cy="622" rx="66" ry="9"/>
+<path class="jar" d="M352 532h40c-2 8-6 12-10 14 22 10 30 32 26 52-3 14-14 24-36 24s-33-10-36-24c-4-20 4-42 26-52-4-2-8-6-10-14Z"/>
+<path class="jard" d="M362 546c-22 10-30 32-26 52 3 14 14 24 36 24-12-6-18-20-18-34 0-18 4-32 8-42Z" opacity=".9"/>
+<rect class="brsd" x="358" y="520" width="28" height="14" rx="5"/>
+<ellipse class="oil" cx="420" cy="626" rx="22" ry="5" opacity=".8"/>
+</g>
+<g transform="translate(800 600) scale(1.3) translate(-800 -600)">
+<g filter="url(#wc2)">
+<path class="led" d="M640 600C700 580 860 576 960 590L968 640H632Z"/>
+<path class="ledd" d="M632 622C700 610 860 608 968 616V650H632Z" opacity=".8"/>
+<path class="pch" d="M678 548L878 534C884 548 888 572 884 592L688 606C682 588 678 566 678 548Z"/>
+<circle class="waxd" cx="838" cy="572" r="25"/>
+<circle class="wax" cx="836" cy="569" r="21"/>
+<ellipse class="shd" cx="744" cy="566" rx="26" ry="6"/>
+<path class="brs" d="M730 566h28l-4-10h-20Z"/>
+<rect class="brsd" x="738" y="518" width="12" height="40" rx="5"/>
+<circle class="brs" cx="744" cy="512" r="12"/>
+</g>
+<path class="pln" d="M700 560L800 553M702 572L790 566M704 584L800 578"/>
+<path class="wxl" d="M836 556v26M823 569h26M827 560l18 18M845 560l-18 18"/>
+</g>
+<text class="lab" x="600" y="384" text-anchor="middle">the radiance of his glory · v. 3</text>
+<text class="lab" x="808" y="450" text-anchor="middle">the exact imprint · v. 3</text>
+<text class="lab" x="372" y="470" text-anchor="middle">the oil of gladness · v. 9</text>
+</svg>
+</header>
+
+<style>
+.top{padding-bottom:26px}
+.day{font-size:15px;color:var(--soft);margin:0 0 8px}
+.prog{height:6px;background:var(--line);border-radius:9px;margin:0 0 22px;overflow:hidden}
+.prog i{display:block;height:100%;width:7.7%;background:var(--acc);border-radius:9px}
+h1{font-size:clamp(44px,7vw,52px)}
+.lede{font:italic 500 clamp(22px,3.4vw,26px)/1.3 "Cormorant Garamond",Georgia,serif;margin:10px 0 12px}
+.meta{font-size:15px;color:var(--soft);margin:0}
+.toc{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,18px);border-block:1px solid var(--line);background:var(--grain),var(--bg);scrollbar-width:none}
+.toc a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px}
+.toc a:hover,.toc a:focus-visible{background:var(--gold);outline:none}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:5;justify-content:center;flex-wrap:wrap}}
+</style>
+<section class="band top"><div class="wrap">
+<p class="day">Lesson 1 · Tuesday, December 15 · Chapter 1 of 13</p>
+<div class="prog" role="img" aria-label="1 of 13 chapters"><i></i></div>
+<h1>Hebrews 1</h1>
+<p class="lede">God has spoken his last and best word, and that Word is a Son: the radiance of God’s glory, maker and heir of all things, seated because his work is finished.</p>
+<p class="meta">Full chapter below · 14 verses · about 30 minutes, plus a short reading each day</p>
+</div></section>
+<nav class="toc scroll" aria-label="Sections">
+<a href="#week">This week</a><a href="#text">Text</a><a href="#overview">Overview</a><a href="#structure">Structure</a><a href="#greek">Greek</a><a href="#ot">Old Testament</a><a href="#verses">Verses</a><a href="#better">Better</a><a href="#refs">Cross-refs</a><a href="#christ">Christ</a><a href="#apply">Apply</a><a href="#reflect">Reflect</a><a href="#pray">Pray</a><a href="#memorize">Memorize</a>
+</nav>
+
+<style>
+.days{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.days li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:4px 14px;background:var(--card);border-radius:18px 12px 20px 11px;padding:14px 16px}
+.days .d{font:600 22px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--acc)}
+.days .r{font-weight:600}
+.days .p{grid-column:2;font-size:15px;color:var(--soft);font-style:italic}
+@media(max-width:420px){.days li{grid-template-columns:minmax(0,1fr)}.days .p{grid-column:1}}
+</style>
+<section class="band wash" id="week" style="--c:var(--gold)"><div class="wrap">
+<h2>Through the week</h2>
+<p class="sub">A little each day, with one question to sit with.</p>
+<ol class="days">
+<li><span class="d">Sun</span><span class="r">Read all of Hebrews 1, the Overview and the Structure.</span><span class="p">What is the first thing this chapter makes you notice about Jesus?</span></li>
+<li><span class="d">Mon</span><span class="r">Verses 1–4, with Key words and the first half of Verse by verse.</span><span class="p">Which of the seven claims about the Son in verses 2–3 do you most need today?</span></li>
+<li><span class="d">Tue</span><span class="r">Verses 5–14, with the second half of Verse by verse.</span><span class="p">Why might it matter to you that Jesus is greater than any angel?</span></li>
+<li><span class="d">Wed</span><span class="r">Psalm 2 and 2 Samuel 7:8–16.</span><span class="p">How does God keep his promise to David in Jesus?</span></li>
+<li><span class="d">Thu</span><span class="r">Psalm 45 and Psalm 110, with Old Testament background.</span><span class="p">If Jesus is seated at God’s right hand now, what is he doing for you there?</span></li>
+<li><span class="d">Fri</span><span class="r">Psalm 102:25–27 and John 1:1–18, with Christ in the chapter and Application.</span><span class="p">What in your life feels like it is wearing out, and what does an unchanging Son mean for it?</span></li>
+<li><span class="d">Sat</span><span class="r">Reflection questions (answer them in the app), the prayer and the memory verse.</span><span class="p">Can you say Hebrews 1:3 from memory yet?</span></li>
+</ol>
+</div></section>
+
+<style>
+.txt{background:var(--card);border-radius:24px 16px 26px 14px;padding:clamp(20px,4vw,34px);box-shadow:0 1px 0 var(--line);font-size:18px;line-height:1.6}
+.txt h3{font-size:28px;margin:0 0 4px}.bk{font-size:14px;color:var(--soft);margin:0 0 20px}
+.v{margin:0 0 14px}.v span{display:block;padding-left:1.6em}.v span:first-child{padding-left:0}
+.v.q span{padding-left:1.6em}.v span.ni{padding-left:0}
+.v sup{color:var(--acc);font-size:13px;font-weight:600;margin-right:5px;line-height:0}
+.tn{font-size:15px;color:var(--soft);margin:18px 0 0}
+.vt{display:inline-flex;gap:2px;padding:4px;margin:0 0 18px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.vt button{font:600 15px/1 "Source Serif 4",Georgia,serif;min-height:44px;min-width:72px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--soft);cursor:pointer}
+.vt button[aria-pressed=true]{background:var(--acc);color:var(--card)}
+.vt button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+<section class="band" id="text"><div class="wrap">
+<h2>The text</h2>
+<p class="sub">King James Version or Berean Standard Bible, both public domain. Your ESV link is in the top bar. The indented lines are the chapter’s Old Testament quotations.</p>
+<div class="vt" role="group" aria-label="Translation"><button type="button" data-v="kjv" aria-pressed="true">KJV</button><button type="button" data-v="bsb" aria-pressed="false">BSB</button></div>
+<div class="txt">
+<div data-ver="kjv">
+<h3>Hebrews 1</h3>
+<p class="bk">King James Version · Hebrews 1:1–14</p>
+<p class="v"><span><sup>1</sup>God, who at sundry times and in divers manners spake in time past unto the fathers by the prophets,</span></p>
+<p class="v"><span><sup>2</sup>Hath in these last days spoken unto us by his Son, whom he hath appointed heir of all things, by whom also he made the worlds;</span></p>
+<p class="v"><span><sup>3</sup>Who being the brightness of his glory, and the express image of his person, and upholding all things by the word of his power, when he had by himself purged our sins, sat down on the right hand of the Majesty on high;</span></p>
+<p class="v"><span><sup>4</sup>Being made so much better than the angels, as he hath by inheritance obtained a more excellent name than they.</span></p>
+<p class="v"><span><sup>5</sup>For unto which of the angels said he at any time,</span><span>Thou art my Son, this day have I begotten thee?</span><span>And again, I will be to him a Father, and he shall be to me a Son?</span></p>
+<p class="v"><span><sup>6</sup>And again, when he bringeth in the firstbegotten into the world, he saith,</span><span>And let all the angels of God worship him.</span></p>
+<p class="v"><span><sup>7</sup>And of the angels he saith,</span><span>Who maketh his angels spirits, and his ministers a flame of fire.</span></p>
+<p class="v"><span><sup>8</sup>But unto the Son he saith,</span><span>Thy throne, O God, is for ever and ever:</span><span>a sceptre of righteousness is the sceptre of thy kingdom.</span></p>
+<p class="v q"><span><sup>9</sup>Thou hast loved righteousness, and hated iniquity;</span><span>therefore God, even thy God, hath anointed thee with the oil of gladness above thy fellows.</span></p>
+<p class="v"><span><sup>10</sup>And,</span><span>Thou, Lord, in the beginning hast laid the foundation of the earth;</span><span>and the heavens are the works of thine hands:</span></p>
+<p class="v q"><span><sup>11</sup>They shall perish; but thou remainest;</span><span>and they all shall wax old as doth a garment;</span></p>
+<p class="v q"><span><sup>12</sup>And as a vesture shalt thou fold them up, and they shall be changed:</span><span>but thou art the same, and thy years shall not fail.</span></p>
+<p class="v"><span><sup>13</sup>But to which of the angels said he at any time,</span><span>Sit on my right hand, until I make thine enemies thy footstool?</span></p>
+<p class="v"><span><sup>14</sup>Are they not all ministering spirits, sent forth to minister for them who shall be heirs of salvation?</span></p>
+</div>
+<div data-ver="bsb" hidden>
+<h3>The Supremacy of the Son</h3>
+<p class="bk">Berean Standard Bible · Hebrews 1:1–14</p>
+<p class="v"><span><sup>1</sup>On many past occasions and in many different ways, God spoke to our fathers through the prophets.</span></p>
+<p class="v"><span><sup>2</sup>But in these last days He has spoken to us by His Son, whom He appointed heir of all things, and through whom He made the universe.</span></p>
+<p class="v"><span><sup>3</sup>The Son is the radiance of God’s glory and the exact representation of His nature, upholding all things by His powerful word. After He had provided purification for sins, He sat down at the right hand of the Majesty on high.</span></p>
+<p class="v"><span><sup>4</sup>So He became as far superior to the angels as the name He has inherited is excellent beyond theirs.</span></p>
+<p class="v"><span><sup>5</sup>For to which of the angels did God ever say:</span><span>“You are My Son;</span><span>today I have become Your Father”?</span><span class="ni">Or again:</span><span>“I will be His Father,</span><span>and He will be My Son”?</span></p>
+<p class="v"><span><sup>6</sup>And again, when God brings His firstborn into the world, He says:</span><span>“Let all God’s angels worship Him.”</span></p>
+<p class="v"><span><sup>7</sup>Now about the angels He says:</span><span>“He makes His angels winds,</span><span>His servants flames of fire.”</span></p>
+<p class="v"><span><sup>8</sup>But about the Son He says:</span><span>“Your throne, O God, endures forever and ever,</span><span>and justice is the scepter of Your kingdom.</span></p>
+<p class="v q"><span><sup>9</sup>You have loved righteousness</span><span>and hated wickedness;</span><span>therefore God, Your God, has anointed You</span><span>above Your companions with the oil of joy.”</span></p>
+<p class="v"><span><sup>10</sup>And:</span><span>“In the beginning, O Lord, You laid the foundations of the earth,</span><span>and the heavens are the work of Your hands.</span></p>
+<p class="v q"><span><sup>11</sup>They will perish, but You remain;</span><span>they will all wear out like a garment.</span></p>
+<p class="v q"><span><sup>12</sup>You will roll them up like a robe;</span><span>like a garment they will be changed;</span><span>but You remain the same,</span><span>and Your years will never end.”</span></p>
+<p class="v"><span><sup>13</sup>Yet to which of the angels did God ever say:</span><span>“Sit at My right hand</span><span>until I make Your enemies</span><span>a footstool for Your feet”?</span></p>
+<p class="v"><span><sup>14</sup>Are not the angels ministering spirits sent to serve those who will inherit salvation?</span></p>
+</div>
+</div>
+<p class="tn" data-ver="kjv"><b>Reading alongside your ESV:</b> “At sundry times and in divers manners” (v. 1) is the ESV’s “at many times and in many ways.” “Brightness” and “express image of his person” (v. 3) are the ESV’s “radiance” and “exact imprint of his nature.” The KJV’s “by himself purged our sins” follows the later Greek manuscripts it was translated from; the ESV’s “making purification for sins” follows earlier ones, without “by himself” and “our.” “Spirits” (v. 7) and the ESV’s “winds” translate one Greek word, <i>pneumata</i>. In v. 12 the ESV adds “like a garment they will be changed,” found in early manuscripts, and “heirs of salvation” (v. 14) is the ESV’s “those who are to inherit salvation.”</p>
+<p class="tn" data-ver="bsb" hidden><b>Reading alongside your ESV:</b> “On many past occasions” (v. 1) is the ESV’s “at many times.” “Made the universe” (v. 2) is the ESV’s “created the world”; the Greek is literally “the ages,” all of time and everything in it. “Exact representation” and “His powerful word” (v. 3) are the ESV’s “exact imprint” and “the word of his power.” As in Psalm 2, “today I have become Your Father” (v. 5) is the ESV’s “today I have begotten you.” “Justice is the scepter” (v. 8) and “the oil of joy” (v. 9) are the ESV’s “the scepter of uprightness” and “the oil of gladness.”</p>
+</div></section>
+
+<style>
+.facts{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px 18px;margin:0 0 20px}
+.facts dt{color:var(--soft);font-size:15px;padding-top:2px}.facts dd{margin:0}
+@media(max-width:520px){.facts{grid-template-columns:minmax(0,1fr);gap:2px}.facts dd{margin-bottom:12px}}
+</style>
+<section class="band wash" id="overview" style="--c:var(--sky)"><div class="wrap">
+<h2>Overview</h2>
+<p class="sub">A sermon about Jesus, sent to tired believers.</p>
+<dl class="facts">
+<dt>Title</dt><dd>“To the Hebrews.” The title is not part of the letter itself, but it was attached very early; the oldest surviving copy, from around AD 200, already carries it.</dd>
+<dt>Author</dt><dd>Unknown. The letter never names its writer. Paul, Barnabas, Apollos, Luke and Priscilla have all been suggested. In the third century, Origen concluded that only God knows who wrote it, and most scholars today agree the question can’t be settled.</dd>
+<dt>Readers</dt><dd>A congregation of mostly Jewish believers who had heard the gospel from eyewitnesses (2:3) and had once suffered bravely for it (10:32–34). Now they are weary, and some are tempted to drift back from Christ. Many think they lived in or near Rome (13:24).</dd>
+<dt>Date</dt><dd>Probably before AD 70, when the temple was destroyed. The writer speaks of the sacrifices as if they were still being offered (8:13; 10:1–2).</dd>
+<dt>Genre</dt><dd>A sermon sent as a letter. The writer calls it a “word of exhortation” (13:22), the same phrase Acts 13:15 uses for a synagogue sermon. It opens without a greeting and closes like a letter.</dd>
+</dl>
+<p>Hebrews is written in some of the most polished Greek in the New Testament, and it works by preaching through Old Testament passages, then urging the listeners to respond. Its one great theme is that Jesus is better: better than the prophets, the angels, Moses, Joshua and every priest, with a better covenant, a better sacrifice and a better hope. Chapter 1 sets that theme in motion. Before the writer warns or encourages anyone, he simply shows them the Son.</p>
+</div></section>
+
+<style>
+.bar{display:flex;gap:5px;height:48px;margin:4px 0 26px}
+.bar span{display:flex;align-items:center;justify-content:center;font-size:14px;white-space:nowrap;border-radius:16px 10px 18px 9px;color:var(--ink);overflow:hidden}
+.c1{background:light-dark(#e5d3a4,#6a5b35)}.c2{background:light-dark(#efc9a4,#6e5240)}.c3{background:light-dark(#bec3e2,#454a72)}.c4{background:light-dark(#c9d8cf,#3f5248)}
+.moves{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.moves li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px}
+.moves i{width:14px;height:14px;border-radius:50% 45% 55% 50%;margin-top:7px}
+.moves b{font:600 23px/1.2 "Cormorant Garamond",Georgia,serif}.moves small{color:var(--soft);font-size:15px;margin-left:6px}
+</style>
+<section class="band" id="structure"><div class="wrap">
+<h2>Structure</h2>
+<p class="sub">An overture about the Son, then seven Scriptures to prove it.</p>
+<div class="bar" role="img" aria-label="Four parts, sized by length: verses 1 to 2a, 2b to 4, 5 to 13, and 14"><span class="c1" style="flex:1.6">1–2a</span><span class="c2" style="flex:2.4">2b–4</span><span class="c3" style="flex:9">vv. 5–13</span><span class="c4" style="flex:1.3">14</span></div>
+<ul class="moves">
+<li><i class="c1"></i><div><b>God has spoken</b><small>vv. 1–2a</small><br>Then, in many pieces through the prophets; now, finally, in a Son.</div></li>
+<li><i class="c2"></i><div><b>Who the Son is</b><small>vv. 2b–4</small><br>Seven claims, from creation to his throne, and a name greater than the angels’.</div></li>
+<li><i class="c3"></i><div><b>Seven Scriptures</b><small>vv. 5–13</small><br>A chain of Old Testament quotations, set Son against angels, that ends where verse 3 ended: at God’s right hand.</div></li>
+<li><i class="c4"></i><div><b>The angels’ job</b><small>v. 14</small><br>Servants sent to help those who will inherit salvation.</div></li>
+</ul>
+</div></section>
+
+<style>
+.kw{background:var(--card);border-radius:22px 16px 24px 14px;padding:20px 22px 22px;margin-bottom:16px;box-shadow:0 1px 0 var(--line)}
+.kh{display:flex;justify-content:space-between;align-items:center;gap:6px 16px;flex-wrap:wrap;border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:14px}
+.kh .gr{font-size:clamp(26px,5vw,32px);line-height:1.2;color:var(--acc)}
+.tr{font:italic 600 24px/1.1 "Cormorant Garamond",Georgia,serif;display:block}.sn{font-size:14px;color:var(--soft)}
+.kw dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 16px;margin:0}
+.kw dt{color:var(--soft);font-size:15px;padding-top:2px}.kw dd{margin:0}
+@media(max-width:520px){.kw{padding:18px}.kw dl{grid-template-columns:minmax(0,1fr);gap:0}.kw dd{margin-bottom:10px}}
+</style>
+<section class="band wash" id="greek" style="--c:var(--heath)"><div class="wrap">
+<h2>Key words (Greek)</h2>
+<p class="sub">Five words that carry the chapter.</p>
+
+<article class="kw"><div class="kh"><div><span class="tr">polymerōs kai polytropōs</span><span class="sn">Strong’s G4181, G4187</span></div><span class="gr" lang="grc">πολυμερῶς καὶ πολυτρόπως</span></div>
+<dl><dt>Meaning</dt><dd>“In many parts and in many ways”: piece by piece, and by many different means.</dd>
+<dt>ESV</dt><dd>“at many times and in many ways” (v. 1)</dd>
+<dt>Why it matters</dt><dd>Both words appear only here in the New Testament. God’s earlier word came in portions over centuries, through law, history, psalm and prophecy, and in many modes: dreams, visions, events, writings. Every piece was true, but none was the whole. The sentence opens with a run of “p” sounds in Greek (<i>polymerōs, polytropōs, palai, patrasin, prophētais</i>), a preacher’s flourish. The contrast is not true against false; it is partial against final.</dd></dl></article>
+
+<article class="kw"><div class="kh"><div><span class="tr">klēronomos</span><span class="sn">Strong’s G2818</span></div><span class="gr" lang="grc">κληρονόμος</span></div>
+<dl><dt>Meaning</dt><dd>Heir, one who receives an inheritance. The related verb <i>klēronomeō</i> (G2816) means “to inherit.”</dd>
+<dt>ESV</dt><dd>“heir of all things” (v. 2)</dd>
+<dt>Why it matters</dt><dd>The idea runs through the chapter: the Son is heir of all things (v. 2, echoing Psalm 2:8), he has “inherited” a greater name (v. 4), and the angels serve those who will “inherit salvation” (v. 14). An inheritance is received, never earned; it comes because of whose child you are. In Christ, believers become “fellow heirs” with him (Rom 8:17).</dd></dl></article>
+
+<article class="kw"><div class="kh"><div><span class="tr">apaugasma</span><span class="sn">Strong’s G541</span></div><span class="gr" lang="grc">ἀπαύγασμα</span></div>
+<dl><dt>Meaning</dt><dd>Radiance, the brightness that shines out from a source of light. Some read it as a reflected brightness instead.</dd>
+<dt>ESV</dt><dd>“the radiance of the glory of God” (v. 3)</dd>
+<dt>Why it matters</dt><dd>Another word found only here in the New Testament. The Jewish book Wisdom of Solomon used it of God’s wisdom, “a radiance of eternal light” (Wis 7:26); Hebrews says it of a person. The sun is never without its rays, and the rays are the sun reaching us. The church later confessed the Son as “Light from Light” in the Nicene Creed: not a lesser light, but God’s own glory shining toward us.</dd></dl></article>
+
+<article class="kw"><div class="kh"><div><span class="tr">charaktēr</span><span class="sn">Strong’s G5481</span></div><span class="gr" lang="grc">χαρακτήρ</span></div>
+<dl><dt>Meaning</dt><dd>An engraved stamp, or the exact impression it leaves, as on a coin or in sealing wax. Our word “character” comes from it.</dd>
+<dt>ESV</dt><dd>“the exact imprint of his nature” (v. 3)</dd>
+<dt>Why it matters</dt><dd>Found only here in the New Testament, it is paired with <i>hypostasis</i> (G5287), “nature” or “essential being.” Every line of the seal shows up in the wax. The Son is not a rough likeness of God but the perfect expression of who God is (John 14:9). Watch for <i>hypostasis</i> again: in 3:14 it is our “confidence,” and in 11:1 the “assurance” of faith.</dd></dl></article>
+
+<article class="kw"><div class="kh"><div><span class="tr">katharismos</span><span class="sn">Strong’s G2512</span></div><span class="gr" lang="grc">καθαρισμός</span></div>
+<dl><dt>Meaning</dt><dd>Cleansing, purification; the removal of what defiles.</dd>
+<dt>ESV</dt><dd>“making purification for sins” (v. 3)</dd>
+<dt>Why it matters</dt><dd>This is priest language, the language of the Day of Atonement (Lev 16:30), and it plants the theme chapters 7–10 will unfold. In Greek the phrase describes a single completed act, and the next words are “he sat down.” Priests in the tabernacle never sat; there was no chair, because the work was never done (10:11–12). The Son sat down because his was.</dd></dl></article>
+</div></section>
+
+<style>
+.pill{display:inline-block;background:var(--card);border-radius:20px;padding:10px 16px;font-size:15px;margin:0 0 22px}
+.otq{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:8px;counter-reset:q}
+.otq li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 12px;background:var(--card);border-radius:16px 11px 18px 10px;padding:12px 14px;counter-increment:q}
+.otq li::before{content:counter(q);grid-row:span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink);font:600 18px/1 "Cormorant Garamond",Georgia,serif}
+.otq b{font-weight:600}.otq small{grid-column:2;color:var(--soft);font-size:14px}
+.gk{margin:0 0 20px}
+.gk h3{font-size:27px;font-weight:600;margin-bottom:4px;overflow-wrap:anywhere}.gk h3 span{color:var(--acc);font-family:"Source Serif 4",Georgia,serif;font-size:21px;font-weight:400;margin-right:8px}
+</style>
+<section class="band" id="ot"><div class="wrap">
+<h2>Old Testament background</h2>
+<p class="sub">Seven quotations in ten verses, read from the Greek Old Testament.</p>
+<p class="pill">Hebrews quotes the Septuagint (LXX), the Greek translation of the Old Testament its readers used. Most psalm numbers in the LXX run one lower than in English Bibles.</p>
+<ol class="otq">
+<li><b>Psalm 2:7</b><small>v. 5a · “You are my Son” · LXX Psalm 2</small></li>
+<li><b>2 Samuel 7:14</b><small>v. 5b · “I will be to him a father” · also 1 Chronicles 17:13</small></li>
+<li><b>Deuteronomy 32:43</b><small>v. 6 · “Let all God’s angels worship him” · Greek version; compare Psalm 97:7</small></li>
+<li><b>Psalm 104:4</b><small>v. 7 · angels made winds and fire · LXX Psalm 103</small></li>
+<li><b>Psalm 45:6–7</b><small>vv. 8–9 · “Your throne, O God” · LXX Psalm 44</small></li>
+<li><b>Psalm 102:25–27</b><small>vv. 10–12 · “You, Lord, laid the foundation” · LXX Psalm 101</small></li>
+<li><b>Psalm 110:1</b><small>v. 13 · “Sit at my right hand” · LXX Psalm 109</small></li>
+</ol>
+<div class="gk"><h3><span lang="grc">προσκυνησάτωσαν</span> proskynēsatōsan</h3>
+<p>“Let them worship” (v. 6). The line comes from the end of Moses’ song in the Greek version of Deuteronomy 32:43. The traditional Hebrew text doesn’t have it, but a Hebrew copy among the Dead Sea Scrolls does, and the ESV’s Deuteronomy follows that scroll (“bow down to him, all gods”). In Moses’ song, the one worshiped is the LORD himself. Hebrews hears the same command spoken about the Son.</p></div>
+<div class="gk"><h3><span lang="grc">πνεύματα</span> pneumata</h3>
+<p>“Winds” or “spirits” (v. 7). Both the Greek word and the Hebrew behind it can mean either. Psalm 104 pictures God using wind and fire as his messengers; Hebrews draws the point that angels are servants God shapes for his tasks, as changeable as wind and flame. The Son, by contrast, has a throne forever (v. 8) and remains the same (v. 12).</p></div>
+<div class="gk"><h3><span lang="grc">ὁ θρόνος σου ὁ θεός</span> ho thronos sou ho theos</h3>
+<p>“Your throne, O God” (v. 8). Psalm 45 is a royal wedding song, and here the king is boldly addressed as God. Some translators soften it to “your divine throne,” but the Greek Hebrews quotes, like most English versions, reads it as an address. Hebrews takes it at full strength: the Son is called God. Verse 9 then says “God, your God, has anointed you,” so the Son is God and yet distinct from the Father, a glimpse of what the church would later describe as the Trinity.</p></div>
+<div class="gk"><h3><span lang="grc">κύριε</span> kyrie</h3>
+<p>“O Lord” (v. 10). Psalm 102 praises the LORD as Creator, and the Greek version names him “Lord” at the start of verse 25. In that version the verses just before also read differently, as God answering the suffering psalmist, which may help explain how early Christians heard these words as God speaking to his Son. Hebrews hands the Son the work of creation and the eternity of God.</p></div>
+<div class="gk"><h3><span lang="grc">κάθου ἐκ δεξιῶν μου</span> kathou ek dexiōn mou</h3>
+<p>“Sit at my right hand” (v. 13). Psalm 110:1 is the Old Testament verse most quoted or echoed in the New Testament. Jesus himself raised it (Mark 12:35–37), and Peter preached it at Pentecost (Acts 2:34–36). It frames the chapter: verse 3 already said he “sat down at the right hand,” and verse 13 gives the Scripture behind it.</p></div>
+</div></section>
+
+<style>
+.part{margin-bottom:34px}.part h3{font-size:clamp(26px,4vw,30px);margin:0 0 14px}.part h3 small{font-size:.7em;color:var(--soft);font-weight:500;margin-left:8px}
+.brk{display:grid;gap:10px;margin:4px 0 18px}
+.brk div{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:center;gap:6px}
+.brk span{background:var(--card);border-radius:14px 10px 16px 9px;padding:10px 12px;font-size:15px;line-height:1.35}
+.brk span small{display:block;color:var(--acc);font-weight:600;font-size:13px}
+.brk b{text-align:center;color:var(--soft);font-weight:400}
+.cap{font-size:15px;color:var(--soft);font-style:italic;margin:0 0 18px}
+.seven{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:6px;counter-reset:s}
+.seven li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--card);border-radius:14px 10px 16px 9px;padding:9px 12px;font-size:16px;counter-increment:s}
+.seven li::before{content:counter(s);color:var(--acc);font:600 20px/1 "Cormorant Garamond",Georgia,serif;text-align:center}
+.seven small{font-size:13px;color:var(--soft);text-align:end}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 8px}
+.vs>div{background:var(--card);border-radius:18px 12px 20px 11px;padding:14px 14px 10px}
+.vs h4{margin:0 0 8px;font:600 22px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--acc)}
+.vs ul{list-style:none;padding:0;margin:0}.vs li{font-size:15px;line-height:1.35;margin-bottom:8px}.vs li small{display:block;color:var(--soft);font-size:13px}
+@media(max-width:340px){.vs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band wash" id="verses" style="--c:var(--gold)"><div class="wrap">
+<h2>Verse by verse</h2>
+<p class="sub">From the prophets to the throne.</p>
+
+<div class="part"><h3>God has spoken<small>vv. 1–2a</small></h3>
+<p>Hebrews doesn’t open with a greeting. It opens with God speaking. The whole letter assumes that God is a God who talks to his people, and the first sentence lays the old and the new side by side:</p>
+<div class="brk" role="img" aria-label="Then and now: long ago, in these last days; to our fathers, to us; by the prophets, by his Son; at many times and in many ways, one final word"><div><span><small>then</small>“long ago”</span><b>→</b><span><small>now</small>“in these last days”</span></div><div><span><small>to</small>our fathers</span><b>→</b><span><small>to</small>us</span></div><div><span><small>through</small>the prophets</span><b>→</b><span><small>through</small>a Son</span></div><div><span><small>how</small>in many pieces and ways</span><b>→</b><span><small>how</small>one final word</span></div></div>
+<p class="cap">The same God speaks in both columns. What changes is the messenger.</p>
+<p>“In these last days” is an Old Testament phrase for the time when God would finally act (Isa 2:2). For Hebrews, the last days began when the Son arrived, and we are living in them now (compare Acts 2:16–17). In Greek, verse 2 says literally that God has spoken “in Son,” with no “his” and no “the.” The stress falls on what kind of messenger this is: not another servant, but a Son. A prophet carries the word; the Son is the Word (John 1:1, 14).</p></div>
+
+<div class="part"><h3>Who the Son is<small>vv. 2b–4</small></h3>
+<p>Then comes one of the richest sentences in the Bible. In just over a verse, the writer says seven things about the Son:</p>
+<ol class="seven">
+<li>appointed heir of all things<small>v. 2</small></li>
+<li>the one through whom God made the world<small>v. 2</small></li>
+<li>the radiance of God’s glory<small>v. 3</small></li>
+<li>the exact imprint of God’s nature<small>v. 3</small></li>
+<li>the one who upholds the universe by his word<small>v. 3</small></li>
+<li>the one who made purification for sins<small>v. 3</small></li>
+<li>the one who sat down at God’s right hand<small>v. 3</small></li>
+</ol>
+<p class="cap">Heir and Creator: the end and the beginning of all things. Radiance and imprint: who he is. Sustainer: what he does every moment. Purifier and seated King: what he has done, once, and where he is now.</p>
+<p>Notice how the list moves. It begins before time, with the Son as Creator, and ends after the cross, with the Son enthroned. It also shows him in the three roles of Israel’s great leaders: the <b>prophet</b> through whom God speaks (v. 2), the <b>priest</b> who cleanses from sin (v. 3), and the <b>king</b> who sits on the throne (v. 3). Each will get chapters of its own later in the letter.</p>
+<p>“Upholds” is present tense. The Son didn’t make the universe and step back; he carries it, moment by moment, “by the word of his power.” The same voice that spoke creation into being keeps it going, and that voice is the one Hebrews urges us to listen to.</p>
+<p>The cross is in this sentence too, though briefly: “after making purification for sins.” The one who holds up the universe stooped to wash his people clean. Then “he sat down.” The posture is the point. His work of cleansing doesn’t need to be repeated, topped up or completed by us. “The Majesty on high” is a reverent way of saying “God” without saying the name.</p>
+<p>Verse 4 closes the sentence by comparing the Son with angels, and here the first “better” of the letter appears (the ESV renders it “superior”). The “name” he inherited is the title verse 5 announces: Son.</p></div>
+
+<div class="part"><h3>Why angels?<small>v. 4</small></h3>
+<p>Why would the writer spend most of a chapter proving Jesus is greater than angels? Most likely because of the law. Jewish tradition taught that God gave the law at Sinai through angels, and the New Testament says so too (Acts 7:53; Gal 3:19; Heb 2:2). If the old word came through angels, a word through the Son is greater still, and next week’s warning depends on that (2:1–4). Some readers may also have been drawn to honor angels too highly (compare Col 2:18). Angels are real and wonderful, but they are servants. The Son is the one they worship.</p></div>
+
+<div class="part"><h3>Seven Scriptures<small>vv. 5–14</small></h3>
+<p>Now the writer proves his point the way a Jewish preacher would: with Scripture, seven texts strung together, each answering an implied question. The chain sets angels and the Son side by side:</p>
+<div class="vs" role="img" aria-label="Angels compared with the Son. Angels: worship him, verse 6; are made winds and flames, verse 7; are ministering spirits sent to serve, verse 14. The Son: is called my Son, verse 5; has a throne forever, verse 8; is anointed above his companions, verse 9; laid the foundation of the earth and remains, verses 10 to 12; sits at God's right hand, verse 13."><div><h4>The angels</h4><ul><li>worship him<small>v. 6</small></li><li>are made winds and flames of fire<small>v. 7</small></li><li>are sent out to serve<small>v. 14</small></li></ul></div><div><h4>The Son</h4><ul><li>is called “my Son”<small>v. 5</small></li><li>has a throne forever<small>v. 8</small></li><li>is anointed above his companions<small>v. 9</small></li><li>made the earth and remains<small>vv. 10–12</small></li><li>sits at God’s right hand<small>v. 13</small></li></ul></div></div>
+<p class="cap">Servants on one side, a King on the other.</p>
+<p><b>The Son’s name (v. 5).</b> Two promises about David’s royal son. In Psalm 2, God crowns his King with “You are my Son, today I have begotten you” (see Lesson 2 of the Psalms study). In 2 Samuel 7, God promises David a descendant: “I will be to him a father.” The Bible sometimes calls angels “sons of God” as a group (Job 1:6), but God never singled out one angel and said, “You are my Son.” “Today” is debated. Some read it as the Son’s eternal relationship with the Father; others as his enthronement, which Paul ties to the resurrection (Acts 13:33). Either way, it is the language of a King being installed.</p>
+<p><b>The firstborn (v. 6).</b> “Firstborn” (<i>prōtotokos</i>, G4416) means the heir with first rank, as God calls Israel his firstborn (Exod 4:22) and promises David’s heir that rank (Ps 89:27). When God brings this Son “into the world,” whether at his birth, his resurrection or his return (readers differ), all God’s angels are told to worship him. Only God may be worshiped (Matt 4:10), so this is a claim about who Jesus is.</p>
+<p><b>Servants and a throne (vv. 7–9).</b> Angels are like wind and fire: powerful, swift, and shaped by God for whatever task he gives. The Son is addressed as God, with a throne that lasts “forever and ever” and a scepter of uprightness. He loves righteousness and hates wickedness, and God has anointed him “with the oil of gladness.” The anointing makes him the Messiah, which means “Anointed One,” and the gladness hints at the joy set before him (12:2).</p>
+<p><b>The Creator who remains (vv. 10–12).</b> These verses go back to verse 2: the Son made the world. Then they look ahead. The heavens and earth will wear out like an old garment, and he will roll them up like a robe and change them. But “you are the same, and your years will have no end.” The letter will close on the same note: “Jesus Christ is the same yesterday and today and forever” (13:8).</p>
+<p><b>Seated, and serving us (vv. 13–14).</b> The chain ends where verse 3 ended: “Sit at my right hand.” No angel was ever invited to sit. Angels stand and serve, and verse 14 says whom they serve: “those who are to inherit salvation.” The mighty beings of verse 7 are sent to help ordinary believers. The chapter that began with the Son’s glory ends with care for us.</p></div>
+</div></section>
+
+<style>
+.bt{background:var(--card);border-radius:22px 16px 24px 14px;padding:18px 20px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.dots li{display:grid;place-items:center;min-width:46px;height:30px;padding:0 8px;border-radius:999px;border:1px dashed var(--line);color:var(--soft);font-size:13px}
+.dots li.on{background:var(--acc);border:0;color:var(--card);font-weight:600}
+.bt p{margin:0}.bt b{font:600 24px/1.15 "Cormorant Garamond",Georgia,serif}
+</style>
+<section class="band" id="better"><div class="wrap">
+<h2>Better than</h2>
+<p class="sub">“Better” appears 13 times in Hebrews, one for each week. We’ll collect them as we go.</p>
+<div class="bt">
+<ol class="dots" aria-label="The 13 uses of better in Hebrews; this week is the first"><li class="on">1:4</li><li>6:9</li><li>7:7</li><li>7:19</li><li>7:22</li><li>8:6</li><li>8:6</li><li>9:23</li><li>10:34</li><li>11:16</li><li>11:35</li><li>11:40</li><li>12:24</li></ol>
+<p><b>1 of 13 · Better than the angels</b></p>
+<p>The Son has become “as much superior to angels as the name he has inherited is more excellent than theirs” (1:4). The word is <i>kreittōn</i> (G2909), “better” or “greater,” and the ESV’s “superior.”</p>
+</div>
+</div></section>
+
+<style>
+.refs h3{font-size:26px;margin:0 0 10px}
+.refs ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px}
+.refs li b{color:var(--acc);display:block;font-size:16px}
+</style>
+<section class="band wash refs" id="refs" style="--c:var(--sky)"><div class="wrap">
+<h2>Cross-references</h2>
+<p class="sub">The same Son, across the whole Bible.</p>
+<h3>Old Testament</h3>
+<ul>
+<li><b>Deuteronomy 18:15–18</b>God promises a prophet like Moses and tells Israel, “it is to him you shall listen.”</li>
+<li><b>2 Samuel 7:12–16</b>God promises David a son whose throne will last forever, the root of v. 5.</li>
+<li><b>Psalm 2</b>The nations rage, and God installs his King on Zion: “You are my Son.”</li>
+<li><b>Psalm 110:1–4</b>David’s Lord is seated at God’s right hand and named a priest forever, the text Hebrews returns to most.</li>
+<li><b>Proverbs 8:22–31</b>Wisdom is pictured beside God at creation, language Hebrews 1 echoes and surpasses in the Son.</li>
+<li><b>Isaiah 9:6–7</b>A Son given, called Mighty God, ruling on David’s throne forever.</li>
+</ul>
+<h3>New Testament</h3>
+<ul>
+<li><b>John 1:1–3, 14, 18</b>The Word was God, all things were made through him, and he has made the Father known.</li>
+<li><b>Colossians 1:15–20</b>The image of the invisible God, creator and sustainer of all things, who made peace by the blood of his cross.</li>
+<li><b>Philippians 2:9–11</b>God has given Jesus the name above every name, and every knee will bow.</li>
+<li><b>Mark 12:35–37</b>Jesus himself asks how David’s son can also be David’s Lord, quoting Psalm 110:1.</li>
+<li><b>Acts 2:32–36</b>At Pentecost, Peter proclaims the risen Jesus seated at God’s right hand.</li>
+<li><b>Matthew 17:5</b>At the transfiguration, the Father says, “This is my beloved Son… listen to him.”</li>
+<li><b>Revelation 5:11–12</b>Countless angels worship the Lamb who was slain.</li>
+<li><b>1 Peter 1:12</b>The gospel is a mystery “into which angels long to look.”</li>
+</ul>
+</div></section>
+
+<section class="band" id="christ"><div class="wrap">
+<h2>Christ in the chapter</h2>
+<p class="sub">Every verse here is about him.</p>
+<p><b>God’s final word.</b> All the Old Testament promises, pictures and prophets were true words from God, but partial ones. In Jesus, God has said everything he means to say about salvation. There is no newer revelation to wait for; there is the Son to listen to. That is why the rest of Hebrews keeps saying “today, if you hear his voice” (3:7).</p>
+<p><b>Truly God.</b> Hebrews 1 is one of the clearest places in the Bible where Jesus is shown to be God: he shines with God’s own glory, bears God’s exact imprint, created and sustains all things, receives the worship that belongs to God alone, is addressed as “God,” and never changes. When we look at Jesus, we are not looking at a messenger who points away from himself to God. We are seeing God.</p>
+<p><b>The finished work.</b> The center of the chapter is a cleansing and a seat. Jesus made purification for sins, once, and sat down. Nothing is left for us to add. This is the heart of the gospel Hebrews preaches: we are made clean not by our efforts or our record, but by what the Son has already done (10:10, 14). Salvation is his gift, received by faith, “not a result of works” (Eph 2:8–9).</p>
+<p><b>The heir who shares.</b> The Son is heir of all things, and the chapter ends with those “who are to inherit salvation.” The King on the throne doesn’t keep his inheritance to himself. Those who trust him are brought into his family and share in what is his (Rom 8:17; Heb 2:10–11).</p>
+</div></section>
+
+<style>
+.app{display:grid;gap:18px;margin:0 0 8px}
+.app div{background:var(--card);border-radius:20px 14px 22px 12px;padding:18px 20px}
+.app b{font:600 24px/1.15 "Cormorant Garamond",Georgia,serif;display:block;margin-bottom:6px}
+.app p{margin:0}
+.qs{list-style:none;padding:0;margin:0}
+.qs li{margin-bottom:22px;font-size:18px}
+.qs li::after{content:"";display:block;height:58px;margin-top:6px;background:repeating-linear-gradient(transparent 0 28px,var(--line) 28px 29px)}
+</style>
+<section class="band" id="apply" style="padding-top:0"><div class="wrap">
+<h2>Application</h2>
+<p class="sub">Three ways to live under God’s final word this week.</p>
+<div class="app">
+<div><b>Give the Son the first word</b><p>Many voices compete to tell us who we are and what matters: feeds, opinions, pressure, our own fears. God has already spoken his final word. This week, open the day with the reading plan above before you open anything else, even for five minutes. Let the Son speak first.</p></div>
+<div><b>Look at the seated Savior</b><p>When guilt comes back for something you have already confessed, picture verse 3: he made purification for sins and sat down. You don’t need to make yourself clean again or earn your way back. Thank him that the work is finished, and let your obedience grow out of that rest, not out of fear (1 John 1:9; Rom 8:1).</p></div>
+<div><b>Hold on to what doesn’t wear out</b><p>Friendships shift, plans change, and seasons of life end. Verses 10–12 say that even the heavens will wear out like a coat, but the Son stays the same. Name one thing that feels unstable right now, and pray verse 12 over it.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="reflect" style="padding-top:0"><div class="wrap">
+<h2>Reflect</h2>
+<p class="sub">For journaling or discussion.</p>
+<ul class="qs">
+<li>What voices compete with God’s final word in my life right now, and what would it look like to give the Son the first word each day this week?</li>
+<li>Of the seven things verses 2–3 say about Jesus, which one is hardest for me to believe, or most comforting right now? Why?</li>
+<li>Where am I still living as if Jesus were standing instead of seated, trying to add something to the cleansing he already finished?</li>
+</ul>
+</div></section>
+
+<style>
+.prayer{font:italic 400 19px/1.7 "Source Serif 4",Georgia,serif;max-width:620px;margin:0 auto}
+.prayer p:last-child{font-style:normal;font-weight:600;margin:0}
+</style>
+<section class="band wash" id="pray" style="--c:var(--heath)"><div class="wrap">
+<h2>Prayer</h2>
+<p class="sub">From the chapter’s own words.</p>
+<div class="prayer">
+<p>God our Father, thank you that you are a God who speaks. You spoke to your people through the prophets, and now you have spoken to us in your Son. Forgive me for listening to so many other voices first.</p>
+<p>Jesus, you are the radiance of the Father’s glory and the exact imprint of his nature. You made all things and you hold them together now. You made purification for my sins and sat down, and I trust your finished work, not my own. When everything around me changes and wears out, keep me resting in you, the One who remains the same.</p>
+<p>In Jesus’ name, amen.</p>
+</div>
+</div></section>
+
+<style>
+.mv{font:italic 500 clamp(28px,5vw,38px)/1.25 "Cormorant Garamond",Georgia,serif;margin:6px 0 12px}
+.ref{color:var(--soft);margin:0 0 18px}
+#copyv{font:inherit;font-size:16px;min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer}
+#copyv:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#copys{font-size:15px;color:var(--soft);margin:10px 0 0;min-height:1.5em}
+</style>
+<section class="band wash" id="memorize" style="--c:var(--gold)"><div class="wrap">
+<h2>Memory verse</h2>
+<p class="mv" id="mv">“He is the radiance of the glory of God and the exact imprint of his nature, and he upholds the universe by the word of his power. After making purification for sins, he sat down at the right hand of the Majesty on high.”</p>
+<p class="ref">Hebrews 1:3 (ESV)</p>
+<button type="button" id="copyv">Copy verse</button>
+<p id="copys" aria-live="polite"></p>
+</div></section>
+
+<style>
+.next{background:var(--card);border-radius:22px 16px 24px 14px;padding:20px 22px;margin-bottom:22px}
+.next b{font:600 28px/1.1 "Cormorant Garamond",Georgia,serif;display:block;margin-bottom:6px}
+.next p{margin:0}
+.fine{font-size:14px;color:var(--soft);margin:0}
+</style>
+<footer class="band"><div class="wrap">
+<div class="next"><p class="fine">Next Sunday</p><b>Hebrews 2, our pioneer and brother</b><p>Don’t drift: the Son who is higher than the angels became lower than them for a little while, to taste death for us and call us his brothers and sisters.</p></div>
+<p class="fine">Full chapter text: King James Version (public domain outside the UK) and the Berean Standard Bible (BSB), dedicated to the public domain. Short phrases quoted elsewhere are from the ESV® Bible, © 2001 by Crossway. Word numbers follow Strong’s Concordance.</p>
+</div></footer>
+
+<script>
+{
+const b=document.getElementById('copyv'),s=document.getElementById('copys');
+b.addEventListener('click',async()=>{
+const t=document.getElementById('mv').textContent.trim()+' Hebrews 1:3 (ESV)';
+try{await navigator.clipboard.writeText(t);s.textContent='Copied. Paste it somewhere you’ll see it today.'}
+catch(e){s.textContent='Copy isn’t available here. Press and hold the verse to copy it.'}
+});
+const setV=(v,save)=>{
+if(v!=='kjv'&&v!=='bsb')return;
+document.querySelectorAll('[data-ver]').forEach(el=>{el.hidden=el.dataset.ver!==v});
+document.querySelectorAll('.vt button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v===v)));
+if(save){try{localStorage.setItem('psalms.version',v)}catch(e){}try{window.parent.postMessage({psalmVersionSet:v},'*')}catch(e){}}
+};
+try{const sv=localStorage.getItem('psalms.version');if(sv)setV(sv,false)}catch(e){}
+document.querySelectorAll('.vt button').forEach(x=>x.addEventListener('click',()=>setV(x.dataset.v,true)));
+window.addEventListener('message',e=>{
+if(e.source!==window.parent||!e.data)return;
+if('psalmTheme' in e.data){const r=document.documentElement,t=e.data.psalmTheme;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme}
+if(e.data.psalmVersion)setV(e.data.psalmVersion,false);
+});
+}
+</script>
+<script>
+/* Group-study bridge: verse bubbles, section bubbles and reflection buttons. The app frame owns the posts; this page only shows counts and asks it to open a thread. */
+{
+const root=document.documentElement;
+const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H10l-4.5 3.5V15.5H4Z"/></svg>';
+const st=document.createElement('style');
+st.textContent='.vc,.qb,.hint{display:none}'
++'.talk-on .vc{display:inline-flex;align-items:center;gap:3px;vertical-align:-3px;margin-left:6px;height:26px;padding:0 7px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--acc);font:600 13px/1 "Source Serif 4",Georgia,serif;cursor:pointer;opacity:.5;position:relative}'
++'.talk-on .vc::after{content:"";position:absolute;inset:-9px -6px}'
++'.talk-on .vc.has{opacity:1;border-color:var(--line);background:var(--bg)}.talk-on .vc:hover{opacity:1}'
++'.talk-on h2 .vc.sc{flex:none;align-self:center;margin-left:4px;height:30px;padding:0 9px;opacity:.7;border-color:var(--line)}'
++'.talk-on h2 .vc.sc.has{opacity:1}'
++'.vc svg,.qb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}'
++'.talk-on .qs li::after{display:none}'
++'.talk-on .qb{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:44px;padding:0 16px;border:1.5px solid var(--acc);border-radius:999px;background:var(--card);color:var(--acc);font:600 15px/1.2 "Source Serif 4",Georgia,serif;cursor:pointer;text-align:start}'
++'.qb .qn{color:var(--soft);font-weight:400}'
++'.talk-on .hint{display:block;font-size:15px;color:var(--soft);margin:-6px 0 16px}'
++'.vc:focus-visible,.qb:focus-visible{outline:2px solid var(--acc);outline-offset:2px}';
+document.head.append(st);
+const say=m=>{try{window.parent.postMessage(m,'*')}catch(e){}};
+document.querySelectorAll('[data-ver] .v').forEach(p=>{
+  const s=p.querySelector('sup'),n=parseInt(s&&s.textContent,10);
+  if(!n)return;
+  const label=[...p.querySelectorAll('span')].map(x=>x.textContent.trim()).join(' ').replace(/^\d+\s*/,'');
+  const b=document.createElement('button');
+  b.type='button';b.className='vc';b.dataset.n=n;b.setAttribute('aria-label','Notes on verse '+n);
+  b.innerHTML=icon+'<span></span>';
+  b.addEventListener('click',()=>say({psalmAction:{type:'verse',n,label}}));
+  (p.lastElementChild||p).append(b);
+});
+/* A bubble after every section heading, except the text (it has verse bubbles) and the reflection questions (their own buttons). */
+const secs=[];
+document.querySelectorAll('section[id]').forEach(sec=>{
+  const id=sec.id,h=sec.querySelector('h2');
+  if(!h||id==='text'||id==='reflect'||!/^[a-z0-9-]{1,30}$/.test(id))return;
+  const title=h.textContent.trim().slice(0,60);
+  secs.push([id,title]);
+  const b=document.createElement('button');
+  b.type='button';b.className='vc sc';b.dataset.s=id;b.setAttribute('aria-label','Group thoughts on '+title);
+  b.innerHTML=icon+'<span></span>';
+  b.addEventListener('click',()=>say({psalmAction:{type:'section',key:id,label:title}}));
+  h.append(b);
+});
+say({psalmSections:secs});
+document.querySelectorAll('.qs li').forEach((li,i)=>{
+  const label=li.textContent.trim();
+  const b=document.createElement('button');
+  b.type='button';b.className='qb';b.dataset.n=i+1;
+  b.innerHTML=icon+'<span>Answer and see the group’s thoughts</span><span class="qn"></span>';
+  b.addEventListener('click',()=>say({psalmAction:{type:'question',n:i+1,label}}));
+  li.append(b);
+});
+const vt=document.querySelector('.vt');
+if(vt){const h=document.createElement('p');h.className='hint';h.textContent='Tap a bubble beside any verse or section heading to read the group’s notes or add your own.';vt.after(h)}
+window.addEventListener('message',e=>{
+  if(e.source!==window.parent||!e.data||!e.data.psalmCommunity)return;
+  const c=e.data.psalmCommunity,v=(c.counts&&c.counts.v)||{},q=(c.counts&&c.counts.q)||{},s=(c.counts&&c.counts.s)||{};
+  root.classList.toggle('talk-on',!!c.on);
+  document.querySelectorAll('.vc:not(.sc)').forEach(b=>{
+    const k=Number(v[b.dataset.n])||0;
+    b.classList.toggle('has',k>0);b.lastChild.textContent=k?String(k):'';
+    b.setAttribute('aria-label','Notes on verse '+b.dataset.n+(k?', '+k+' shared':''));
+  });
+  document.querySelectorAll('.vc.sc').forEach(b=>{
+    const k=Number(s[b.dataset.s])||0,t=b.getAttribute('aria-label').replace(/, \d+ shared$/,'');
+    b.classList.toggle('has',k>0);b.lastChild.textContent=k?String(k):'';
+    b.setAttribute('aria-label',t+(k?', '+k+' shared':''));
+  });
+  document.querySelectorAll('.qb').forEach(b=>{const k=Number(q[b.dataset.n])||0;b.querySelector('.qn').textContent=k?'· '+k+' shared':''});
+});
+}
+</script>
+</body>
+</html>
