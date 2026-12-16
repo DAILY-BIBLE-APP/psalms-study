@@ -50,7 +50,7 @@ lesson, and follow it unless the leader has changed it there.
 
 | Week | Chapter | Title in the app | Date | File |
 |---|---|---|---|---|
-| 1 | Hebrews 1 | The radiant Son | 2026-12-15 | `series/hebrews/hebrews-001.html` |
+| 1 | Hebrews 1 | The radiant Son | 2026-12-15 | `series/hebrews/hebrews-001.html` (animation: "Seven things about the Son") |
 
 **Schedule:** Hebrews 2 on Dec 20 · 3 on Dec 27 · 4 on Jan 3, 2027 · 5 on Jan 10 · 6 on Jan 17 · 7 on Jan 24 ·
 8 on Jan 31 · 9 on Feb 7 · 10 on Feb 14 · 11 on Feb 21 · 12 on Feb 28 · 13 on Mar 7.
@@ -73,6 +73,8 @@ with these changes; start each new lesson from `series/hebrews/hebrews-001.html`
   the tracker with one line pointing to where the next one comes.
 - Header: `Lesson N · Sunday, Month D · Chapter N of 13`, title `Hebrews N`. In `library.json`: id `hebrews-<n>`,
   `label: "Hebrews N"`, file `series/hebrews/hebrews-NNN.html`.
+- Each lesson has a narrated animation (section 5, "Lesson animation"); the lesson map's picture ideas are a good
+  starting point for its scene.
 - Warning passages (2:1–4; 3:7–4:13; 5:11–6:12; 10:26–39; 12:14–29): as the lesson map's "Handling the hard
   passages" says: full weight, the main readings named briefly and fairly, then land on the promises Hebrews sets
   beside each warning.
@@ -172,6 +174,46 @@ page is read by the whole group: never put instructions meant for the leader (li
 **Topical series:** each session centers on one main passage (that passage gets the full KJV/BSB text, verse
 bubbles and verse-by-verse notes). Other passages for the topic go in Cross-references or as short quoted phrases
 in the commentary; don't give them `.v` verse markup (see section 9).
+
+**Lesson animation** (the leader asked, 2026-12-15, and approved the Hebrews 1 sample): every new lesson gets one
+short narrated animation, about 3 minutes, set in Verse by verse beside the passage's central idea (Hebrews 1: under
+"Who the Son is", above the list of seven). What the leader chose:
+- **Content:** walk through the passage's key ideas one at a time. Each idea opens with its line of Scripture, then
+  2–3 sentences explaining it, drawn from the lesson itself (key words, cross-references), in plain words for the
+  group. **Don't number the ideas**; just move from one to the next. A short intro sets the scene and a short
+  closing ties it together. Section 2 governs every word: grace, not earning; Christ alone.
+- **Scripture in the narration and captions is quoted from the BSB only** (public domain), never the ESV. Check
+  every quotation against `bible/bsb/<book>.json`.
+- **Voice:** the female voice `af_heart` of the open-source Kokoro model, speed 0.95 (the leader preferred it as
+  the most human; one voice, no switcher). Respell words it mispronounces in the line's `say` (charaktēr →
+  `kahrahk-tair`); check with `Kokoro(...).tokenizer.phonemize(word, "en-us")`. Captions keep the real spelling.
+- **Captions** show each idea's title above the sentence being spoken, so the animation works with the sound off.
+- **Picture:** the same watercolor style and pastel palette as the lesson's hero, with a night version for dark mode.
+  Jesus is shown symbolically (light, a crown, a throne), never as a drawn face. Each idea has something on screen
+  that lights up when its narration starts and can be tapped to jump there, and one small visual touch while it is
+  explained (Hebrews 1: stars at "made the universe", a seal pressing at "exact representation").
+- **Music:** a gentle original bed composed in code (tools below): a chord per idea, a soft chime as each idea
+  begins, scattered quiet notes under the explanations, a full resolve at the climax, kept well under the voice.
+
+How to make one (allow time: recording 30-odd lines takes several minutes on this machine):
+1. Write the script file `tools/anim/<lesson>.json` from `tools/anim/hebrews-001.json`: section `titles`, `lines`
+   (`sec`, `text` = caption, optional `say`) and the `music` plan (chords per section in the passage's mood).
+2. Install the voice once per session: `pip install --break-system-packages kokoro-onnx soundfile`, and download
+   `kokoro-v1.0.int8.onnx` and `voices-v1.0.bin` from
+   https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 into `/tmp/tts` (don't commit them).
+3. `python3 tools/anim/voice.py tools/anim/<lesson>.json /tmp/anim-<lesson>` records each line and writes
+   `timeline.json`; `python3 tools/anim/score.py tools/anim/<lesson>.json /tmp/anim-<lesson>
+   series/<series>/anim/<lesson>.mp3` composes the music and mixes the MP3 (mono 96 kbps, about 0.75 MB a minute;
+   MP3 is the audio format the artifact host accepts, so previews work too).
+4. Build the scene from Hebrews 1's block (its `<style>`, `<figure class="anim">` and scene `<script>`): redraw the
+   svg from the passage's own imagery, paste the timeline's cues, sections, titles and total into the scene script,
+   and keep the rules in section 9 ("Lesson animation"). Paste `tools/anim-player.js` as the page's last script.
+5. Check it like a lesson (section 10) plus: frames at the busiest moments at 390px in light and dark (call
+   `lessonScene.render(t, false)` in Playwright), no label overlapping a medallion or another label, and real
+   playback inside the app (play, tap to jump, pause, end). Serve with `python3 -m RangeHTTPServer` (`pip install
+   rangehttpserver`): the plain `http.server` can't seek in audio. You can't hear it: ask the leader to listen for
+   mispronounced words.
+6. Optionally show the leader a preview artifact first (the Hebrews 1 sample was "Hebrews 1 animation preview").
 
 ---
 
@@ -299,8 +341,19 @@ session's text**, using **simple drawn/painted-style images and textures in neut
 - **Four scripts at the end of `<body>`, copied verbatim:** the page script (copy button, version switch saving
   `psalms.version` and posting `psalmVersionSet` to the parent, and the listener for `psalmTheme` / `psalmVersion`),
   then the script marked `Group-study bridge`, then the script marked `Verse references` (master copy
-  `tools/verse-refs.js`), then the script marked `Section bar` (master copy `tools/section-bar.js`). For the last two,
-  edit the master file and paste it into every session page so all copies stay identical.
+  `tools/verse-refs.js`), then the script marked `Section bar` (master copy `tools/section-bar.js`), and in a lesson
+  with an animation, last, the script marked `Animation player` (master copy `tools/anim-player.js`). For the
+  master-copy scripts, edit the master file and paste it into every session page so all copies stay identical.
+- **Lesson animation** (see section 5): `<figure class="anim" data-audio="anim/<lesson>.mp3" data-title="…"
+  data-sub="<passage> · <length> · with narration">` holding `<div class="an-stage">` around the scene's svg and a
+  `<figcaption>` credit line (BSB, Kokoro voice, music composed for the lesson, "Tap any … to jump to it"). Right
+  after it, the scene script sets `window.lessonScene = {total, cues: [[section, start, caption]], titles: {section:
+  title}, render(t, still), targets: [[element, seconds]]}`; `render` draws the frame for time `t` from nothing but
+  `t` (so seeking works) and skips flicker and bursts when `still` (reduced motion). The player adds the play cover,
+  captions, controls and an `<audio preload="none">` (nothing downloads until someone presses play), uses the audio
+  as the clock, and pauses when the animation is scrolled out of sight. Scene styles are scoped under `.anim`, svg
+  ids start `an-`, player classes start `an-`, so lesson styles can't reach them (the structure bar's `.bar span`
+  once did). Audio files live in `series/<series>/anim/`; the script files that made them in `tools/anim/`.
 - **Section bar** (the leader asked, 2026-12-15: always visible): the row of section links (`<nav class="toc">`, one
   `<a href="#<section id>">` per section) stays pinned at the top of the lesson on every screen size (52px tall on
   phones), highlights the section being read once it is pinned (`aria-current`, a soft wash of the lesson's `--acc`),
@@ -313,7 +366,8 @@ session's text**, using **simple drawn/painted-style images and textures in neut
   passage come from the page's `.v` text; everything else from `bible/kjv/<book>.json` and `bible/bsb/<book>.json`
   (one file per book, built by `tools/build-bible.py`; see its header for the sources and how the KJV wording was
   matched to Bible Hub). The script finds references in every `section[id]` except `memorize` (not in `h1`, `h2`,
-  links, buttons, the structure bar `[role=img]`, the Hebrews `.dots` tracker, `.bk` or the verse text itself), and
+  links, buttons, the structure bar `[role=img]`, the Hebrews `.dots` tracker, `.bk`, the animation `.anim` or the
+  verse text itself), and
   reads the lesson's passage from the `h1` (`Hebrews 1`, `Psalm 2`; for a topical title it uses the `.bk` line). So
   write references the way the lessons already do and they work with no markup:
   - full references with a book name or common abbreviation: `Romans 8:17`, `Rom 8:17`, `2 Sam 7:14`, `1 John 1:9`,
@@ -422,6 +476,7 @@ session's text**, using **simple drawn/painted-style images and textures in neut
 
 1. Write the session from the most recent session file (sections 4–7), then run `python3 tools/tag-ideas.py <file>`
    to give each idea its comment box (section 9, "Idea comments") and read the list it prints.
+   Make its animation (section 5, "Lesson animation") and commit its MP3 with the lesson.
 2. Verify: every KJV and BSB verse against a source; ESV quotes short; Strong's numbers; references; LXX numbering.
    Then check the verse references: every link points where the lesson means, and every bubble opens with text in
    both KJV and BSB (section 9, "Verse references").

@@ -1,0 +1,288 @@
+{
+ "note": "The live MP3 is the version the leader approved on 2026-12-15. Its timing came from a run that also recorded a male voice, so its pauses are a little longer than voice.py now gives for af_heart alone; the scene's cues match the live MP3.",
+ "lesson": "series/hebrews/hebrews-001.html",
+ "audio": "series/hebrews/anim/hebrews-001.mp3",
+ "voice": "af_heart",
+ "speed": 0.95,
+ "lead": 1.6,
+ "gap": 0.42,
+ "section_gap": 1.1,
+ "titles": {
+  "heir": "Heir of all things",
+  "maker": "Maker of the universe",
+  "radiance": "The radiance of God’s glory",
+  "imprint": "The exact representation of His nature",
+  "upholder": "Upholding all things by His word",
+  "purifier": "Purification for sins",
+  "seated": "Seated at the right hand"
+ },
+ "lines": [
+  {
+   "sec": "intro",
+   "text": "On many past occasions and in many different ways, God spoke to our fathers through the prophets."
+  },
+  {
+   "sec": "intro",
+   "text": "Every word they spoke was true, but each was only a piece of the picture."
+  },
+  {
+   "sec": "intro",
+   "text": "But in these last days He has spoken to us by His Son."
+  },
+  {
+   "sec": "intro",
+   "text": "And in one breathtaking sentence, Hebrews shows us who this Son is."
+  },
+  {
+   "sec": "heir",
+   "text": "God appointed Him heir of all things."
+  },
+  {
+   "sec": "heir",
+   "text": "An inheritance is never earned; it comes because of whose child you are."
+  },
+  {
+   "sec": "heir",
+   "text": "And here is the wonder: everyone who trusts in Him is adopted into God’s family, and becomes a co-heir with Christ.",
+   "say": "And here is the wonder: everyone who trusts in Him is adopted into God's family, and becomes a co heir with Christ."
+  },
+  {
+   "sec": "maker",
+   "text": "Through Him God made the universe."
+  },
+  {
+   "sec": "maker",
+   "text": "The Greek word here means the ages: all of time, and everything that fills it."
+  },
+  {
+   "sec": "maker",
+   "text": "The Son was not made. He is the one through whom everything else was made."
+  },
+  {
+   "sec": "maker",
+   "text": "As John puts it, “without Him nothing was made that has been made.”",
+   "say": "As John puts it, without Him, nothing was made that has been made."
+  },
+  {
+   "sec": "radiance",
+   "text": "The Son is the radiance of God’s glory."
+  },
+  {
+   "sec": "radiance",
+   "text": "The word pictures light streaming out from its source. The sun is never without its rays, and the rays are the sun reaching us."
+  },
+  {
+   "sec": "radiance",
+   "text": "So when we look at Jesus, we see God’s own glory shining toward us. As He said, “Anyone who has seen Me has seen the Father.”",
+   "say": "So when we look at Jesus, we see God's own glory shining toward us. As He said, anyone who has seen Me, has seen the Father."
+  },
+  {
+   "sec": "imprint",
+   "text": "He is the exact representation of His nature."
+  },
+  {
+   "sec": "imprint",
+   "text": "The Greek word is charaktēr: the mark a seal presses into wax, or a stamp into a coin.",
+   "say": "The Greek word is kahrahk-tair: the mark a seal presses into wax, or a stamp into a coin."
+  },
+  {
+   "sec": "imprint",
+   "text": "Every line of the seal shows up in the impression."
+  },
+  {
+   "sec": "imprint",
+   "text": "The Son is not a rough sketch of God; He is the perfect expression of who God is. If you want to know what God is like, look at Jesus."
+  },
+  {
+   "sec": "upholder",
+   "text": "He upholds all things by His powerful word."
+  },
+  {
+   "sec": "upholder",
+   "text": "The Son didn’t make the world and then step back."
+  },
+  {
+   "sec": "upholder",
+   "text": "Moment by moment He carries it, holding every star and every heartbeat, and bearing all of history toward its goal."
+  },
+  {
+   "sec": "upholder",
+   "text": "The same voice that spoke creation into being keeps it going today."
+  },
+  {
+   "sec": "purifier",
+   "text": "He provided purification for sins."
+  },
+  {
+   "sec": "purifier",
+   "text": "This is priest language, the language of the Day of Atonement."
+  },
+  {
+   "sec": "purifier",
+   "text": "The one who holds up the universe stooped down to wash His people clean, by offering Himself on the cross."
+  },
+  {
+   "sec": "purifier",
+   "text": "We cannot add to it or earn it. It is a gift, received by trusting in Him."
+  },
+  {
+   "sec": "seated",
+   "text": "And then He sat down at the right hand of the Majesty on high."
+  },
+  {
+   "sec": "seated",
+   "text": "Day after day, every priest stood to offer the same sacrifices again and again."
+  },
+  {
+   "sec": "seated",
+   "text": "But Jesus sat down, because His one sacrifice was enough."
+  },
+  {
+   "sec": "seated",
+   "text": "Now He reigns at the Father’s right hand, and He always lives to intercede for those who draw near to God through Him.",
+   "say": "Now He reigns at the Father's right hand, and He always lives to intercede, for those who draw near to God through Him."
+  },
+  {
+   "sec": "outro",
+   "text": "Heir and Maker. The radiance of God’s glory, and the exact representation of His nature. The one who holds all things, who made us clean, and who now sits enthroned."
+  },
+  {
+   "sec": "outro",
+   "text": "God has spoken His final word, and that Word is His Son."
+  }
+ ],
+ "music": {
+  "split": {
+   "line": 2,
+   "chord": [
+    "B2",
+    "F#3",
+    "B3",
+    "C#4",
+    "D4"
+   ]
+  },
+  "chords": {
+   "intro": [
+    "G2",
+    "D3",
+    "B3",
+    "F#4"
+   ],
+   "heir": [
+    "D2",
+    "A2",
+    "F#3",
+    "E4",
+    "A4"
+   ],
+   "maker": [
+    "B1",
+    "F#2",
+    "D3",
+    "A3",
+    "C#4"
+   ],
+   "radiance": [
+    "G2",
+    "D3",
+    "B3",
+    "F#4",
+    "A4"
+   ],
+   "imprint": [
+    "E2",
+    "B2",
+    "G3",
+    "D4",
+    "F#4"
+   ],
+   "upholder": [
+    "A2",
+    "E3",
+    "A3",
+    "D4",
+    "E4"
+   ],
+   "purifier": [
+    "F#2",
+    "C#3",
+    "A3",
+    "E4"
+   ],
+   "seated": [
+    "D2",
+    "A2",
+    "D3",
+    "F#3",
+    "A3",
+    "E4"
+   ],
+   "outro": [
+    "D2",
+    "A2",
+    "F#3",
+    "A3",
+    "E4"
+   ]
+  },
+  "lean": {
+   "before": "seated",
+   "chord": [
+    "A2",
+    "E3",
+    "A3",
+    "D4",
+    "E4"
+   ]
+  },
+  "chimes": [
+   "D5",
+   "E5",
+   "F#5",
+   "A5",
+   "B5",
+   "D6"
+  ],
+  "resolve": {
+   "sec": "seated",
+   "notes": [
+    "D5",
+    "A5",
+    "D6"
+   ]
+  },
+  "bells": [
+   [
+    1.9,
+    "F#5",
+    0.16
+   ],
+   [
+    2.85,
+    "B5",
+    0.16
+   ],
+   [
+    3.8,
+    "C#6",
+    0.16
+   ],
+   [
+    4.75,
+    "F#5",
+    0.16
+   ],
+   [
+    5.7,
+    "D6",
+    0.16
+   ],
+   [
+    6.65,
+    "B5",
+    0.16
+   ]
+  ]
+ }
+}
