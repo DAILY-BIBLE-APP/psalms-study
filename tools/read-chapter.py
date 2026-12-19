@@ -16,7 +16,7 @@ import html, os, re, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
 
 MODEL, VOICES, VOICE, SPEED = "/tmp/tts/kokoro-v1.0.int8.onnx", "/tmp/tts/voices-v1.0.bin", "af_heart", 0.95
-RESPELL = {"hast": "hassed", "recompence": "recompense", "visitest": "visitist", "partakers": "par-takers"}
+RESPELL = {"hast": "hassed", "recompence": "recompense", "visitest": "visitist", "partakers": "par-takers", "sanctifieth": "sanctify-eth"}
 NAMES = {"kjv": "King James Version", "bsb": "Berean Standard Bible"}
 NUM = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty".split()
 LEAD, AFTER_TITLE, BETWEEN, TAIL = 0.5, 0.9, 0.5, 0.8

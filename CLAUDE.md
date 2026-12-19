@@ -51,10 +51,11 @@ lesson, and follow it unless the leader has changed it there.
 | Week | Chapter | Title in the app | Date | File |
 |---|---|---|---|---|
 | 1 | Hebrews 1 | The radiant Son | 2026-12-15 | `series/hebrews/hebrews-001.html` (animation: "Seven things about the Son") |
+| 2 | Hebrews 2 | Our pioneer and brother | 2026-12-20 | `series/hebrews/hebrews-002.html` (animation: "Crowned again", Psalm 8's story) |
 
 **Schedule:** Hebrews 2 on Dec 20 · 3 on Dec 27 · 4 on Jan 3, 2027 · 5 on Jan 10 · 6 on Jan 17 · 7 on Jan 24 ·
 8 on Jan 31 · 9 on Feb 7 · 10 on Feb 14 · 11 on Feb 21 · 12 on Feb 28 · 13 on Mar 7.
-**Next up:** Lesson 2, Hebrews 2 ("Our pioneer and brother"), for **Sunday, December 20, 2026**.
+**Next up:** Lesson 3, Hebrews 3 ("Greater than Moses"), for **Sunday, December 27, 2026**.
 
 **Format for Hebrews** (the leader previewed Lesson 1 and approved it, 2026-12-15). The session format (section 5)
 with these changes; start each new lesson from the latest Hebrews lesson:

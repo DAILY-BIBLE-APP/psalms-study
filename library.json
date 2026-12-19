@@ -84,6 +84,15 @@
           "file": "series/hebrews/hebrews-001.html",
           "date": "2026-12-15",
           "esv": "Hebrews 1"
+        },
+        {
+          "id": "hebrews-2",
+          "n": 2,
+          "label": "Hebrews 2",
+          "title": "Our pioneer and brother",
+          "file": "series/hebrews/hebrews-002.html",
+          "date": "2026-12-20",
+          "esv": "Hebrews 2"
         }
       ]
     }
