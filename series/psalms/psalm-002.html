@@ -632,7 +632,7 @@ const label=r=>{
   return nm+' '+head+r.v1+r.l1+(r.v2>r.v1?'–'+r.v2+r.l2:r.l2&&r.l2!==r.l1?'–'+r.v2+r.l2:'');
 };
 /* Turn the references into buttons. */
-const SKIP='h1,h2,button,a,svg,script,style,textarea,input,[role=img],.dots,.bk,.vt,[data-ver] .v,#text h3,.xr,.anim';
+const SKIP='h1,h2,button,a,svg,script,style,textarea,input,[role=img],.dots,.bk,.vt,[data-ver] .v,#text h3,.xr,.anim,.noref,.la,.la-fl';
 const refs=new WeakMap();
 for(const sec of document.querySelectorAll('section[id]:not(#memorize)')){
   const w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,{acceptNode:n=>/\d/.test(n.data)&&!n.parentElement.closest(SKIP)?1:2});

@@ -7,7 +7,9 @@ alone, so a published name never changes.
 
 Tagged: each Through the week day (#week .days li), each key word card (article.kw), each Greek or Old Testament
 note (.gk, plus loose paragraphs in #ot / #greek), each Verse by verse paragraph (direct <p> children of .part, not
-.cap), each Christ point (<p> with a bold lead in #christ) and each Application takeaway (.app > div).
+.cap), each Christ point (<p> with a bold lead in #christ), each Application takeaway (.app > div), each Background
+explainer (.bgx), each Voices quotation or hymn (.vq) and each part of A hard question (.hp). Hebrews so far and Group
+night keep only their heading box.
 """
 import html, re, sys, unicodedata
 
@@ -87,6 +89,17 @@ def tag(s):
         if sid == "christ":
             for m in re.finditer(r"(<p>)<b>(.*?)</b>", seg, re.S):
                 t = text(m.group(2)).rstrip(".:"); add(a + m.start(1), m.group(1), slug(t, "christ", used, 4), t)
+        if sid == "background":  # each explainer, named from its heading
+            for m in re.finditer(r'(<div class="bgx"[^>]*>)\s*<h3>(.*?)</h3>', seg, re.S):
+                t = text(m.group(2)); add(a + m.start(1), m.group(1), slug(t, "background", used, 5), t)
+        if sid == "voices":  # each quotation or hymn, named from its hymn title or its author
+            for m in re.finditer(r'(<div class="vq"[^>]*>)(.*?)</div>', seg, re.S):
+                h = re.search(r"<h3>(.*?)</h3>", m.group(2), re.S); c = re.search(r"<cite>(.*?)</cite>", m.group(2), re.S)
+                t = text(h.group(1)) if h else re.split(r"\s*[(,]", text(c.group(1)) if c else "quote")[0]
+                add(a + m.start(1), m.group(1), slug(t, "voices", used, 4), t)
+        if sid == "hard":  # each part of the answer
+            for m in re.finditer(r'(<div class="hp"[^>]*>)\s*<h3>(.*?)</h3>', seg, re.S):
+                t = text(m.group(2)); add(a + m.start(1), m.group(1), slug(t, "hard", used, 5), t)
         if sid == "apply":
             for m in re.finditer(r'<div class="app"[^>]*>', seg):
                 for d in re.finditer(r"(<div>)\s*<b>(.*?)</b>", seg[m.end():]):

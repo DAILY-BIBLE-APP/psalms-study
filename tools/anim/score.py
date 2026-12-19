@@ -5,7 +5,8 @@
 The script file's "music" gives: "chords" (one chord per section, note names like "D3"), optional "split" (a
 first chord until line N of the intro), optional "lean" (a chord under the line before a section, to lead into it),
 "chimes" (one bell per section after the intro, in order), optional "resolve" (a fuller bell chord at a section) and
-optional "bells" ([seconds, note, loudness] for small touches such as lamps lighting). Soft scattered notes from each
+optional "bells" ([seconds, note, loudness] for small touches such as lamps lighting), and optional "fx" (sound touches
+placed on a line of the narration: a low thud, a whoosh, a shimmer, a sparkle; see below). Soft scattered notes from each
 chord play under the explanations. The voice sits at a steady level; the music is 8 dB under it between lines and
 dips further while the narrator speaks. Writes a mono 96 kbps MP3 (MP3 is the audio format the artifact host accepts).
 """
@@ -55,8 +56,31 @@ for k, n in zip(order[1:], M.get("chimes", [])): bell(bells, hz(n), S[k] + 0.05,
 if "resolve" in M:
     for j, n in enumerate(M["resolve"]["notes"]): bell(bells, hz(n), S[M["resolve"]["sec"]] + 0.1 + 0.02 * j, 0.45)
 for at, n, amp in M.get("bells", []): bell(bells, hz(n), at, amp)
+# optional sound touches tied to the narration: {"line": n, "frac": 0..1 of that line, "offset": s} or {"sec": name, "offset": s},
+# with "kind": thud (a soft low knock), whoosh (air), shimmer (rising notes), sparkle (bright cluster), break (all three at once)
+fxb = np.zeros(N)
+def noise_burst(at, rise, fall, lo, hi, amp):
+    i = int(at * SR); L = int((rise + fall) * SR); x = np.arange(L) / SR
+    e = np.where(x < rise, x / rise, np.exp(-(x - rise) / (fall / 3))) * amp
+    s = sosfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), rng.standard_normal(L)) * e
+    j = min(N, i + L); fxb[i:j] += s[:j - i] * 3
+def thud(at, amp):
+    i = int(at * SR); L = int(1.2 * SR); x = np.arange(L) / SR
+    s = np.sin(2 * np.pi * (62 * x - 9 * x * x)) * np.exp(-x / 0.32) * np.clip(x / 0.006, 0, 1) * amp
+    j = min(N, i + L); fxb[i:j] += s[:j - i]
+PENTA = ["D", "E", "F#", "A", "B"]
+for f in M.get("fx", []):
+    if "line" in f: c = cues[f["line"]]; at = c["start"] + f.get("frac", 0) * c["dur"] + f.get("offset", 0)
+    else: at = S[f["sec"]] + f.get("offset", 0)
+    g, k = f.get("gain", 0.5), f["kind"]
+    if k in ("thud", "break"): thud(at, 1.4 * g)
+    if k in ("whoosh", "break"): noise_burst(at - 0.3, 0.35, 0.7, 500, 4200, 0.5 * g)
+    if k == "shimmer":
+        for j in range(9): bell(bells, hz(PENTA[j % 5] + str(5 + j // 5)), at + j * 0.16, 0.22 * g, 1.2)
+    if k in ("sparkle", "break"):
+        for j in range(6): bell(bells, hz(PENTA[rng.integers(5)] + str(6 - (j % 2))), at + rng.uniform(0, 0.5), 0.2 * g, 0.9)
 pad *= 1 + 0.06 * np.sin(2 * np.pi * 0.16 * t); pad = sosfilt(butter(2, 2600, 'low', fs=SR, output='sos'), pad)
-music = pad * 0.55 + bells * 0.32 + arp * 0.32
+music = pad * 0.55 + bells * 0.32 + arp * 0.32 + fxb * 0.3
 L = int(2.4 * SR); x = np.arange(L) / SR
 ir = rng.standard_normal(L) * np.exp(-x / 0.55); ir = sosfilt(butter(1, 3200, 'low', fs=SR, output='sos'), ir); ir /= np.sqrt(np.sum(ir ** 2))
 music = 0.72 * music + 0.5 * fftconvolve(music, ir)[:N]                         # a little room
