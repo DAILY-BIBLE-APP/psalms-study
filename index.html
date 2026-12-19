@@ -373,6 +373,12 @@ dialog::backdrop{background:light-dark(rgb(24 34 28/.42),rgb(6 10 8/.62))}
 .act{min-height:36px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--soft);font-size:14px;cursor:pointer}
 .act:hover{background:var(--card)}.act.rp{color:var(--acc);font-weight:600}
 .del:hover,.del[data-armed]{color:var(--warn);background:var(--card)}
+.like{display:inline-flex;align-items:center;gap:5px;min-height:36px;min-width:44px;justify-content:center;margin-right:auto;padding:0 11px 0 10px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:999px;background:transparent;color:var(--soft);font:inherit;font-size:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.like svg,.liken svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.like[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc);font-weight:600}
+.like[aria-pressed=true] svg{fill:currentColor;animation:ppop .35s ease-out}
+@media(hover:hover){.like:hover{border-color:var(--acc);color:var(--acc)}}
+.liken{display:inline-flex;align-items:center;gap:5px;min-height:36px;margin-right:auto;padding:0 2px;color:var(--soft);font-size:14px}
 .reps{margin:10px 0 0 4px;padding-left:12px;border-left:2px solid var(--line);display:grid;gap:8px}
 .reps .pst{background:var(--card);margin:0;padding:10px 12px}
 .lock{border:1.5px dashed var(--acc);border-radius:16px 11px 18px 10px;padding:14px 16px;margin-bottom:10px}
@@ -568,6 +574,10 @@ const S={name:store.get('name'),code:store.get('code'),leader:store.get('leader'
 if(!S.token){const r=new Uint8Array(16);crypto.getRandomValues(r);S.token=[...r].map(x=>x.toString(16).padStart(2,'0')).join('');store.set('token',S.token)}
 const joined=()=>!!(S.code&&S.name);
 let posts=[],pid='',loaded=false,failed=false,fetching=false,again=false;
+/* Thumbs-up on comments: per post {n: people, me: whether you gave one}. Loaded with the posts while the
+   discussion is open. Hidden until database update 6. */
+let likesOn,likes={},likeEpoch=0;
+const THUMB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5 11 3.9a1.7 1.7 0 0 1 3.1 1.3l-.9 4.3h5.2a2 2 0 0 1 2 2.4l-1.3 6.5a2 2 0 0 1-2 1.6H7.5Z"/><path d="M3.5 12a1.5 1.5 0 0 1 1.5-1.5h2.5V20H5a1.5 1.5 0 0 1-1.5-1.5Z"/></svg>';
 let open=null,busy=false,replyTo=null,pending=null;
 const secTitles={};
 const reveal=new Set(),qctx={};
@@ -590,7 +600,10 @@ async function load(){
   if(fetching){again=true;return}
   fetching=true;const p=pid;
   try{
-    const d=await rpc('get_posts',{p_code:S.code,p_psalm:p,p_token:S.token});
+    const ep=likeEpoch,wantL=talk.open&&likesOn!==false;
+    const [d,l]=await Promise.all([rpc('get_posts',{p_code:S.code,p_psalm:p,p_token:S.token}),
+      wantL?rpc('list_likes',{p_code:S.code,p_token:S.token,p_psalm:p}).catch(e=>{if(isMissingFn(e.message))likesOn=false}):null]);
+    if(Array.isArray(l)){likesOn=true;if(p===pid&&ep===likeEpoch){const m={};for(const x of l)m[String(x.post_id)]={n:Number(x.n)||0,me:x.me===true};likes=m}}
     if(p===pid){
       posts=(Array.isArray(d)?d:[]).map(x=>({id:String(x.id),ref:String(x.ref||'gen'),parent:x.parent?String(x.parent):'',name:String(x.name||'Someone'),text:String(x.body||''),at:Date.parse(x.created_at)||0,mine:x.mine===true}));
       loaded=true;failed=false;
@@ -617,7 +630,7 @@ function watch(){
   if(!configured||!curIt)return;
   $('talkb').hidden=false;
   const it=curIt;
-  if(it.id!==pid){pid=it.id;posts=[];loaded=false;failed=false;if(talk.open)talk.close();load()}
+  if(it.id!==pid){pid=it.id;posts=[];likes={};loaded=false;failed=false;if(talk.open)talk.close();load()}
   refresh();
 }
 function refresh(){sendCounts();if(talk.open)paint()}
@@ -633,6 +646,7 @@ function postEl(p,top){
   const x=document.createElement('p');x.textContent=p.text;
   a.append(h,x);
   const acts=document.createElement('div');acts.className='acts';
+  const lk=likeEl(p);if(lk)acts.append(lk);
   acts.append(btn('Reply','act rp',()=>startReply(p)));
   if(p.mine||S.leader){
     const d=btn('Delete','act del',()=>{if(!d.dataset.armed){d.dataset.armed='1';d.textContent='Tap again to delete';return}remove(p,d)});
@@ -640,6 +654,44 @@ function postEl(p,top){
   }
   a.append(acts);
   return a;
+}
+function likeState(p){return likes[p.id]||{n:0,me:false}}
+const ownPost=p=>p.mine||(!!S.name&&p.name.trim().toLowerCase()===S.name.trim().toLowerCase());
+function setLikeBtn(b,st){
+  b.setAttribute('aria-pressed',st.me?'true':'false');
+  b.setAttribute('aria-label','Thumbs up'+(st.n?` (${st.n})`:''));
+  const c=b.querySelector('.lc');c.textContent=st.n||'';c.hidden=!st.n;
+}
+function likeEl(p){
+  if(likesOn!==true)return null;
+  const st=likeState(p);
+  if(ownPost(p)){
+    if(!st.n)return null;
+    const s=document.createElement('span');s.className='liken';s.innerHTML=THUMB;s.append(String(st.n));
+    s.setAttribute('aria-label',st.n===1?'1 thumbs-up':st.n+' thumbs-up');s.setAttribute('role','img');return s;
+  }
+  const b=document.createElement('button');b.type='button';b.className='like';b.innerHTML=THUMB;
+  const c=document.createElement('span');c.className='lc';b.append(c);
+  setLikeBtn(b,st);b.addEventListener('click',()=>toggleLike(p,b));
+  return b;
+}
+async function toggleLike(p,b){
+  if(b.dataset.busy)return;
+  const was=likeState(p),on=!was.me;
+  likes[p.id]={n:Math.max(0,was.n+(on?1:-1)),me:on};likeEpoch++;setLikeBtn(b,likes[p.id]);
+  b.dataset.busy='1';
+  try{
+    const n=await rpc('set_like',{p_code:S.code,p_token:S.token,p_post:p.id,p_on:on});
+    likes[p.id]={n:Math.max(0,Number(n)||0),me:on};
+  }catch(e){
+    const m=e.message;
+    if(m==='removed'){removedOut();return}
+    if(m==='bad_code'){signOut(PASS_CHANGED);return}
+    likes[p.id]=was;
+    if(isMissingFn(m)){likesOn=false;likeEpoch++;paint();return}
+    if(m==='bad_parent'){likeEpoch++;load();return}
+  }
+  likeEpoch++;delete b.dataset.busy;setLikeBtn(b,likes[p.id]);
 }
 function lockEl(ref,n,inAll){
   const d=document.createElement('div');d.className='lock';
@@ -742,7 +794,7 @@ function openJoin(msg){
 }
 function signOut(msg){
   S.code='';S.leader='';store.set('code','');store.set('leader','');
-  posts=[];loaded=false;refresh();
+  posts=[];likes={};loaded=false;refresh();
   prayers=[];praying={};pLoaded=false;if(!prayer.hidden)paintPrayer();if(!home.hidden)renderHome();
   if(msg)openJoin(msg);
 }
@@ -763,7 +815,7 @@ $('jform').addEventListener('submit',async e=>{
     membersOn=!!h;
     S.name=name;S.code=code;S.leader=lead?lead:'';
     store.set('name',name);store.set('code',code);store.set('leader',S.leader);
-    join.close();posts=[];loaded=false;
+    join.close();posts=[];likes={};loaded=false;
     await load();
     setMembersUi();
     if(pending){const o=pending;pending=null;if(o.people){if(membersOn)openPeople()}else if(!o.home)openTalk(o)}

@@ -468,6 +468,14 @@ session's text**, using **simple drawn/painted-style images and textures in neut
   and removed people aren't counted. The poster sees "N people praying for you" instead of a button (nothing while
   it's 0); the home page preview adds "· N praying". Counts only for now: `list_praying` also returns the names, if
   the leader ever wants to show who is praying. Hidden until the database has update 4.
+- **Thumbs-up on comments** (the leader asked, 2026-12-18: a thumbs-up only, no other reactions): every post and reply
+  in the discussion dialog (comments, verse notes, section and idea comments, reflection answers once unlocked) has a
+  thumbs-up button at the left of its Reply row, with a count. Tap to give one, tap again to take it back
+  (`set_like`); the counts load with the posts while the dialog is open (`list_likes` for the lesson: each post's
+  count, names and whether you gave one). One per name across devices, removed people aren't counted, and your own
+  posts (same device or same name) show only the count, with no button (nothing while it's 0). Counts only for now:
+  `list_likes` also returns the names. Hidden until the database has update 6. The prayer board keeps its own
+  "I'm praying" button instead.
 - Post references: `gen` (general), `v<number>` (verse), `q<number>` (reflection question), `s-<section id>` (a
   section of the lesson, such as `s-overview`). Replies are one level deep.
 - **Section comments:** the bridge script puts a comment bubble after every section heading (`<section id="…">` with an
@@ -498,9 +506,9 @@ session's text**, using **simple drawn/painted-style images and textures in neut
 
 **Database (Supabase)**
 - Schema and functions live in `supabase-setup.sql` (the full, current setup for a new database). Tables
-  (`posts`, `members`, `visits`, `prayers`, `praying`, `settings`) are locked; the app only calls `check_code`, `hello`,
+  (`posts`, `members`, `visits`, `prayers`, `praying`, `likes`, `settings`) are locked; the app only calls `check_code`, `hello`,
   `get_posts`, `add_post`, `delete_post`, `list_members`, `set_removed`, `mark_visit`, `get_visitors`,
-  `list_prayers`, `add_prayer`, `delete_prayer`, `list_praying` and `set_praying`, each of which checks the group passcode (and `set_removed` the
+  `list_prayers`, `add_prayer`, `delete_prayer`, `list_praying`, `set_praying`, `list_likes` and `set_like`, each of which checks the group passcode (and `set_removed` the
   leader passcode). Devices marked removed in `members` are refused with `removed`. The column `posts.psalm` holds
   the **session id** for every series (the name is historical).
 - **Database updates** for the live database are separate scripts the leader runs once, in order. Keep
@@ -513,6 +521,7 @@ session's text**, using **simple drawn/painted-style images and textures in neut
   | 3. Prayer request board | `supabase-update-prayer.sql` | Yes, run by the leader on 2026-12-14. |
   | 4. "I'm praying" button on prayer requests | `supabase-update-praying.sql` | Yes, run by the leader on 2026-12-14. |
   | 5. Comments on every lesson section (`s-…` references) | `supabase-update-sections.sql` | Yes, run by the leader on 2026-12-15. |
+  | 6. Thumbs-up on comments | `supabase-update-likes.sql` | Not yet: given to the leader on 2026-12-18. |
 - `config.js` holds the project URL and the **publishable** key (safe to be public). Never ask for, store or commit
   the secret key, the database password or either passcode.
 - You can't run SQL on the live database. If a change needs one, write a small idempotent script, test it on a local
